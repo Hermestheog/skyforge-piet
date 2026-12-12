@@ -1,7 +1,7 @@
 // Assembly helper: preserve selected signed-64-bit register values across
 // npiet's int-sized roll temporary by storing three base-1e9 limbs.
 // Every split/reconstruction below executes in Piet, not in the assembler.
-export function wideRegisters(c,names){
+export function wideRegisters(c,names,prefix='wide'){
   const selected=new Set(names),locations=new Map();
   const read=c.read.bind(c),set=c.set.bind(c),base=1000000000n;
   let serial=0;
@@ -20,7 +20,7 @@ export function wideRegisters(c,names){
     c.constant(base);c.emit('divide');
     c.emit('duplicate');c.constant(base);c.emit('mod');c.roll(2,1);
     c.constant(base);c.emit('divide');
-    const low=`wide_${serial}_lo`,middle=`wide_${serial}_mid`,high=`wide_${serial++}_hi`;
+    const low=`${prefix}_${serial}_lo`,middle=`${prefix}_${serial}_mid`,high=`${prefix}_${serial++}_hi`;
     c.regs.push(low,middle,high);locations.set(name,[low,middle,high]);
     return name;
   };

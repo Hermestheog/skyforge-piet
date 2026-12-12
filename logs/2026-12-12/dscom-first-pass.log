@@ -1,0 +1,3 @@
+Original comparison suite before 32 review-driven additions.
+PNG SHA-256: 838bfc0133b68469e02309414faf5f327f0e6d7ed029eb538664efac3df86ea9
+PASS dscom: 260 valid, 28 invalid; 22 reference TLE epochs; max coefficient error 3.4309013408062583e-7

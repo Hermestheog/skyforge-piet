@@ -715,3 +715,43 @@ committed report and matches the actual PNG hash. Logs are permanently retained
 in logs/runs/2026-11-20T23-44-57-164Z/ and logs/2026-12-11/.
 The earlier pending/deferred entries are historical; the finding is fully resolved.
 No orbital code, tolerance or PNG changed during this reconciliation.
+
+## 2026-12-11 — dscom coefficient implementation and namespace failure
+
+Added independent comparisons for all 24 coefficients, both passes' common s/z
+terms and lunar/solar phases. The missing-image red trace is archived under
+logs/2026-12-12/ (execution UTC; client date December 11).
+The first actual npiet run failed at input
+36525 86399999 0 0 0 314159265 1000000: sl2 expected -0.3528466041398986,
+actual -150875.9597304664. The full packet, all field errors, and initial PNG
+hash 6d49357658f166e969fd7b54a5e995148df2d087f679c7d18e97903f2568776b
+are archived in dscom-initial-numerical-failure.trace.txt.gz.
+
+Root cause: epochAngles and the new dscom storage wrapper each allocated limbs
+starting with wide_0; duplicate stack-register names pointed reads to the earlier
+epoch limbs. The six earliest solar z registers were affected; lunar terms were
+correct. Added an optional prefix to wideRegisters, preserving its original
+default and using dscom_wide for the new wrapper. The existing failing case
+remains in acceptance tests. No threshold or interpreter change was made.
+
+Ruling: extend the shared storage helper with an optional prefix despite the
+initial plan to avoid shared-emitter edits, because safe composition requires
+unique limb names. Cost if wrong: prior generated images could drift; identical
+rebuilds and all prior suites are required before acceptance.
+
+Independent dscom review found no further production formula, scale or range
+defects. It requested low-mean-motion/high-eccentricity precision coverage: added
+32 seeded non-axis cases at motion 1000000, including eccentricity 98990644,
+98999999, 99000000 and 97000001. Every finding is being addressed, not deferred.
+All twelve executable images rebuild identically after the optional helper-prefix
+change; 20 prior PNG/vendor files compare byte-for-byte to a3cc334.
+
+The expanded actual-npiet comparison passed all 320 cases (292 valid,
+28 invalid), including all 32 review-requested precision cases and
+22 reference TLE epochs. Maximum coefficient error
+0.000001029443863487245 remains below the original 2e-6 limit.
+All 64 outputs satisfy their predeclared group tolerances. The final PNG hash is
+838bfc0133b68469e02309414faf5f327f0e6d7ed029eb538664efac3df86ea9.
+Standalone output is retained in logs/2026-12-12/dscom-final-local.log; the full
+report includes exact inputs, all expected/actual values and per-field errors.
+No findings remain deferred; full fifteen-suite CI acceptance is pending.

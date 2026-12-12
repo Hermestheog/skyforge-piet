@@ -22,8 +22,11 @@
 5. **Deep-space support — in progress:** a standalone epoch-angle PNG and
    256-case suite are saved in [the verified epoch foundation](../sgp4/DEEP-TIME.md).
    The [lunar-orientation component](../sgp4/LUNAR.md) now adds 361 cases and
-   the six direction components needed by dscom. Independent reviews and all
-   thirteen regression suites pass. Common coefficient calculation is next.
+   the six direction components needed by dscom. The [coefficient kernel](../sgp4/DSCOM.md)
+   now computes all 24 periodic coefficients and common s/z terms, with 320 cases
+   compared against pinned Vallado dscom. All fifteen suites and twelve executable
+   image rebuilds pass; review findings are resolved. Periodic corrections and
+   resonance initialization/integration are next.
    SDP4/resonance/lunar-solar dynamics remain unimplemented, with separate
    verification coverage. A GEO example in the current two-body model does
    not establish deep-space SGP4 correctness.

@@ -50,8 +50,9 @@ c1d59915e3b6c2b3a46cd2c1029380a8e2a6b85fcdfd869142e084c72a754f86.
 All build and sequential regression paths include this component. Independent
 review found no critical or important defects. Full thirteen-suite CI acceptance
 passed for source `9ba039e` in [run 44837670212](https://github.com/Hermestheog/skyforge-piet/actions/runs/44837670212). All prior PNGs remain
-unchanged. Next: couple this orientation with mean orbital elements to compute
-solar/lunar common coefficients, then periodic and resonance terms.
+unchanged. The [dscom coefficient kernel](DSCOM.md) now couples this orientation
+with mean orbital elements to compute common coefficients. Periodic and resonance
+terms remain next.
 
 Range review: `zsinil` stays above 0.313, so the division denominators stay
 nonzero. Both square-root outputs are at most 1e8, below the helper's 2^27-1

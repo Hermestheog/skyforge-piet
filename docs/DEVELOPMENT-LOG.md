@@ -755,3 +755,18 @@ All 64 outputs satisfy their predeclared group tolerances. The final PNG hash is
 Standalone output is retained in logs/2026-12-12/dscom-final-local.log; the full
 report includes exact inputs, all expected/actual values and per-field errors.
 No findings remain deferred; full fifteen-suite CI acceptance is pending.
+
+## 2026-12-11 — dscom coefficient acceptance
+
+CI 48921922368 for exact source 894a1cad141c97984133fb8ef6cbfda0a4793836
+passed all fifteen suites and twelve identical executable-image rebuilds. The
+downloaded dscom report exactly matches the local 320-case report and PNG hash.
+All fifteen manifest exit codes are zero. Evidence is permanently retained under
+logs/runs/2026-12-12T02-54-28-192Z/ and logs/2026-12-12/dscom-ci-validation.log.
+The saved J2000 example was executed directly and its 65 integers match the
+reference-tested result; expected output is saved in examples/dscom-j2000.expected.txt.
+
+This completes the bounded dscom coefficient milestone. No findings are deferred.
+The optional wide-register prefix preserved all prior executable bytes; the
+initial corruption and review-requested precision tests remain recorded. Full
+SDP4 requires periodic corrections and resonance initialization/integration next.

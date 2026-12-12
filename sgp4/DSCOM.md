@@ -50,6 +50,11 @@ npiet -q -w -uu -cs 1 sgp4/dscom.png < examples/dscom-j2000.txt
 node sgp4/dscom-test.mjs
 ~~~
 
+The expected 65-integer result is saved in
+[dscom-j2000.expected.txt](../examples/dscom-j2000.expected.txt). It was obtained
+by executing the example file in npiet and checked against the independent
+reference-comparison report.
+
 Or use the README Docker image:
 
 ~~~sh
@@ -75,8 +80,9 @@ parts before multiplication. Existing helper defaults and previous PNGs are reta
 
 Standalone comparison passes 320 cases (292 valid, 28 invalid),
 including 22 reference TLE epochs. Independent review is complete and
-its requested precision cases are included and passing. Full fifteen-suite
-regression acceptance is pending. PNG SHA-256: 838bfc0133b68469e02309414faf5f327f0e6d7ed029eb538664efac3df86ea9.
+its requested precision cases are included and passing. All fifteen suites and twelve identical image rebuilds passed in
+[CI run 48921922368](https://github.com/Hermestheog/skyforge-piet/actions/runs/48921922368)
+for source `894a1ca`. No findings are deferred. PNG SHA-256: 838bfc0133b68469e02309414faf5f327f0e6d7ed029eb538664efac3df86ea9.
 
 | Output group | Maximum observed absolute error |
 |---|---|

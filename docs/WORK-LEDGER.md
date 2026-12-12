@@ -85,3 +85,17 @@ the failure-path regression for each of the three unit-circle pairs, and all
 eleven executable images rebuild identically. Report and PNG hashes match.
 Evidence: logs/runs/2026-11-20T23-44-57-164Z/ and
 logs/2026-12-11/lunar-diagnostics-ci-validation.log. No review finding is deferred.
+
+## dscom coefficient milestone accepted — 2026-12-11
+
+Reviewed source 894a1ca passed CI run 48921922368: all fifteen suites and twelve
+identical executable-image rebuilds. The new kernel returns all 24 coefficients,
+solar/lunar s/z common terms and phases. All 320 cases pass: 292 valid inputs
+(including 22 reference TLE epochs and 32 review-requested precision cases),
+28 invalid inputs. Every valid input compares all 64 values with pinned Vallado.
+Maximum coefficient error 1.029443863487245e-6 remains below the fixed 2e-6 limit.
+Reports are matched to PNG SHA-256 838bfc0133b68469e02309414faf5f327f0e6d7ed029eb538664efac3df86ea9.
+Evidence: logs/runs/2026-12-12T02-54-28-192Z/, logs/2026-12-12/ and
+sgp4/dscom-test-results.json. Namespace collision failure and resolution are saved.
+No findings remain deferred. Periodic corrections and resonance dynamics are next;
+full SDP4 and propagated deep-space state verification remain unfinished.

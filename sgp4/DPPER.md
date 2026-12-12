@@ -60,3 +60,19 @@ sampled component checks and give no propagated position guarantee.
 Finite precision can change the selected raw revolution or branch for inputs
 very close to a wrap or the 0.2-radian boundary. The suite includes adjacent
 longitude inputs and tests both sides of the perturbed inclination threshold.
+
+## Periodic corrections accepted on 2026-12-12
+
+[CI run 49041900997](https://github.com/Hermestheog/skyforge-piet/actions/runs/49041900997)
+passed all 16 suites and reproduced 13 executable images at 0abbdab.
+The dpper report matches PNG SHA-256
+721fc24068474af0fbe855dd5f3638430f722da91f1ce3fab570d113257e548c.
+Vallado comparisons covered 100 direct and 109 Lyddane cases, including
+105 TLE-derived inputs. Another 54 cases verified error packets.
+Maximum observed angular errors were 2.920e-8 and 1.754e-6 radians respectively
+(rounded up). The J2000 example returned
+
+
+    0 0 10974545 31014690 41030435 22364737 49614454
+
+Logs are preserved in logs/runs/2026-12-12T23-46-09-281Z/. Both review findings have regression tests.

@@ -6,5 +6,5 @@ function pixels(file){const p=readFileSync(file),data=[];for(let i=8;i<p.length;
 const files=['skyforge-orbit.png','skyforge-orbit-zoom.png','tracking/tracking.png','sgp4/epoch.png','sgp4/secular.png','sgp4/atmosphere.png','sgp4/drag.png','sgp4/drag-ecc.png','sgp4/full.png','sgp4/deep-time.png','sgp4/lunar.png','sgp4/dscom.png','sgp4/dpper.png'];
 const before=files.map(pixels);
 for(const script of ['assemble.mjs','tracking/build.mjs','sgp4/build.mjs','sgp4/secular-build.mjs','sgp4/atmosphere-build.mjs','sgp4/drag-build.mjs','sgp4/drag-ecc-build.mjs','sgp4/full-build.mjs','sgp4/deep-time-build.mjs','sgp4/lunar-build.mjs','sgp4/dscom-build.mjs','sgp4/dpper-build.mjs']){const p=spawnSync(process.execPath,[script],{stdio:'inherit'});assert.equal(p.status,0);}
-files.forEach((f,i)=>assert.deepEqual(pixels(f),before[i],`Pixel drift in ${f}`));
+files.forEach((f,i)=>assert.ok(pixels(f).equals(before[i]),`Pixel drift in ${f}`));
 console.log('PASS: all executable source pixels rebuild identically.');

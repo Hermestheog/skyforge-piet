@@ -785,3 +785,26 @@ The first local rebuild comparison used the old PNG as its starting snapshot
 while assembling the corrected source. Only comparisons starting with the new
 PNG count toward reproducibility. Missing-image, original report and wrap
 diagnostics are preserved under logs/2026-12-12/. Full acceptance pending.
+
+## Periodic corrections accepted on 2026-12-12
+
+[CI run 49041900997](https://github.com/Hermestheog/skyforge-piet/actions/runs/49041900997)
+passed all 16 suites and reproduced 13 executable images at 0abbdab.
+The dpper report matches PNG SHA-256
+721fc24068474af0fbe855dd5f3638430f722da91f1ce3fab570d113257e548c.
+Vallado comparisons covered 100 direct and 109 Lyddane cases, including
+105 TLE-derived inputs. Another 54 cases verified error packets.
+Maximum observed angular errors were 2.920e-8 and 1.754e-6 radians respectively
+(rounded up). The J2000 example returned
+
+
+    0 0 10974545 31014690 41030435 22364737 49614454
+
+Logs are preserved in logs/runs/2026-12-12T23-46-09-281Z/. Both review findings have regression tests.
+
+On the old-versus-corrected image comparison, Node 24.16.0 threw RangeError
+(Array buffer allocation failed) while reporting the large unequal buffers.
+The rebuild checker now asserts Buffer.equals on the same dimensions and
+inflated bytes. A one-byte in-memory corruption probe reported Pixel drift in
+sgp4/dpper.png and exited 1. The clean local rebuild then passed. The diagnostic
+probe and clean rebuild log are archived in logs/2026-12-12/.

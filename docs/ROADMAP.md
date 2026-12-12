@@ -24,11 +24,10 @@
    The [lunar-orientation component](../sgp4/LUNAR.md) now adds 361 cases and
    the six direction components needed by dscom. The [coefficient kernel](../sgp4/DSCOM.md)
    now computes all 24 periodic coefficients and common s/z terms, with 320 cases
-   compared against pinned Vallado dscom. All fifteen suites and twelve executable
-   image rebuilds pass; review findings are resolved. Periodic corrections and
-   resonance initialization/integration are next.
-   SDP4/resonance/lunar-solar dynamics remain unimplemented, with separate
-   verification coverage. A GEO example in the current two-body model does
+   compared against pinned Vallado dscom. [Periodic corrections](../sgp4/DPPER.md)
+   now cover the direct and low-inclination Lyddane paths. All sixteen suites pass.
+   Secular effects, resonance initialization and time integration remain before
+   full deep-space state verification. A GEO example in the current two-body model does
    not establish deep-space SGP4 correctness.
 6. **SkyForge integration:** feed input to the Piet executable and display its
    output in a host UI. Orbital computation stays in the PNG.

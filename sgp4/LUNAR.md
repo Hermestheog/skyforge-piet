@@ -67,3 +67,7 @@ expected/actual values, component errors, PNG hash, pair index and names, residu
 and unchanged 2e-6 tolerance. The assertion message identifies the input and pair.
 A separate failure-path suite forces all three pairs to fail and checks each
 packet; successful checks create no failure artifact.
+
+Diagnostics acceptance: [CI run 44838967301](https://github.com/Hermestheog/skyforge-piet/actions/runs/44838967301)
+for `007bf7b` passes all fourteen suites, including all three forced unit-circle
+failure paths. There are no deferred review findings.

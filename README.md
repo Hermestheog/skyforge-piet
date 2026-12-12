@@ -1,12 +1,12 @@
 # SkyForge Piet
 
-**Development status (2026-11-20):** `v0.3.0` is the verified bounded near-Earth
+**Development status (2026-12-11):** `v0.3.0` is the verified bounded near-Earth
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
 The branch also includes a verified [deep-space epoch kernel](sgp4/DEEP-TIME.md).
 Its standalone 256-case suite passes and is now included in `npm test` and CI.
 The new [lunar-orientation kernel](sgp4/LUNAR.md) adds 361 passing cases.
-Independent reviews are complete; all thirteen suites and eleven executable
+Independent reviews are complete; all fourteen suites and eleven executable
 image reproducibility checks pass.
 Full deep-space propagation remains unfinished.
 See the [work ledger](docs/WORK-LEDGER.md) for evidence and remaining work.

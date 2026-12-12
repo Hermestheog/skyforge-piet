@@ -77,3 +77,11 @@ All twelve pre-existing PNG files (including reference artwork) compare exactly
 to bd015b8; shared production math and vendored interpreter are unchanged.
 The next step is full dscom common coefficients. Periodic and resonance dynamics
 remain unimplemented. This component is not a full SDP4 propagator.
+
+## Diagnostics resolution accepted — 2026-12-11
+
+Confirmed completed CI run 44838967301 for 007bf7b: fourteen suites pass, including
+the failure-path regression for each of the three unit-circle pairs, and all
+eleven executable images rebuild identically. Report and PNG hashes match.
+Evidence: logs/runs/2026-11-20T23-44-57-164Z/ and
+logs/2026-12-11/lunar-diagnostics-ci-validation.log. No review finding is deferred.

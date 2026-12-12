@@ -702,3 +702,16 @@ lunar test also passed in actual unmodified npiet with unchanged measured errors
 Full fourteen-suite acceptance is pending. Earlier deferred review entries are
 retained as history; this entry resolves the finding. AGENTS.md now records the
 user's instruction to resolve findings instead of deferring them.
+
+## 2026-12-11 — interrupted diagnostics acceptance reconciled
+
+The previous CI status poll was rejected because automatic approval review hit
+a service usage limit; it did not execute and was not a safety determination.
+On resumption, CI run 44838967301 was confirmed successful for exact source
+007bf7b32f4e1d5e8ebd28887cf9a921df1ab109. All fourteen manifest exit codes
+are zero, including the dedicated forced-failure diagnostic tests. All eleven
+executable PNGs rebuild identically. The downloaded lunar report equals the
+committed report and matches the actual PNG hash. Logs are permanently retained
+in logs/runs/2026-11-20T23-44-57-164Z/ and logs/2026-12-11/.
+The earlier pending/deferred entries are historical; the finding is fully resolved.
+No orbital code, tolerance or PNG changed during this reconciliation.

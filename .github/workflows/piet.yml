@@ -40,6 +40,8 @@ jobs:
             sgp4/deep-time-test-results.json
             sgp4/lunar-test-results.json
             sgp4/dscom-test-results.json
+            sgp4/dpper-test-results.json
+            .work/dpper-failure.json
             .work/dscom-*.json
             .work/lunar-failure.json
             .work/lunar-protocol-failure.json

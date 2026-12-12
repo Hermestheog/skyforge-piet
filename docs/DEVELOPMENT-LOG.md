@@ -770,3 +770,18 @@ This completes the bounded dscom coefficient milestone. No findings are deferred
 The optional wide-register prefix preserved all prior executable bytes; the
 initial corruption and review-requested precision tests remain recorded. Full
 SDP4 requires periodic corrections and resonance initialization/integration next.
+
+## 2026-12-12 — dpper periodic corrections
+
+The first 206 valid and 52 invalid cases passed on image 75dadab6. The archived
+pre-wrap report is specific to that build. Review called for cancellation and
+longitude-wrap probes. On input 0 43200000 10000000 20000000 30000000 40000000
+43750000 0 11000000 0 0 0 628310358, raw perigee was -0.30227711 rad versus
+-6.5854617099979125. Truncating pl+pgh before longitude reduction selected
+the wrong revolution. Keeping ten decimal places through reduction gave
+-6.58546241. Both adjacent inputs were verified directly and all three retained.
+Two near-cancellation examples now exercise the node resolution guard.
+The first local rebuild comparison used the old PNG as its starting snapshot
+while assembling the corrected source. Only comparisons starting with the new
+PNG count toward reproducibility. Missing-image, original report and wrap
+diagnostics are preserved under logs/2026-12-12/. Full acceptance pending.

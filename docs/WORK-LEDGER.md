@@ -285,3 +285,12 @@ The [push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49156885013
 [PR](https://github.com/Hermestheog/skyforge-piet/actions/runs/49156895209) runs passed at b59eec7. The
 [manifest](../logs/runs/2026-12-13T20-02-53-747Z/manifest.json)
 contains 25 successful suites. See [verified schedule results](../sgp4/SCHEDULE.md#results-at-b59eec7).
+
+## 2026-12-13 — Native Sun and Earth-shadow geometry
+
+Added [eclipse.png and protocol](../sgp4/ECLIPSE.md), 7158 × 4484,
+1160551 mapped instructions and 171 input guards. The corrected image
+SHA-256 is 1365f5f3e8da15ebd5b8e23263375a294b3b2cbfdb4a10d46e58df8d9151bbd0.
+Includes an instantaneous mode, adaptive contact prediction, station
+angles and a conservative optical candidate flag. Preserved the failing
+grazing packet and the original investigation in the development log.

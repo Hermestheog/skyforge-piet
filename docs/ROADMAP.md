@@ -44,7 +44,10 @@
    window in Piet and refines the first sampled pass above an elevation mask.
 10. **[Adaptive multi-pass prediction](../sgp4/SCHEDULE.md)** samples more
     often near the mask, emits refined passes and resumes the UTC scan.
-11. **SkyForge integration:** feed input to the Piet executable and display its
+11. **[Solar illumination and eclipses](../sgp4/ECLIPSE.md)** evaluates
+    Vallado's Sun and conical shadow geometry in Piet, with adaptive
+    contact prediction and station darkness at each returned instant.
+12. **SkyForge integration:** feed input to the Piet executable and display its
    output in a host UI. Orbital computation stays in the PNG.
 
 The v0.2.0 release contains the two-body baseline. This development branch adds

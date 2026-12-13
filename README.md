@@ -4,6 +4,16 @@
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
 
+**[Solar illumination and eclipse prediction](sgp4/ECLIPSE.md)** run in
+[eclipse.png](sgp4/eclipse.png). Request one instant or a UTC window.
+Piet computes a Sun vector, classifies full sunlight, penumbra and umbra,
+estimates the exposed solar disc and reports station angles at contacts.
+
+~~~sh
+npiet -q -w -uu -cs 1 sgp4/eclipse.png < examples/eclipse-instant.txt
+npiet -q -w -uu -cs 1 sgp4/eclipse.png < examples/eclipse-deep.txt
+~~~
+
 **[Adaptive pass schedules](sgp4/SCHEDULE.md)** run in [schedule.png](sgp4/schedule.png).
 One invocation searches the requested UTC window, prints each detected
 pass in time order and ends with a status and sample counts. Set minimum

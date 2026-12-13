@@ -1225,3 +1225,47 @@ above 44° that four fixed-grid samples missed. All 17 events matched
 the dense scan in count, order and clipping. Worst rise or set difference
 was 232 ms. Maximum peak offsets were 239 ms near Earth and 3633 ms
 in deep space. See [measured errors](../sgp4/SCHEDULE.md#results-at-b59eec7).
+
+## 2026-12-13 — Solar model, shadow crossings and the grazing regression
+
+Started at aae2a17. The [eclipse reference](../sgp4/eclipse-reference.mjs)
+uses the Vallado SGP4 port and separately implements Algorithms 29 and 34
+from CelesTrak revision 8605af60f2dd1ef40f10bae99d4a1255d8018d65. Its
+Example 5-1 vector agrees with the published fixture to within 0.000001 km.
+The published shadow fixture was in both cones, classified as umbra.
+The initial orbital survey encountered SGP4 error 6 at +3105 s for 28872.
+A regression now starts at +3000 s and checks the 120 s window for an
+invalid completion line after the initial event, including a separate
+Vallado error-6 assertion at the end.
+
+The fixed-step PNG dc882c2620389ed3af13f9fca94b958f45408634afe39f5ac7457128ade2ac6e
+passed the initial contact cases but missed both edges on
+[synthetic 29238](../examples/eclipse-grazing.txt). The UTC start is
+2006-01-08T00:50:00Z and both duration and maximum step are 600 s.
+The checked replay and unmodified npiet returned one sunlit row with
+footer 0 0 1 1 0 2 600000. Independent scan found penumbra entry
+at 218497 ms and exit at 364397 ms. See the
+[archived discrepancy](../logs/2026-12-13/eclipse-grazing.trace.txt.gz).
+A change detector alone could not see a complete eclipse inside one step.
+
+The corrected program limits the advance by cone or terminator clearance
+using a 12 km/s budget and a 1 s minimum. It bisects state changes to
+125 ms, then revisits the original upper sample to avoid dropping an
+intervening penumbra. The test now includes a second narrow full eclipse
+and a synchronous orbit at the equinox. These shifted epochs test geometry
+and do not reconstruct historical observations.
+
+At a grazing contact the original circular overlap oracle also produced
+1.000000053631495 exposed fraction from cancellation near tangency.
+Replaced the two inverse cosines with angles from a shared half-chord
+and bounded the fraction to [0,1]. The PNG independently uses a straight
+limb approximation. Neither contact classification nor limits changed.
+
+The shared loop frame now supports eclipse, pass and schedule images.
+All 22 targets reproduced their pixels. Compared with aae2a17, all
+23 pre-existing PNGs and seven vendor files retained identical bytes.
+
+Local unmodified npiet reproduced the corrected grazing contacts at
+218518 ms and 364518 ms, 21 and 121 ms later than the reference.
+Its footer was 0 0 1 3 0 495 600000. Checked stack replay passed 21
+valid cases, 12 invalid or failed propagations and 30 shadow contacts.

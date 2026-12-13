@@ -22,9 +22,12 @@ function convert(c){
  c.set('valid',and('valid',not(gt('span',mul(1440,'stride')))));
 }
 export function begin(c,mode,adaptive=null){
- // Save the selector stack under a disposable copy. Each loop iteration
- // rebuilds the working registers, including deep-space initialization.
- const persistent=adaptive?[...fields,...adaptive.keys]:fields;
+ restoreFrame(c,mode,adaptive?[...fields,...adaptive.keys]:fields);
+ c.sample=adaptive?(b,m)=>sample(b,m,adaptive):sample;
+}
+// Save the selector stack under a disposable copy. Each loop iteration
+// rebuilds the working registers, including deep-space initialization.
+export function restoreFrame(c,mode,persistent){
  const keys=c.regs.slice();c.frame=keys.length;
  c.regs=keys.map(k=>persistent.includes(k)?k:'base_'+k);
  for(const key of keys)if(!persistent.includes(key))c.set(key,'base_'+key);
@@ -40,7 +43,6 @@ export function begin(c,mode,adaptive=null){
  epochAngles(clock,'date','tod');clock.set('obsGST','gsto');
  while(clock.depth>c.depth)clock.emit('pop');
  for(const op of clock.ops)c.ops.push(op);
- c.sample=adaptive?(b,m)=>sample(b,m,adaptive):sample;
 }
 function sample(c,mode,adaptive){
  const set=(k,v)=>c.set(k,v),update=(k,test,v)=>set(k,sel(test,v,k));

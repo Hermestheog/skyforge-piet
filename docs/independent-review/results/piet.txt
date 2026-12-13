@@ -1,0 +1,16 @@
+sgp4/tle.png SHA-256 3f6c45ae480b0a79a9fa39c8302483f96962d12b263ba6bfbd67c86bd5416ac1
+as expected reject 33335 both digits stale                                  1 0 0 0 0 0 0 0
+as expected reject 33335 only line 1 corrected                              1 0 0 0 0 0 0 0
+as expected reject 33335 only line 2 corrected                              1 0 0 0 0 0 0 0
+as expected accept 33335 both corrected                                     0 2 42081344 -2649185 817 193184 3068623 438
+as expected accept 6251 control                                             0 1 3988310 5498966 900 -3290032 2357653 6496623
+as expected accept 8195 control                                             0 2 2349894 -14785937 20 2721488 -3256811 4498416
+as expected reject 6251 L1 + 8195 L2                                        1 0 0 0 0 0 0 0
+as expected reject 8195 L1 + 6251 L2                                        1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 3 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 4 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 5 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 6 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 7 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected accept 6251, space-padded ID on both lines                      0 1 3988310 5498966 900 -3290032 2357653 6496623
+as expected reject 6251, "06251" on line 1 and " 6251" on line 2            1 0 0 0 0 0 0 0

@@ -1,0 +1,64 @@
+1. Every published copy of SGP4-VER.TLE
+   66 lines, failing rows [100, 101, 103, 106, 107]  celestrak/AIAA-2006-6753/sgp4/cpp/testsgp4/TestSGP4/SGP4-VER.TLE
+   66 lines, failing rows [100, 101, 103, 106, 107]  celestrak/AIAA-2006-6753/sgp4/mat/SGP4-VER.TLE
+   68 lines, failing rows [100, 101, 103, 106, 107, 112]  fundamentals/datalib/SGP4-VER.TLE
+   66 lines, failing rows [100, 101, 103, 106, 107]  fundamentals/software/matlab/SGP4/SGP4-VER.TLE
+   58 lines, failing rows []  fundamentals/software/misc/pascal/SGP4-VER.TLE
+   66 lines, failing rows [100, 101, 103, 106, 107]  aholinch/SGP4-VER.TLE
+   66 lines, failing rows [100, 101, 103, 106, 107]  python-sgp4/sgp4/SGP4-VER.TLE
+   66 lines, failing rows [100, 101, 103, 106, 107]  dnwrnr/SGP4-VER.TLE
+   vendor/sgp4-reference/SGP4-VER.TLE is byte-identical to the CelesTrak 2012 package copy
+
+2. Arithmetic (digits + minus signs over columns 1-68)
+   row 100 33333 line 1: 140 + 2 = 142 -> 2, stored 4  MISMATCH
+   row 101 33333 line 2: 190 + 0 = 190 -> 0, stored 8  MISMATCH
+   row 103 33334 line 1: 134 + 2 = 136 -> 6, stored 9  MISMATCH
+   row 104 33334 line 2: 181 + 0 = 181 -> 1, stored 1
+   row 106 33335 line 1: 120 + 3 = 123 -> 3, stored 0  MISMATCH
+   row 107 33335 line 2: 167 + 0 = 167 -> 7, stored 1  MISMATCH
+
+3. Could another checksum convention explain it? Failing lines out of 66 per rule
+   plus=0 minus=0: 34
+   plus=0 minus=1: 5
+   plus=0 minus=2: 34
+   plus=1 minus=0: 32
+   plus=1 minus=1: 8
+   plus=1 minus=2: 34
+   plus=2 minus=0: 33
+   plus=2 minus=1: 8
+   plus=2 minus=2: 34
+   plus signs inside the five failing lines: 0
+   stored minus computed, mod 10: {100: 2, 101: 8, 103: 3, 106: 7, 107: 4} (odd = not explainable by implied plus signs)
+
+4. Provenance: which earlier record has the same line 1 columns 8-68?
+   row 100 33333 L1 <- row 86 28872: sum 154 -> 142 (-12), digit 4 carried over, stale
+        col 3-7 28872 33333
+   row 101 33333 L2 <- row 87 28872: sum 228 -> 190 (-38), digit 8 carried over, stale
+        col 3-7 28872 33333
+        col 27-33 0303955 9950000
+        col 53-54 16  4
+        col 56-57 46 00
+        col 59-61 159 040
+   row 103 33334 L1 <- row 65 26975: sum 149 -> 136 (-13), digit 9 carried over, stale
+        col 3-7 26975 33334
+   row 104 33334 L2 <- row 66 26975: sum 231 -> 181 (-50), digit 1 carried over, still valid by coincidence
+        col 3-7 26975 33334
+        col 54-54 2 0
+        col 57-63 5657553 0001000
+   row 106 33335 L1 <- row 82 28626: sum 130 -> 123 (-7), digit 0 carried over, stale
+        col 3-7 28626 33335
+   row 107 33335 L2 <- row 83 28626: sum 181 -> 167 (-14), digit 1 carried over, stale
+        col 3-7 28626 33335
+        col 31-33 335 004
+
+5. Sixth mismatch, only in the current CelesTrak datalib copy
+   [(112, '1 20413U 83020D   05363.79166667  .00000000  00000-0  00000+0 4  7041')]
+   row 112 20413 L1 <- row 109 20413: sum 101 -> 105 (+4), digit 1 carried over, stale
+        col 63-63 0 4
+   row 113 20413 L2 <- row 110 20413: sum 218 -> 218 (+0), digit 8 carried over, unchanged
+
+6. Records 33333-33335 in each revision of AIAA 2006-6753
+   original: absent (parent records found: 3)
+   Rev1: absent (parent records found: 3)
+   Rev2: ['33333', '33334', '33335'] (parent records found: 3)
+   Rev3: ['33333', '33334', '33335'] (parent records found: 3)

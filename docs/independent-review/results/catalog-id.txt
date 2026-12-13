@@ -1,0 +1,31 @@
+vendor/sgp4-reference/sgp4.js is byte-identical to upstream HEAD
+
+1. Every line 1 x line 2 combination of the 33 records, every upstream revision
+   initial-2018-12-01 {"same":{"no error":35},"mixed":{"no error":1054}}
+   2019-01-19 {"same":{"no error":35},"mixed":{"no error":1054}}
+   2019-01-20 {"same":{"no error":35},"mixed":{"no error":1054}}
+   2021-02-27 {"same":{"no error":35},"mixed":{"no error":1054}}
+   head-2025-10-03 {"same":{"no error":35},"mixed":{"no error":1054}}
+
+2. The compared expressions at HEAD
+   2474 this.objectID = line1.substring(2,7).trim();
+   2476 var o2 = line1.substring(2,7).trim();
+   2478 if(this.objectID != o2)this.addParseError("ids don't match");
+
+3. Consequence: 06251 line 1 with 08195 line 2, epoch position in km
+   6251 alone         reports ID 6251 3988.310 5498.967 0.901 parseErrors null sgp4Error 0
+   8195 alone         reports ID 8195 2349.895 -14785.938 0.021 parseErrors null sgp4Error 0
+   6251 L1 + 8195 L2  reports ID 6251 2349.813 -14785.872 -1.783 parseErrors null sgp4Error 0
+   8195 L1 + 6251 L2  reports ID 8195 3988.310 5498.967 0.901 parseErrors null sgp4Error 0
+
+4. The error reporter itself, UNMODIFIED upstream code, no ID mismatch involved
+   line 1 truncated to 60 characters: throws ReferenceError: parseErrors is not defined
+   line 2 truncated to 60 characters: throws ReferenceError: parseErrors is not defined
+   same, with a page global named parseErrors: no error | global is now "line1 too short"
+   addParseError is at line 2672
+
+5. In-memory patches (nothing is written)
+   comparison only:          {"same":{"no error":35},"mixed":{"throws ReferenceError: parseErrors is not defined":1054}}
+   comparison and reporter:  {"same":{"no error":35},"mixed":{"reported: ids don't match":1054}}
+   truncated line 1 with both: reported: line1 too short
+   same object, "06251" against " 6251": reported: ids don't match (raw text comparison, as in the Java port)

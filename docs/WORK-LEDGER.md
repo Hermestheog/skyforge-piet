@@ -261,3 +261,10 @@ pointers in a 7595 × 3978 PNG. Each search uses one orbital method.
 The earliest sampled pass, clipped boundaries, time offsets, azimuths,
 peak elevation, range, shift and evaluation count form a 13-integer packet.
 See the development log for the corrected deep entry index and smoke cases.
+
+## 2026-12-13 — Pass prediction regression evidence
+
+Both the [PR run](https://github.com/Hermestheog/skyforge-piet/actions/runs/49141215242) and the
+[push run](https://github.com/Hermestheog/skyforge-piet/actions/runs/49141205687) passed at e67043f.
+The [24-suite manifest](../logs/runs/2026-12-13T17-34-56-806Z/manifest.json)
+records zero exit codes. The [numerical report](../sgp4/pass-test-results.json) matches the saved CI artifact.

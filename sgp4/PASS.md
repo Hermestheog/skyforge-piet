@@ -112,3 +112,25 @@ of the highest second at 10 ms. It compares event times and maximum
 elevation directly. It checks azimuth, range and shift at the UTC instants
 actually returned by Piet to distinguish timing error from geometry error.
 These are calculated comparisons, without observational data.
+
+## Verification at e67043f
+
+The [29-packet report](pass-test-results.json) includes 11 passes, five
+windows without a qualifying sample and 13 rejections. Tests include
+clipped events, a single visible coarse sample, multiple passes, a shortened
+last step, midnight, exact propagation endpoints and synchronous,
+half-day resonant and nonresonant deep-space orbits.
+
+| Metric | Maximum measured difference, rounded up | Test limit |
+|---|---:|---:|
+| Rise or set | 227 ms | 1000 ms |
+| Near-Earth peak time | 109 ms | 2000 ms |
+| Deep-space peak time | 435 ms | 15000 ms |
+| Peak elevation | 0.000598° | 0.02° |
+| Azimuth at returned times | 0.000969° | 0.05° |
+| Range at returned peak time | 4.863 m | 105 m |
+| Doppler at returned peak time | 0.895 Hz | 20 Hz |
+
+The [CI execution](https://github.com/Hermestheog/skyforge-piet/actions/runs/49141215242) includes all
+[24 sequential suite logs](../logs/runs/2026-12-13T17-34-56-806Z/manifest.json).
+These differences apply to the tested windows only.

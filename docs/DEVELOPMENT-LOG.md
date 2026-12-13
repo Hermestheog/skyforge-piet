@@ -1158,3 +1158,15 @@ additional cases against the same PNG hash. All 29 packets matched the
 checked stack output integer for integer. The original nine investigation
 probes and independent 15 Piet probes passed. Both station input examples
 and the original reference material were retained.
+
+## 2026-12-13 — Pass prediction regression evidence
+
+Both the [PR run](https://github.com/Hermestheog/skyforge-piet/actions/runs/49141215242) and the
+[push run](https://github.com/Hermestheog/skyforge-piet/actions/runs/49141205687) passed at e67043f.
+The [24-suite manifest](../logs/runs/2026-12-13T17-34-56-806Z/manifest.json)
+records zero exit codes. The original 574 comparisons retained identical
+stdout. The downloaded station and pass reports were byte-identical to
+the local files. All 493 station solutions and 51 rejections were retained.
+The [pass tests](../sgp4/PASS.md#verification-at-e67043f) found 11 passes,
+five empty windows and 13 rejections. Maximum edge error was 227 ms.
+Peak time differed by up to 109 ms near Earth and 435 ms in deep space.

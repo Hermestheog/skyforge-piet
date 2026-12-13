@@ -150,3 +150,26 @@ discs at fixed 1 AU for an independent check of the illuminated fraction.
 Station angles and disc fractions are compared at the UTC instants emitted
 by Piet. The reference scan cannot certify subsecond event completeness.
 Synthetic epoch shifts exercise geometry and calendar limits only.
+
+## Results for 9d1bbbd
+
+The [npiet evidence](eclipse-test-results.json) covers 21 successful
+packets and 12 rejections or propagation failures. All 30 contacts matched
+the reference in count, order and shadow state. The test includes two
+eclipses in one window, penumbra-only grazing, a synchronous equinox
+case, both poles, a decaying orbit and the model date limit.
+
+| Metric | Maximum observed difference, rounded up | Test limit |
+|---|---:|---:|
+| Contact time | 123 ms | 250 ms |
+| Sun vector norm | 8.794 km | 50 km |
+| Solar elevation | 0.000993° | 0.002° |
+| Satellite elevation | 0.001007° | 0.02° |
+| Illuminated fraction | 0.423 percentage points | 2 percentage points |
+
+These are comparisons against the stated mathematical models on the tested
+inputs. TLE uncertainty, the low-precision Sun model, the actual atmosphere
+and the spherical Earth assumption affect real contact times.
+
+The [clean run](https://github.com/Hermestheog/skyforge-piet/actions/runs/49164517318)
+preserved [all 26 suite logs](../logs/runs/2026-12-13T21-14-05-206Z/manifest.json).

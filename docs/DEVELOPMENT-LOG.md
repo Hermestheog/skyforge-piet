@@ -1269,3 +1269,17 @@ Local unmodified npiet reproduced the corrected grazing contacts at
 218518 ms and 364518 ms, 21 and 121 ms later than the reference.
 Its footer was 0 0 1 3 0 495 600000. Checked stack replay passed 21
 valid cases, 12 invalid or failed propagations and 30 shadow contacts.
+
+## 2026-12-13 — Solar verification evidence
+
+Both [push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49164517318)
+and [pull request](https://github.com/Hermestheog/skyforge-piet/actions/runs/49164527101)
+checks passed at 9d1bbbd. The [26-suite manifest](../logs/runs/2026-12-13T21-14-05-206Z/manifest.json)
+records no failures. All 18 earlier SGP4 reports matched the saved
+files byte for byte, and all 574 original equivalence cases passed.
+The [time and geometry comparisons](../sgp4/ECLIPSE.md#results-for-9d1bbbd)
+cover 30 contacts, 21 valid packets and 12 rejected or failed runs.
+All 33 npiet outputs matched the checked replay exactly, including the
+invalid completion line after decay. Maximum contact discrepancy was 123 ms.
+The solar disc estimate differed by at most 0.423 percentage points
+rounded up against independent projected disc overlap.

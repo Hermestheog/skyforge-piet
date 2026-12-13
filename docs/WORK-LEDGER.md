@@ -294,3 +294,17 @@ SHA-256 is 1365f5f3e8da15ebd5b8e23263375a294b3b2cbfdb4a10d46e58df8d9151bbd0.
 Includes an instantaneous mode, adaptive contact prediction, station
 angles and a conservative optical candidate flag. Preserved the failing
 grazing packet and the original investigation in the development log.
+
+## 2026-12-13 — Solar verification evidence
+
+Both [push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49164517318)
+and [pull request](https://github.com/Hermestheog/skyforge-piet/actions/runs/49164527101)
+checks passed at 9d1bbbd. The [26-suite manifest](../logs/runs/2026-12-13T21-14-05-206Z/manifest.json)
+records no failures. All 18 earlier SGP4 reports matched the saved
+files byte for byte, and all 574 original equivalence cases passed.
+The [time and geometry comparisons](../sgp4/ECLIPSE.md#results-for-9d1bbbd)
+cover 30 contacts, 21 valid packets and 12 rejected or failed runs.
+All 33 npiet outputs matched the checked replay exactly, including the
+invalid completion line after decay. Maximum contact discrepancy was 123 ms.
+The solar disc estimate differed by at most 0.423 percentage points
+rounded up against independent projected disc overlap.

@@ -6,7 +6,7 @@ Reviewer: Claude, 13 December 2026. Reviews issues
 in [docs/investigations](../investigations/README.md) (commits ff5dc7c, 272d031).
 Upstream files were downloaded again rather than taken from `vendor/`, and the
 scripts here share no code with Astra's runner. No implementation, vendor or
-Astra file was changed, and nothing was submitted upstream.
+Astra file was changed, and nothing was submitted upstream during the review.
 
 | Finding | Verdict | What it is |
 |---|---|---|
@@ -117,7 +117,8 @@ inputs, hashes and line references were correct. Two points need amending: the
 
 ## Recommendation
 
-1. **File #3** with `aholinch/sgp4`: [draft](proposed-upstream-issues/aholinch-sgp4.md).
+1. **File #3** with `aholinch/sgp4`: [text](proposed-upstream-issues/aholinch-sgp4.md).
+   Submitted after this review as [aholinch/sgp4#10](https://github.com/aholinch/sgp4/issues/10).
    Its CONTRIBUTING file declines pull requests, so send an issue only. The project
    may be inactive.
 2. **#2 is optional.** If filed, it belongs with CelesTrak as a documentation request,

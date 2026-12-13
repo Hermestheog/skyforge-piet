@@ -1,4 +1,4 @@
-<!-- DRAFT. Not submitted. Target: https://github.com/aholinch/sgp4/issues
+<!-- Submitted 2026-12-13 with the owner's approval: https://github.com/aholinch/sgp4/issues/10
      Searched 2026-12-13: no existing report for the JavaScript file. Issue #1 was the Java version. -->
 
 # JavaScript TLE parser never reports mismatched satellite IDs, and reporting any parse error throws

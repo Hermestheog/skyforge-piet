@@ -1091,3 +1091,6 @@ upstream files and separate scripts.
 sgp4/tle.png (3f6c45ae480b0a79a9fa39c8302483f96962d12b263ba6bfbd67c86bd5416ac1)
 passed 15 fresh probes. No runtime, vendor or prior investigation file changed,
 and no upstream issue was submitted.
+
+Follow-up, same day: finding #3 was submitted upstream with the owner's
+approval as https://github.com/aholinch/sgp4/issues/10. Finding #2 was not submitted.

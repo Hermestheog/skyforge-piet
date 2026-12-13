@@ -23,6 +23,15 @@ function add(name,input){
  assert.ok(expected.length===6&&expected.every(Number.isFinite));
  cases.push({name,input,irez:r.irez,expected});counts[r.irez]++;
 }
+const published=new Map();
+let id;
+for(const row of read('tcppver.out').toString().split(/\r?\n/)){
+ if(/^\d+ xx/.test(row)){id=Number(row.split(' ')[0]);published.set(id,[]);continue;}
+ if(!row.trim())continue;
+ published.get(id).push(row.trim().split(/\s+/).slice(0,7).map(Number));
+}
+const distance=(x,y)=>[0,3].map(k=>Math.hypot(...x.slice(k,k+3).map((v,j)=>v-y[k+j])));
+let publishedCount=0;
 const lines=read('SGP4-VER.TLE').toString().split(/\r?\n/);
 let records=0;
 for(let j=0;j<lines.length;j++)if(lines[j].startsWith('1 ')){
@@ -36,6 +45,23 @@ for(let j=0;j<lines.length;j++)if(lines[j].startsWith('1 ')){
  }
  records++;
  for(const t of [0,172800,-172800,43201,-86399])add('TLE '+tle.objectID,[...input,t]);
+ // Check original TLE precision against the published vectors, then require
+ // the PNG to pass against both the original and encoded reference states.
+ for(const [minutes,...state] of published.get(Number(tle.objectID))){
+  const t=minutes*60;
+  if(Math.abs(t)>172800||!Number.isInteger(t))continue;
+  const [pos,vel]=tle.getRV(minutes);
+  assert.equal(tle.sgp4Error,0);
+  const original=[...pos.map(x=>x*1000),...vel.map(x=>x*1e6)];
+  const values=state.map((x,j)=>x*(j<3?1000:1e6));
+  const oracleErrors=distance(original,values);
+  assert.ok(oracleErrors.every(x=>x<0.02));
+  const tokens=[...input,t];
+  let test=cases.find(c=>!c.published&&c.input.every((v,j)=>v===tokens[j]));
+  if(!test){add('published '+tle.objectID,tokens);test=cases.at(-1);}
+  test.published={minutes,values,oracleErrors,quantization:distance(test.expected,values)};
+  publishedCount++;
+ }
 }
 const base=[0,43200000,1000000,20000000,30000000,40000000,43750000,50000000,0,0];
 for(const [e,n] of [[1000000,43750000],[72000000,87490000],[15000000,130000000]]){
@@ -56,6 +82,8 @@ for(let j=0;j<10;j++){
 }
 invalid.push([...base.slice(0,2),80000000,...base.slice(3,6),278000000,0,0,0]);
 assert.equal(records,15);assert.ok(counts.every(Boolean));
+assert.equal(publishedCount,317);
+const publishedMaxima=[0,0];
 const file='sgp4/deep.png',hash=sha(readFileSync(file)),maxima=[0,0];
 function fail(data){
  mkdirSync('.work',{recursive:true});writeFileSync('.work/deep-failure.json',JSON.stringify({hash,limits,...data},null,2));
@@ -70,12 +98,18 @@ function run(input){
 }
 for(const c of cases){
  const [status,...actual]=run(c.input);
- const errors=[0,3].map(k=>Math.hypot(...actual.slice(k,k+3).map((x,j)=>x-c.expected[k+j])));
+ const errors=distance(actual,c.expected);
+ if(c.published){
+  const d=distance(actual,c.published.values);
+  if(!(d[0]<=limits.position_m&&d[1]<=limits.velocity_mm_s))fail({...c,status,actual,errors,publishedErrors:d});
+  d.forEach((x,k)=>publishedMaxima[k]=Math.max(publishedMaxima[k],x));
+  c.published.errors=d;
+ }
  if(status||errors[0]>limits.position_m||errors[1]>limits.velocity_mm_s)fail({...c,status,actual,errors});
  errors.forEach((x,k)=>maxima[k]=Math.max(maxima[k],x));Object.assign(c,{actual,errors});
 }
 for(const input of invalid){const actual=run(input);if(actual[0]!==1||actual.slice(1).some(Boolean))fail({input,actual});}
 assert.equal(sha(readFileSync(file)),hash);
-const summary={hash,limits,records,counts,valid:cases.length,invalid:invalid.length,maxima};
+const summary={hash,limits,publishedCount,publishedMaxima,records,counts,valid:cases.length,invalid:invalid.length,maxima};
 writeFileSync('sgp4/deep-test-results.json',JSON.stringify({...summary,cases,invalid_inputs:invalid,excluded},null,2)+'\n');
 console.log('PASS deep',summary);

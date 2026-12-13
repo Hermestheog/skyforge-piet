@@ -243,3 +243,11 @@ The millisecond option is confined to this image. Existing images retain
 whole-second interfaces. Added the rebuild target, sequential npiet suite,
 CI evidence paths and two runnable examples. See [station model](../sgp4/STATION.md)
 and the longitude regression in the development log.
+
+## 2026-12-13 — Station verification complete
+
+[CI for 6dd6c0f](https://github.com/Hermestheog/skyforge-piet/actions/runs/49132434399) reproduced all 19 build targets and
+passed [22 sequential suites](../logs/runs/2026-12-13T16-12-39-779Z/manifest.json).
+The [station results](../sgp4/station-test-results.json) cover 544 packets.
+The initial directory copy needed the recursive flag. The retry preserved
+the complete new run directory without replacing prior logs.

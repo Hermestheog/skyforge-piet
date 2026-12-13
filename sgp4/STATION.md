@@ -111,3 +111,26 @@ It checks the geometry against CelesTrak's
 using that fixture's [6378.1363 km radius](https://github.com/CelesTrak/fundamentals-of-astrodynamics/blob/8605af60f2dd1ef40f10bae99d4a1255d8018d65/software/python/src/valladopy/constants.py).
 The MATLAB programs are source references. Visibility and Doppler are
 derived checks. No observed radio or pointing data are used.
+
+## Results for 6dd6c0f
+
+[CI](https://github.com/Hermestheog/skyforge-piet/actions/runs/49132434399) passed all 22 suites. The [station report](station-test-results.json)
+records 120 near-Earth and 373 deep-space solutions, including 143 above
+the geometric horizon. All 51 rejection packets returned the error vector.
+Every elapsed time, method and visibility flag matched. All six TEME
+integers matched the previous image for all 421 published comparisons.
+
+| Quantity | Maximum absolute error, rounded up | Limit |
+|---|---:|---:|
+| TEME position norm, both references | 45.082 m | 100 m |
+| TEME velocity norm, both references | 56.396 mm/s | 100 mm/s |
+| Azimuth, shortest arc | 0.001792° | 0.05° |
+| Elevation | 0.001003° | 0.02° |
+| Range | 40.674 m | 105 m |
+| Range rate | 161.705 mm/s | 500 mm/s |
+| Doppler | 1.048 Hz | 20 Hz |
+
+Against the unrounded-epoch JavaScript propagation alone the maxima were
+44.462 m and 55.646 mm/s, rounded up. These are sample errors. Near the
+horizon small errors can change visibility, and azimuth becomes ill-conditioned
+near zenith. The sampled packets do not exercise the undefined azimuth sentinel.

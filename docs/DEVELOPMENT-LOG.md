@@ -1090,3 +1090,17 @@ the collision. Checked replay returned 294224 mdeg on the same packet
 (case index 17 in station-test.mjs). The checked arithmetic run covered
 493 accepted and 47 rejected inputs. Four more nearby invalid dates were
 added to isolate month-length validation from elapsed-time rejection.
+
+## 2026-12-13 — Station verification complete
+
+[CI for 6dd6c0f](https://github.com/Hermestheog/skyforge-piet/actions/runs/49132434399) reproduced all 19 build targets and
+passed [22 sequential suites](../logs/runs/2026-12-13T16-12-39-779Z/manifest.json).
+The original 574 equivalence cases retained byte-identical stdout.
+All 20 pre-existing PNGs and seven vendor files matched 272d031 byte for byte.
+The station run passed 493 valid and 51 invalid inputs. The local offline
+npiet run used the first 47 rejection cases. All 493 local solutions matched
+CI and the checked stack replay exactly. CI also rejected all four added
+calendar-only cases. The longitude regression returned 294224 mdeg in
+unmodified npiet. All 421 earlier published TEME outputs were retained.
+See [errors and limits](../sgp4/STATION.md#results-for-6dd6c0f) and the
+[complete report](../sgp4/station-test-results.json).

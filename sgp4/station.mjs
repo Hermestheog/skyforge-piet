@@ -95,6 +95,7 @@ function output(c,mode,root){
  set('rangeRate',div(add(mul('radial',along('velx','vely')),
   mul('Esite',sub(east('velx','vely'),'spin')),mul('Zsite','velz')),add('rho',not('rho'))));
  set('shift',neg(div(mul('rangeRate','siteCarrier'),299792458)));
+ if(c.sample)return c.sample(c,mode);
  const values=[mode,'seconds','posx','posy','posz','velx','vely','velz',
   'azimuth','elevation',div(add('rho',5),10),'rangeRate','shift',not(gt(0,'Usite'))];
  c.output(not('valid'));values.forEach((v,j)=>c.output(mul('valid',v),j===values.length-1));

@@ -40,7 +40,9 @@
    and propagates the orbit. See [input examples and limits](../sgp4/TLE.md).
 8. **[Native UTC and station tracking](../sgp4/STATION.md)** combines TLE
    parsing, millisecond propagation, WGS-84 look angles and Doppler in Piet.
-9. **SkyForge integration:** feed input to the Piet executable and display its
+9. **[Native satellite pass prediction](../sgp4/PASS.md)** searches a bounded
+   window in Piet and refines the first sampled pass above an elevation mask.
+10. **SkyForge integration:** feed input to the Piet executable and display its
    output in a host UI. Orbital computation stays in the PNG.
 
 The v0.2.0 release contains the two-body baseline. This development branch adds

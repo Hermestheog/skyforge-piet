@@ -34,6 +34,7 @@ export function program(parse=null,observation=null){
   return b;
  }
  const n=branch(),d=branch();
+ observation?.begin?.(n,1);observation?.begin?.(d,2);
  for(const [key,lo,hi] of [['ecc',0,2500000],['incl',0,1700000],['seconds',-86400*ticks,86400*ticks]])
   n.set('valid',mul('valid',inside(key,lo,hi)));
  for(const [key] of fields)n.set(key,sel('valid',key,key==='motion'?1000000000:0));

@@ -251,3 +251,13 @@ passed [22 sequential suites](../logs/runs/2026-12-13T16-12-39-779Z/manifest.jso
 The [station results](../sgp4/station-test-results.json) cover 544 packets.
 The initial directory copy needed the recursive flag. The retry preserved
 the complete new run directory without replacing prior logs.
+
+## 2026-12-13 — First sampled pass above a mask
+
+Synced PR #4 at 9121023 and retained both investigations. Added native
+Piet return paths to the renderer. The [pass image](../sgp4/PASS.md)
+contains 1049662 mapped instructions, 172 input guards and two repeat
+pointers in a 7595 × 3978 PNG. Each search uses one orbital method.
+The earliest sampled pass, clipped boundaries, time offsets, azimuths,
+peak elevation, range, shift and evaluation count form a 13-integer packet.
+See the development log for the corrected deep entry index and smoke cases.

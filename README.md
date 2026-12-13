@@ -4,6 +4,17 @@
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
 
+**[Native pass prediction](sgp4/PASS.md)** runs in [pass.png](sgp4/pass.png).
+Give it the station packet plus duration, sampling interval and elevation
+mask. The image finds the first sampled pass and reports rise, peak, set,
+azimuths, peak elevation, range and Doppler. Boundary flags identify
+clipped passes. Short passes can fall between samples.
+
+~~~sh
+npiet -q -w -uu -cs 1 sgp4/pass.png < examples/pass-near.txt
+npiet -q -w -uu -cs 1 sgp4/pass.png < examples/pass-deep.txt
+~~~
+
 **[UTC station tracking](sgp4/STATION.md)** runs in [station.png](sgp4/station.png).
 Feed it a raw TLE, UTC timestamp, WGS-84 station coordinates and carrier
 frequency. Piet selects the SGP4 method and returns a TEME state, azimuth,

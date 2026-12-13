@@ -1,4 +1,4 @@
-**Pending independent verification.** Please reproduce this against the pinned originals and record any counterexamples here. Keep the investigation in SkyForge Piet until review is complete.
+**Confirmed.** The [independent review](../../independent-review/README.md) also reproduced the error-reporting exception with short lines in the unmodified parser. See [upstream issue 10](https://github.com/aholinch/sgp4/issues/10).
 
 ## Source snapshot
 

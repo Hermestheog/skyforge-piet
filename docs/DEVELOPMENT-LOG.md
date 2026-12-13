@@ -1125,3 +1125,36 @@ calendar-only cases. The longitude regression returned 294224 mdeg in
 unmodified npiet. All 421 earlier published TEME outputs were retained.
 See [errors and limits](../sgp4/STATION.md#results-for-6dd6c0f) and the
 [complete report](../sgp4/station-test-results.json).
+
+## 2026-12-13 — Review sync and native pass loops
+
+Fast-forwarded to merge 9121023. Both the independent review and the
+station verification entry survived. [Merge CI](https://github.com/Hermestheog/skyforge-piet/actions/runs/49138265742)
+passed. Reproduced the two original offline investigations, linked the
+independent verdicts in their indexes and added the two sets of executable
+probes to the sequential test runner. The station test and the new pass
+test now import one reference-only module. All 493 existing reference
+states and views were reproduced within 0.00001 in their recorded units,
+and the same 51 packets were rejected by the saved station suite.
+
+The first loop build reported deep_start 404420 in the build summary.
+That inherited straight-line offset missed the near-Earth repeat pointer
+and its 704 exit instructions. Corrected the index to 405125, included
+the exit rows in the count and added a build assertion comparing every
+mapped instruction index, operation and label with the assembly.
+The PNG hash remained 333ea81f4b9e2ce7302d67d8f6a32eb071e73a7d34e5a361026b4a3b41e474d9.
+No incorrect pixel or execution result was observed from this metadata error.
+
+The first smoke packets appended 120, 60 and 0 on separate lines to
+each station example. Both returned flags 3, offsets 0 and 120000 ms
+and 31 evaluations. The near-Earth peak was at the start and the deep
+peak at the end. The longer examples now cover both crossings. Checked
+stack replay passed 16 valid searches and 13 malformed or out-of-domain
+packets. Local rebuild reproduced all 20 targets. All 21 prior PNGs
+and seven vendor files matched the merge commit byte for byte.
+
+Local offline npiet ran the first 24 pass packets and then the five
+additional cases against the same PNG hash. All 29 packets matched the
+checked stack output integer for integer. The original nine investigation
+probes and independent 15 Piet probes passed. Both station input examples
+and the original reference material were retained.

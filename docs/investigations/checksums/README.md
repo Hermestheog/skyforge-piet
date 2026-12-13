@@ -1,4 +1,4 @@
-**Pending independent verification.** Please reproduce this against the pinned originals and record any counterexamples here. Keep the investigation in SkyForge Piet until review is complete.
+**Partially confirmed.** The [independent review](../../independent-review/README.md) reproduced all five mismatches and traced the digits to earlier records. The orbital changes were intentional. The reason the checksums were retained remains uncertain.
 
 ## Source snapshot
 

@@ -3,7 +3,7 @@ import {spawnSync} from 'node:child_process';
 import {mkdirSync,writeFileSync} from 'node:fs';
 const dir=`logs/runs/${new Date().toISOString().replace(/[:.]/g,'-')}`;
 mkdirSync(dir,{recursive:true});const results=[];
-for(const script of ['test.mjs','equivalence.mjs','verify-layout.mjs','tracking/test.mjs','sgp4/test.mjs','sgp4/secular-test.mjs','sgp4/atmosphere-test.mjs','sgp4/drag-test.mjs','sgp4/drag-ecc-test.mjs','sgp4/wide-test.mjs','sgp4/full-test.mjs','sgp4/deep-time-test.mjs','sgp4/lunar-test.mjs','sgp4/lunar-diagnostics-test.mjs','sgp4/dscom-test.mjs','sgp4/dpper-test.mjs','sgp4/dsinit-test.mjs','sgp4/dspace-test.mjs','sgp4/deep-test.mjs','sgp4/unified-test.mjs','sgp4/tle-test.mjs','sgp4/station-test.mjs']){
+for(const script of ['test.mjs','equivalence.mjs','verify-layout.mjs','tracking/test.mjs','sgp4/test.mjs','sgp4/secular-test.mjs','sgp4/atmosphere-test.mjs','sgp4/drag-test.mjs','sgp4/drag-ecc-test.mjs','sgp4/wide-test.mjs','sgp4/full-test.mjs','sgp4/deep-time-test.mjs','sgp4/lunar-test.mjs','sgp4/lunar-diagnostics-test.mjs','sgp4/dscom-test.mjs','sgp4/dpper-test.mjs','sgp4/dsinit-test.mjs','sgp4/dspace-test.mjs','sgp4/deep-test.mjs','sgp4/unified-test.mjs','sgp4/tle-test.mjs','sgp4/station-test.mjs','scripts/reference-probes.mjs','sgp4/pass-test.mjs']){
   const start=Date.now(),p=spawnSync(process.execPath,[script],{encoding:'utf8',maxBuffer:10e6});
   const log=`${script.replaceAll('/','-')}.log`;
   const output=(p.stdout||'')+(p.stderr||'')+(p.error?String(p.error):'');

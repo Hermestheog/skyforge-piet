@@ -9,7 +9,8 @@ export function render(ops,errorOps,fork=null){
   const split=ops.findLastIndex(o=>o.op==='guard_input')+1;
   const prefix=ops.slice(0,split),body=ops.slice(split);
   const prefixSize=prefix.reduce((n,o)=>n+(o.op==='guard_input'?14:o.op==='skip_cr'?32:size(o)),0);
-  const width=prefixSize+40,capacity=width-(fork?80:50);
+  const loop=!!fork?.near.finish;
+  const width=prefixSize+40,capacity=width-(loop?160:fork?80:50);
   function pack(code){
     const rows=[];let row=[],used=0;
     for(const op of code){if(used+size(op)>capacity){rows.push(row);row=[];used=0;}row.push(op);used+=size(op);}
@@ -22,8 +23,14 @@ export function render(ops,errorOps,fork=null){
     const first=rows.shift();rows.unshift(first.slice(0,1),first.slice(1));
   }
   const near=fork?pack(fork.near):[],deep=fork?pack(fork.deep):[];
-  const pointerY=bodyY+rows.length*8,nearY=pointerY+16,deepY=nearY+near.length*8+40;
-  const height=fork?deepY+deep.length*8+40:pointerY+40;
+  const nearExit=loop?pack(fork.near.finish):[],deepExit=loop?pack(fork.deep.finish):[];
+  if(loop)for(const group of [near,deep]){
+    if(group.length%2===0){const first=group.shift();group.unshift(first.slice(0,1),first.slice(1));}
+  }
+  const pointerY=bodyY+rows.length*8,nearY=pointerY+16;
+  const extra=exit=>loop?24+exit.length*8:0;
+  const deepY=nearY+near.length*8+40+extra(nearExit);
+  const height=fork?deepY+deep.length*8+40+extra(deepExit):pointerY+40;
   const pixels=Buffer.alloc(width*height*3),occupied=new Set();
   function put(x,y,color,gate=false){assert.ok(x>=0&&x<width&&y>=0&&y<height,`${x},${y} out`);
     const key=y*width+x;if(occupied.has(key)){const old=pixels.subarray(key*3,key*3+3).toString('hex');assert.ok(old===color||gate&&old==='ffffff',`Overlap ${x},${y}`);}
@@ -61,7 +68,7 @@ export function render(ops,errorOps,fork=null){
   put(x,0,colors[h][l]);
   let index=split;
   function raster(group,top,halt=true){
-    const bands=[],inset=fork?40:25,right=fork?width-18:width-8;
+    const bands=[],inset=loop?80:fork?40:25,right=loop?width-60:fork?width-18:width-8;
     group.forEach((r,ri)=>{const left=ri%2===0,d=left?-1:1,y=top+ri*8;let px=left?width-inset:inset,h=0,l=0;const start=[px,y];
       for(const o of r){map.push({index:index++,x:px,y,op:o.op,label:o.label});for(let k=0;k<size(o);k++)put(px+k*d,y,colors[h][l]);px+=size(o)*d;const [dh,dl]=deltas[o.op];h=(h+dh)%6;l=(l+dl)%3;}
       put(px,y,colors[h][l]);bands.push({start,end:[px,y],left});
@@ -82,11 +89,32 @@ export function render(ops,errorOps,fork=null){
     put(px,pointerY,colors[0][0]);put(...pivot,colors[3][1]);
     // A clockwise turn enters near-Earth. Straight ahead follows the
     // outermost column past the near-Earth rows to the deep-space entry.
-    const n=raster(near,nearY),d=raster(deep,deepY);
+    function branch(group,top,exit){
+      if(!loop)return raster(group,top);
+      const bands=raster(group,top,false),last=bands.at(-1);
+      const y=top+group.length*8,turn=width-42,finish=y+24;
+      // A three-quarter turn revisits the branch with a clean stack frame.
+      // Straight ahead leads to the single output and halt path.
+      route([last.end,[8,last.end[1]],[8,y],[turn-1,y]]);
+      map.push({index:index++,x:turn-1,y,op:'pointer',label:'repeat if 3'});
+      put(turn-1,y,colors[0][0]);put(turn,y,colors[3][1]);
+      const tail=raster(exit,finish);
+      route([[turn,y],[width-24,y],[width-24,finish],tail[0].start]);
+      return bands;
+    }
+    const n=branch(near,nearY,nearExit),d=branch(deep,deepY,deepExit);
     route([pivot,[px+1,nearY],n[0].start]);
     route([pivot,[width-8,pointerY],[width-8,deepY],d[0].start]);
+    if(loop)for(const [group,top] of [[near,nearY],[deep,deepY]]){
+      // The yellow corner doubles as a straight white-separated crossing
+      // on first entry. Re-entry approaches it from below with a pushed 3.
+      const x=width-42;
+      for(let y=top+1;y<top+group.length*8;y++)put(x,y,'ffffff');
+      for(let k=2;k<=4;k++)put(x,top+k,'0000c0',true);
+      put(x,top+1,'c0c0ff',true);put(x,top,'ffff00',true);
+    }
   }
-  return {width,height,pixels,map,branches:prefix.filter(o=>o.op==='guard_input').length,rows:rows.length+near.length+deep.length+(fork?1:0)};
+  return {width,height,pixels,map,branches:prefix.filter(o=>o.op==='guard_input').length,rows:rows.length+near.length+deep.length+nearExit.length+deepExit.length+(fork?1:0)};
 }
 function crc32(b){let c=0xffffffff;for(const x of b){c^=x;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;}
 function chunk(t,d){const body=Buffer.concat([Buffer.from(t),d]),n=Buffer.alloc(4),c=Buffer.alloc(4);n.writeUInt32BE(d.length);c.writeUInt32BE(crc32(body));return Buffer.concat([n,body,c]);}

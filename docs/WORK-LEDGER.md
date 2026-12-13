@@ -155,3 +155,32 @@ Evidence is in logs/runs/2026-12-13T13-56-29-898Z/ and sgp4/dspace-test-results.
 This component starts at epoch and covers +/-48 hours with supplied recovered
 motion and gravity rates. Drag, periodic corrections and final Cartesian output
 still require integration into the deep-space path.
+
+## 2026-12-13 | Integrated deep-space TEME verification
+
+[GitHub Actions 49120468353](https://github.com/Hermestheog/skyforge-piet/actions/runs/49120468353)
+verified 79db2f32c7b3bd7f5e66ffa1bf4f15dfda68e58a. All 19 sequential suites
+passed, including 574 original equivalence cases and 636 near-Earth cases.
+All 16 images rebuilt identically. Byte comparisons against 9b22568 confirmed
+all 24 earlier PNG and vendor files were unchanged.
+
+The integrated deep.png contains 589891 core instructions. Its SHA-256
+be856f8e9c531752f83635b3800f60d487d3e038e08fcbad47567fc4a4cc65ce matches
+the downloaded report. The first local run passed 130 comparisons and 41
+rejections. Its archived report and the expanded CI report agree on every
+overlapping output and the entire rejection set. The signed drag overflow
+regressions pass with the original limits. No interpreter changes were needed.
+
+All 426 Vallado comparisons passed across 68 nonresonant, 202 synchronous
+and 156 half-day states. The 317 direct published comparisons are a subset.
+All 41 input and geometry rejections passed. Maximum vector errors rounded
+upward were 10.058 m and 5.013 mm/s against the encoded-input reference and
+11.759 m and 5.015 mm/s against published vectors. Original TLE reference
+errors were below 0.000009 m and 0.000853 mm/s. Input quantization alone
+changed the reference by up to 8.656 m and 6.308 mm/s.
+
+See logs/runs/2026-12-13T14-18-12-417Z/, sgp4/deep-test-results.json and
+sgp4/DEEP.md. The validated scope uses ten integer inputs, +/-48 hours,
+initial perigee at least 200 km and the documented element and state guards.
+Raw TLE parsing, automatic near/deep selection and station tracking are
+outside this image.

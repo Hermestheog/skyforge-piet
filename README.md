@@ -12,8 +12,11 @@ coefficients and the common s/z terms; all 320 independent comparison/error case
 to a supplied mean state. [Deep-space initialization](sgp4/DSINIT.md) computes
 secular rates and seeds synchronous and half-day resonance with 248 passing cases.
 [Deep-space integration](sgp4/DSPACE.md) advances mean elements up to 48 hours
-either side of epoch. All 250 integration cases, all 18 suites and all 15 image
-rebuild checks pass. End-to-end deep-space position and velocity remain unfinished.
+either side of epoch. All 250 component tests pass.
+The [integrated deep-space propagator](sgp4/DEEP.md) now computes position
+and velocity from ten input integers in one executable image. All 467 cases
+pass, including 317 published vectors. CI passes all 19 suites and reproduces
+all 16 images.
 See the [work ledger](docs/WORK-LEDGER.md) for evidence and remaining work.
 
 **Satellite tracking computed by executable images.** The PNG files are Piet
@@ -40,9 +43,15 @@ forward or backward. All 636 cases pass in unmodified npiet, including 104 direc
 published states with original B*. Runtime orbital mathematics stays in the PNG.
 See [instructions, numerical limits and results](sgp4/FULL.md).
 
-The earlier [epoch](sgp4/README.md) and [B*=0](sgp4/PROPAGATION.md) programs remain
-unchanged. Deep-space dynamics, TLE parsing and SGP4 station tracking remain
-separate work in the [roadmap](docs/ROADMAP.md).
+**Bounded deep-space SGP4** runs in [deep.png](sgp4/deep.png). It accepts
+the epoch, six mean elements, signed B* and elapsed seconds. The image
+recovers mean motion and advances nonresonant, synchronous and half-day
+orbits up to 48 hours from epoch. It requires at least 200 km initial perigee.
+See the [input bounds and runnable example](sgp4/DEEP.md).
+
+The earlier [epoch](sgp4/README.md) and [B*=0](sgp4/PROPAGATION.md) programs
+remain unchanged. See the [roadmap](docs/ROADMAP.md) for TLE parsing and
+SGP4 station tracking.
 
 ## Run the PNGs
 

@@ -2,8 +2,10 @@
 
 **Pending independent verification.** These are local investigations. No upstream issue has been filed. Check the pinned originals first and record any disagreement, environment details and interpretation in the relevant SkyForge Piet issue.
 
-- [Verification fixture checksums](checksums/README.md) asks whether error-test records were meant to pass strict validation.
-- [JavaScript catalog comparison](catalog-id/README.md) tests whether the parser compares the two input lines.
+- [Issue #2](https://github.com/Hermestheog/skyforge-piet/issues/2) · [Verification fixture checksums](checksums/README.md) asks whether error-test records were meant to pass strict validation.
+- [Issue #3](https://github.com/Hermestheog/skyforge-piet/issues/3) · [JavaScript catalog comparison](catalog-id/README.md) tests whether the parser compares the two input lines.
+
+[Original evidence commit](https://github.com/Hermestheog/skyforge-piet/commit/ff5dc7c2e3066dc6cb2d00c0bb26a2ed1fa37776)
 
 ## Reproduce offline
 

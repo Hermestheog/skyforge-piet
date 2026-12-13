@@ -855,3 +855,23 @@ The saved J2000 example executed directly in npiet and matched its report.
 All 22 previous PNG and vendor files matched fc0221e byte for byte. The
 cutoff precision and test coverage findings were resolved before acceptance.
 Time integration and end-to-end deep-space state verification remain ahead.
+
+## 2026-12-13 — dspace integration and phase seam
+
+The bounded image restarts from epoch and encodes four 720-minute integration
+stages. The independent suite reached the expected missing-image failure before
+assembly. The first PNG had SHA-256
+63a5d8ad5a4456d3a8711821da5888d4aa8ddc619d7091638aa540f8413aaa29.
+Review identified an initial longitude seam and the interpreter reproduced it.
+
+    0 43200000 1000000 20000000 30000000 40000000 43750000 429496120 0 0 0 0
+
+The first PNG returned xli 0 and mm 4.2949612 instead of 6.283185294356528
+and 10.578146507179586. The Q8 GST truncation happened before xlamo reduction.
+The revised emitter reads the existing epoch microsecond register and retains
+Q11 precision through both the initial phase and sidereal-time reductions.
+Direct npiet execution now gives 6.28318529 and 10.57814650. Original probes
+are archived in logs/2026-12-13/. The test retains raw angles, includes both
+resonance families at phase seams and adjacent resonance classification inputs,
+and counts TLE records separately from their three evaluation times. The
+comparison limits are unchanged.

@@ -3,6 +3,17 @@
 **Development status (2026-12-13):** `v0.3.0` is the verified bounded near-Earth
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
+
+**[Unified SGP4](sgp4/UNIFIED.md)** uses [one executable PNG](sgp4/unified.png)
+to choose near-Earth or deep-space propagation from the recovered period.
+Feed it epoch and scaled TLE elements, elapsed seconds and signed B*.
+It returns a method code and TEME position and velocity. See the
+[near-Earth](examples/unified-near.txt) and [deep-space](examples/unified-deep.txt)
+examples and [branch limits](sgp4/UNIFIED.md#interface).
+All [550 unified checks](sgp4/unified-test-results.json) pass, including
+421 published state vectors. [CI](https://github.com/Hermestheog/skyforge-piet/actions/runs/49123329610)
+passed all 20 suites and reproduced all 17 images.
+
 The branch also includes a verified [deep-space epoch kernel](sgp4/DEEP-TIME.md).
 Its standalone 256-case suite passes and is now included in `npm test` and CI.
 The new [lunar-orientation kernel](sgp4/LUNAR.md) adds 361 passing cases.
@@ -15,8 +26,7 @@ secular rates and seeds synchronous and half-day resonance with 248 passing case
 either side of epoch. All 250 component tests pass.
 The [integrated deep-space propagator](sgp4/DEEP.md) now computes position
 and velocity from ten input integers in one executable image. All 467 cases
-pass, including 317 published vectors. CI passes all 19 suites and reproduces
-all 16 images.
+pass, including 317 published vectors. The earlier standalone images remain available.
 See the [work ledger](docs/WORK-LEDGER.md) for evidence and remaining work.
 
 **Satellite tracking computed by executable images.** The PNG files are Piet

@@ -978,3 +978,27 @@ a function. Calling the array's map method fixed the TypeError. A fresh
 assembly produced 218982ad8e4e3ec5f393bd0e8316bda2139ed848c66115d2e8fe546fbfc707fd.
 Direct npiet now gives 0 2 -7175530 9847959 1242529 -4619841 -3345073 -166073.
 Increasing the third token by one selects method 1 as Vallado requires.
+
+## 2026-12-13 | Unified executable accepted
+
+[CI run 49123329610](https://github.com/Hermestheog/skyforge-piet/actions/runs/49123329610)
+verified 71394a4bf0af3c7c6dc0ca85f2d43db14ca5e92d. All 20 suites passed
+in unmodified npiet, including 574 original equivalence tests, 636 standalone
+near-Earth cases and 467 standalone deep-space cases. All 17 images rebuilt
+identically. All 25 pre-existing PNG and vendor files matched c6c0b82 byte
+for byte. All 889869 instruction map entries matched the assembly.
+
+The unified image hash 218982ad8e4e3ec5f393bd0e8316bda2139ed848c66115d2e8fe546fbfc707fd
+matched the downloaded evidence. All 139 near-Earth and 364 deep-space
+methods and state comparisons passed. All 47 rejection packets matched.
+The 76 boundary cases include all 16 Q8 failures. A raw TLE cutoff would
+misclassify 32 inputs. The separate 12000-case selector replay passed.
+The two documented commands matched both the local direct output and CI.
+
+All 421 published comparisons reproduced the corresponding standalone
+integer vectors exactly. Maximum published Euclidean position and velocity
+errors rounded upward were 45.082 m and 56.396 mm/s for 104 near-Earth
+states and 11.759 m and 5.015 mm/s for 317 deep-space states. No tolerance
+changed. See sgp4/UNIFIED.md for input bounds, sgp4/unified-test-results.json
+for case evidence, sgp4/selector-audit-results.json for replay results and
+logs/runs/2026-12-13T14-45-53-200Z/ for the sequential suite logs.

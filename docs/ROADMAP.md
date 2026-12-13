@@ -31,7 +31,11 @@
    epoch. The [integrated PNG](../sgp4/DEEP.md) connects mean-motion recovery,
    gravity rates, signed drag, resonance, periodic corrections and TEME
    conversion. The input bounds include a 200 km minimum initial perigee.
-6. **SkyForge integration:** feed input to the Piet executable and display its
+6. **Automatic method selection** in [unified.png](../sgp4/unified.png)
+   uses WGS-72 recovered period and a Piet pointer to select one propagation
+   path. The [common input format](../sgp4/UNIFIED.md) uses scaled TLE units
+   and reports which method produced the TEME state.
+7. **SkyForge integration:** feed input to the Piet executable and display its
    output in a host UI. Orbital computation stays in the PNG.
 
 The v0.2.0 release contains the two-body baseline. This development branch adds

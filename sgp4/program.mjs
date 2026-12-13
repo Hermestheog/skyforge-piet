@@ -7,7 +7,7 @@ import {advanceFullDrag} from './full-drag.mjs';
 const fq=(a,b)=>div(mul(a,Q),b),rad=a=>div(mul(a,PI),1800000);
 // The original tracker's sqrt deliberately has a smaller result domain.
 // This local root supports fixed-point semimajor axes > 1 Earth radius.
-function root(c,out,n){c.scope(out,(s,v)=>{
+export function root(c,out,n){c.scope(out,(s,v)=>{
   s('r',0);
   for(let b=2**30;b>=1;b/=2){s('trial',add(v('r'),b));s('r',add(v('r'),mul(b,not(gt(mul(v('trial'),v('trial')),n)))));}
   c.set(out,v('r'));
@@ -45,9 +45,13 @@ export function program({secular=false,full=false}={}){
   // Default mode is epoch only. Optional mode advances the B*=0 subset.
   if(secular)advanceSecular(c);
   if(full)advanceFullDrag(c,root);
+  return cartesian(c,secular);
+}
+export function cartesian(c,secular=true,deep=false){
+  const set=(n,e)=>c.set(n,e);
   set('aycof',div(fx(234507,'is'),2));
   set('xlcof',fq(div(fx(fx(234507,'is'),add(3*Q,mul(5,'ic'))),4),add(Q,'ic')));
-  set('e',sel(gt(100,'e'),100,'e')); // SGP4 eccentricity floor 1e-6.
+  if(!deep)set('e',sel(gt(100,'e'),100,'e')); // SGP4 eccentricity floor 1e-6.
   sincos(c,'w',secular?'argAngle':rad('argp'));
   set('axnl',fx('e','wc'));set('temp',fq(Q,fx('am',sub(Q,fx('e','e')))));
   set('aynl',add(fx('e','ws'),fx('temp','aycof')));

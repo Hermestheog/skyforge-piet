@@ -22,14 +22,21 @@ export function initializeSecular(c){
   set('nmH',div(mul('nkH',H),add(H,'deltaH')));
   axis(c,'am','nmH');set('nm',div('nmH',100));
 }
-export function advanceSecular(c){
+export function gravityRates(c,deep=false){
   const set=(n,e)=>c.set(n,e);
   set('p0',fx('am','omeosq'));set('pinvsq',fq(Q,fx('p0','p0')));set('ci4',fx('ci2','ci2'));
   // Preserve small J2^2 and J4 terms with 1e12-scaled rates. Products are
   // transient 64-bit stack values; every stored coefficient still fits int32.
+  // Deep-space rates use one more decimal place for the 48-hour span.
+  if(deep){
+    set('s1P',div(mul(3,fx(div(mul(10826160,'nmH'),10000000),'pinvsq')),2));
+    set('s2P',div(fx(div(mul('s1P',1082616),1000000000),'pinvsq'),2));
+    set('s3P',div(mul(15,fx(fx(div(mul(16559700,'nmH'),H),'pinvsq'),'pinvsq')),32));
+  }else{
   set('s1P',div(mul(3,fx(div(mul(1082616000,'nmH'),H),'pinvsq')),2));
   set('s2P',div(fx(div(mul('s1P',1082616000),P),'pinvsq'),2));
   set('s3P',div(mul(15,fx(fx(div(mul(1655970,'nmH'),H),'pinvsq'),'pinvsq')),32));
+  }
   set('meanRateP',add(div(fx(fx('s1P','rteosq'),'con41'),2),
     div(fx(fx('s2P','rteosq'),add(sub(13*Q,mul(78,'ci2')),mul(137,'ci4'))),16)));
   set('argRateP',add(neg(div(fx('s1P',sub(Q,mul(5,'ci2'))),2)),
@@ -37,6 +44,10 @@ export function advanceSecular(c){
     fx('s3P',add(sub(3*Q,mul(36,'ci2')),mul(49,'ci4')))));
   set('nodeRateP',add(neg(fx('s1P','ic')),fx(add(div(fx('s2P',sub(4*Q,mul(19,'ci2'))),2),
     mul(2,fx('s3P',sub(3*Q,mul(7,'ci2'))))),'ic')));
+}
+export function advanceSecular(c){
+  gravityRates(c);
+  const set=(n,e)=>c.set(n,e);
   // Divide by 60 to convert seconds to minutes, and by the scale ratio.
   // Wrap before storing: an unwrapped day of mean anomaly exceeds int32.
   set('meanAngle',wrap(add(rad('mean'),div(mul('nmH','seconds'),6000),div(mul('meanRateP','seconds'),600000))));

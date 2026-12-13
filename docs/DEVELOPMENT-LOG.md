@@ -896,3 +896,27 @@ Evidence is in logs/runs/2026-12-13T13-56-29-898Z/ and sgp4/dspace-test-results.
 This component starts at epoch and covers +/-48 hours with supplied recovered
 motion and gravity rates. Drag, periodic corrections and final Cartesian output
 still require integration into the deep-space path.
+
+## 2026-12-13 | Integrated deep-space image and signed drag overflow
+
+Before assembly the independent test reached ENOENT for sgp4/deep.png.
+The first image (ca94c73e15b0709d40862a298b2e63bcfb53026e1c492b2e2fe00188e603b593)
+failed on the negative B* and negative time case in examples/deep-half-day.txt.
+The position missed by 978644.38 m. The signed-drag-overflow archive in
+logs/2026-12-13/ contains the exact reference and npiet vectors.
+
+A checked replay of emitted operations exposed a second example at instruction
+56149. The dragM product reached 4928448264751702633110, beyond signed int64.
+
+    0 0 46400000 0 0 0 278000000 0 20000000 172800
+
+Vallado gave approximately -8033195 -10999057 -1441 5027816 -832638 -98.
+The original PNG returned -10508354 -10340967 -1360 4344912 -1623748 -201.
+Reducing cc1*t to Q10 before multiplication protects the mean and node terms.
+The corrected image also uses the inverse cubic drag factor for motion and
+keeps the 42 km atmosphere constant at higher precision through division.
+Its hash is be856f8e9c531752f83635b3800f60d487d3e038e08fcbad47567fc4a4cc65ce.
+Direct npiet output was -8033205 -10999055 -1440 5027812 -832639 -98.
+The half-day reproducer now matches examples/deep-half-day.expected.txt.
+Both geometries have regression cases with opposite B* signs, zero B* and
+both time directions. The original 100 m and 100 mm/s norm limits stand.

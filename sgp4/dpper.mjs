@@ -5,6 +5,9 @@ import {commonCoefficients} from './dscom.mjs';
 const abs=x=>sel(gt(0,x),neg(x),x);
 export function periodics(c){
  commonCoefficients(c);
+ return applyPeriodics(c);
+}
+export function applyPeriodics(c){
  const set=(n,e)=>c.set(n,e);
  for(const [prefix,phase,rate,twiceE,groups] of [
   ['sun','zmos',1194590,3350000,['se2 se3','si2 si3','sl2 sl3 sl4','sgh2 sgh3 sgh4','sh2 sh3']],

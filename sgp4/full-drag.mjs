@@ -23,6 +23,7 @@ export function advanceFullDrag(c,root){
     'axisRatioH','axisTargetH','axisTrialH','axisSquareH','axisCubeH',
     'dragJ2H','geometryNkP','geometryNmP','foldMagnitude','foldLimit','foldInput']);
   const set=(n,e)=>c.set(n,e);
+  const ticks=c.ticks??1;
   const guardedFold=(out,a,b,d)=>{
     set('foldMagnitude',sel(not(not(b)),abs(b),1));
     // Conservative bound avoids overflowing the bound calculation itself
@@ -112,7 +113,7 @@ export function advanceFullDrag(c,root){
   // coef1 below represents coef1*S³. Corrections retain scale 1e10 until
   // their final sum, avoiding early loss of a small cc1 before time folding.
   guardedFold('coefBT','coef1','bstar',sel(gt('coefRange',2),6,sel(gt('coefRange',1),6000,1000000000)));
-  guardedFold('coefBT','coefBT','seconds',sel(gt('coefRange',1),1,sel('coefRange',600,6000000)));
+  guardedFold('coefBT','coefBT','seconds',sel(gt('coefRange',1),ticks,sel('coefRange',600*ticks,6000000*ticks)));
   set('scaledDH',sel('valid','scaledDH',10000000000));
   set('psi',sel('valid','psi',Q));
   set('baseBT',md('coefBT','nmH',10000000000));
@@ -140,7 +141,8 @@ export function advanceFullDrag(c,root){
   // cc3/omgcof and xmcof use the unmodified coef, not coef1.
   set('eccActive',mul(mul('normal','dragActive'),gt('e',10000)));set('safeE',sel('eccActive','e',Q));set('safeEEta',sel('eccActive','eeta',Q));
   set('coef0BT',md(mul('normal','coef'),'bstar',1000000000));
-  set('coef0BT',mul(md('coef0BT','seconds',600000000),'coefScale'));
+  const folded=md('coef0BT','seconds',600000000);
+  set('coef0BT',mul(ticks===1?folded:div(folded,ticks),'coefScale'));
   set('delomg',mul('eccActive',fx(fq(fx(div(mul('coef0BT','nmH'),10000000000),469014),'dragD'),fq(fx('is','w0c'),'safeE'))));
   set('coef0B',mul(div(md(mul('normal','coef'),'bstar',1000000000),10000000),'coefScale'));
   sincos(c,'m0',rad('mean'));sincos(c,'mdf','meanAngle');
@@ -153,7 +155,7 @@ export function advanceFullDrag(c,root){
   set('cc5B',mul(2,fx(fx(fx('coef1B','am'),'omeosq'),add(Q,div(mul(11,add('eta2','eeta')),4),fx('eeta','eta2')))));
   set('tempe',add('tempe',mul('normal',fx('cc5B',sub('mms','m0s')))));
   // nodecf*t² = 3.5*omeosq*xhdot1*t*X.
-  set('nodeDrag',div(mul(7,fx(fx('omeosq',neg(div(mul(fx('s1P','ic'),'seconds'),600000))),'X')),2));
+  set('nodeDrag',div(mul(7,fx(fx('omeosq',neg(div(mul(fx('s1P','ic'),'seconds'),600000*ticks))),'X')),2));
   set('nodeAngle',wrap(add('nodeAngle','nodeDrag')));
   // Higher time terms retain scale 1e10: rounding X² at Q can discard a
   // meaningful d2*t² correction before the a/(a-s) amplification.
@@ -168,7 +170,7 @@ export function advanceFullDrag(c,root){
     div(add(mul(3,'D4'),mul(12,fx('X','D3')),mul(6,div(mul('D2','D2'),10000000000)),mul(15,div(mul('X2',add(mul(2,'D2'),'X2')),10000000000))),5)))));
   // Both phase factors can exceed sqrt(INT64_MAX); split the minute-angle
   // factor at 1e5 before multiplication (at most one Q-unit rounding loss).
-  const phase=div(mul('nmH','seconds'),6000);
+  const phase=div(mul('nmH','seconds'),6000*ticks);
   set('meanAngle',wrap(add('meanAngle',div(mul(div(phase,100000),'template'),100000),div(mul(mod(phase,100000),'template'),10000000000))));
   set('am',fx('am',fx('tempa','tempa')));set('e',sub('e','tempe'));
   set('valid',mul('valid',mul(not(gt(-100000,'e')),not(gt('e',Q-1)))));

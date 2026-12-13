@@ -22,12 +22,13 @@ function character(c,name,end){
  return name;
 }
 
-export function parseTle(c,fields){
+export function parseTle(c,fields,observation){
  const set=(n,e)=>c.set(n,e),check=x=>set('valid',mul('valid',x));
- for(const key of fields)set(key,0);
+ for(const key of [...fields,...(observation?.fields??[])])set(key,0);
  const keep=c.regs.length;
  const [a,b]=[1,2].map(line=>Array.from({length:70},(_,i)=>character(c,'line'+line+'_'+(i+1),i===69)));
- c.input('elapsed');set('seconds','elapsed');
+ if(observation)observation.read(c,character);
+ else {c.input('elapsed');set('seconds','elapsed');}
  for(const [j,row] of [a,b].entries()){
   check(eq(row[0],49+j));check(eq(row[69],10));
   set('sum',0);
@@ -94,5 +95,6 @@ export function parseTle(c,fields){
   set(key,mul('valid',fixed));
  }
  set('ecc',number(b.slice(26,33)));
+ if(observation)observation.convert(c);
  while(c.regs.length>keep){c.regs.pop();c.emit('pop');}
 }

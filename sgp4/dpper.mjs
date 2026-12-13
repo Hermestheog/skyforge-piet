@@ -13,7 +13,7 @@ export function applyPeriodics(c){
   ['sun','zmos',1194590,3350000,['se2 se3','si2 si3','sl2 sl3 sl4','sgh2 sgh3 sgh4','sh2 sh3']],
   ['moon','zmol',15835218,10980000,['ee2 e3','xi2 xi3','xl2 xl3 xl4','xgh2 xgh3 xgh4','xh2 xh3']]
  ]){
-  set('zm',add(phase,div(mul('seconds',rate),60000)));
+  set('zm',add(phase,div(mul('seconds',rate),60000*(c.ticks??1))));
   sine(c,'sinzm','zm');
   const [sn,cs]=sincos(c,prefix,add('zm',fx(twiceE,'sinzm')));
   set('f2',sub(div(fx(sn,sn),2),Q/4));

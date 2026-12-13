@@ -234,3 +234,12 @@ matched the previous unified integer vectors exactly, including 73 labeled
 checksum-only repairs for 33335. The three original malformed pairs failed
 validation as expected. See sgp4/TLE.md, sgp4/tle-test-results.json and
 logs/runs/2026-12-13T15-10-34-177Z/ for the evidence.
+
+## 2026-12-13 — Native UTC station image
+
+Added station.png, 6240 × 4588, 1026663 core instructions, SHA-256
+0e0d24f0a467a2637d8fe5bb75fe8770b62c0960c2a68b84f76cf0078174bca9.
+The millisecond option is confined to this image. Existing images retain
+whole-second interfaces. Added the rebuild target, sequential npiet suite,
+CI evidence paths and two runnable examples. See [station model](../sgp4/STATION.md)
+and the longitude regression in the development log.

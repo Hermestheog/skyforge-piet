@@ -38,7 +38,9 @@
 7. **Native TLE input** in [tle.png](../sgp4/tle.png) validates the
    two checksums and catalog IDs, decodes the epoch and scaled elements
    and propagates the orbit. See [input examples and limits](../sgp4/TLE.md).
-8. **SkyForge integration:** feed input to the Piet executable and display its
+8. **[Native UTC and station tracking](../sgp4/STATION.md)** combines TLE
+   parsing, millisecond propagation, WGS-84 look angles and Doppler in Piet.
+9. **SkyForge integration:** feed input to the Piet executable and display its
    output in a host UI. Orbital computation stays in the PNG.
 
 The v0.2.0 release contains the two-body baseline. This development branch adds
@@ -46,5 +48,4 @@ an SGP4 epoch kernel, a bounded B*=0 propagator and verified integrated signed-B
 propagation. The deep-space image uses its own bounded input domain. Each propagator
 matches nonzero-time reference vectors at explicit tolerances and rebuilds
 identically for an unmodified interpreter. Both numeric and TLE inputs
-are supported. Converting a requested UTC timestamp to elapsed seconds and
-calculating SGP4 station geometry remain separate integration work.
+are supported. The station image accepts UTC directly.

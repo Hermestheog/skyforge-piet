@@ -89,6 +89,14 @@ export function cartesian(c,secular=true,deep=false,mode=0){
   set('ux',add(fx('xmx','sus'),fx('nodec','suc')));set('uy',add(fx('xmy','sus'),fx('nodes','suc')));set('uz',fx('incs','sus'));
   set('vx',sub(fx('xmx','suc'),fx('nodec','sus')));set('vy',sub(fx('xmy','suc'),fx('nodes','sus')));set('vz',fx('incs','suc'));
   set('valid',mul('valid',not(gt(Q,'mrt'))));
+  if(c.observe){
+    for(const axis of ['x','y','z']){
+      set('pos'+axis,fx(fx('mrt','u'+axis),6378135));
+      set('vel'+axis,fx(add(fx('mvt','u'+axis),fx('rvdot','v'+axis)),7905371));
+    }
+    c.observe(c,mode,root);
+    c.ops.registers=c.regs;return c.ops;
+  }
   c.output(not('valid'));
   if(mode)c.output(mul(mode,'valid'));
   for(const axis of ['x','y','z'])c.output(mul('valid',fx(fx('mrt','u'+axis),6378135)));

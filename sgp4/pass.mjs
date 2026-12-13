@@ -21,12 +21,13 @@ function convert(c){
  }
  c.set('valid',and('valid',not(gt('span',mul(1440,'stride')))));
 }
-function begin(c,mode){
+export function begin(c,mode,adaptive=null){
  // Save the selector stack under a disposable copy. Each loop iteration
  // rebuilds the working registers, including deep-space initialization.
+ const persistent=adaptive?[...fields,...adaptive.keys]:fields;
  const keys=c.regs.slice();c.frame=keys.length;
- c.regs=keys.map(k=>fields.includes(k)?k:'base_'+k);
- for(const key of keys)if(!fields.includes(key))c.set(key,'base_'+key);
+ c.regs=keys.map(k=>persistent.includes(k)?k:'base_'+k);
+ for(const key of keys)if(!persistent.includes(key))c.set(key,'base_'+key);
  const end=add('seconds','span');
  c.set('valid',and('valid',not(gt(end,mode*86400000))));
  c.set('seconds',mul('valid',add('seconds','cursor')));
@@ -39,13 +40,14 @@ function begin(c,mode){
  epochAngles(clock,'date','tod');clock.set('obsGST','gsto');
  while(clock.depth>c.depth)clock.emit('pop');
  for(const op of clock.ops)c.ops.push(op);
- c.sample=sample;
+ c.sample=adaptive?(b,m)=>sample(b,m,adaptive):sample;
 }
-function sample(c,mode){
+function sample(c,mode,adaptive){
  const set=(k,v)=>c.set(k,v),update=(k,test,v)=>set(k,sel(test,v,k));
  const phase=i=>eq('stage',i);
  set('count',add('count',1));
  set('above',not(gt(mul('mask',PI),mul('el',180000))));
+ if(adaptive)adaptive.step(c);
  set('hit',and(phase(0),'above'));
  set('firstHit',and('hit',not('seen')));
  set('fall',and(phase(0),'seen',not('above')));
@@ -81,11 +83,12 @@ function sample(c,mode){
  update('nextStage',and(eq('nextStage',3),not(gt(sub('peakHi','peakLo'),250))),5);
  update('nextStage',and('bracket',not('seen')),5);
  set('stage','nextStage');
- update('cursor',phase(0),min('span',add('cursor','stride')));
+ update('cursor',phase(0),min('span',add('cursor',adaptive?'deltaMs':'stride')));
  update('cursor',phase(1),div(add('riseLo','riseHi'),2));
  update('cursor',phase(2),div(add('setLo','setHi'),2));
  update('cursor',phase(3),add('peakLo',div(sub('peakHi','peakLo'),3)));
  update('cursor',phase(4),sub('peakHi','third'));
+ if(adaptive)return adaptive.finish(c,mode);
  set('base_valid',and('valid',gt(1600,'count')));
  while(c.regs.length>c.frame){c.regs.pop();c.emit('pop');}
  c.expr(mul(3,and('base_valid',gt(5,'stage'))));

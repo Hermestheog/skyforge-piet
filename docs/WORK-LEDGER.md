@@ -268,3 +268,13 @@ Both the [PR run](https://github.com/Hermestheog/skyforge-piet/actions/runs/4914
 [push run](https://github.com/Hermestheog/skyforge-piet/actions/runs/49141205687) passed at e67043f.
 The [24-suite manifest](../logs/runs/2026-12-13T17-34-56-806Z/manifest.json)
 records zero exit codes. The [numerical report](../sgp4/pass-test-results.json) matches the saved CI artifact.
+
+## 2026-12-13 — Adaptive multi-pass prediction
+
+[Schedule program](../sgp4/SCHEDULE.md) built with 1058578 mapped
+instructions, 173 input guards and one print detour per method in an
+8046 × 3732 image. It computes step lengths, stores scan state under a
+disposable propagation frame, emits an event row and resumes the scan.
+The completion record distinguishes empty windows from invalid runs.
+See the development log for the saved-frame fix and archived test
+assumption failures. Kept the existing single-pass executable and suite.

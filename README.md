@@ -4,6 +4,16 @@
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
 
+**[Adaptive pass schedules](sgp4/SCHEDULE.md)** run in [schedule.png](sgp4/schedule.png).
+One invocation searches the requested UTC window, prints each detected
+pass in time order and ends with a status and sample counts. Set minimum
+and maximum steps to control sampling near the elevation mask.
+
+~~~sh
+npiet -q -w -uu -cs 1 sgp4/schedule.png < examples/schedule-near.txt
+npiet -q -w -uu -cs 1 sgp4/schedule.png < examples/schedule-deep.txt
+~~~
+
 **[Native pass prediction](sgp4/PASS.md)** runs in [pass.png](sgp4/pass.png).
 Give it the station packet plus duration, sampling interval and elevation
 mask. The image finds the first sampled pass and reports rise, peak, set,

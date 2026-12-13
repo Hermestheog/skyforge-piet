@@ -89,20 +89,37 @@ export function render(ops,errorOps,fork=null){
     put(px,pointerY,colors[0][0]);put(...pivot,colors[3][1]);
     // A clockwise turn enters near-Earth. Straight ahead follows the
     // outermost column past the near-Earth rows to the deep-space entry.
-    function branch(group,top,exit){
+    function branch(group,top,exit,record){
       if(!loop)return raster(group,top);
       const bands=raster(group,top,false),last=bands.at(-1);
       const y=top+group.length*8,turn=width-42,finish=y+24;
       // A three-quarter turn revisits the branch with a clean stack frame.
       // Straight ahead leads to the single output and halt path.
-      route([last.end,[8,last.end[1]],[8,y],[turn-1,y]]);
+      if(record){
+        // Detour down to emit one record. Both paths join before the
+        // repeat pointer, preserving the pending turn beneath the print flag.
+        route([last.end,[8,last.end[1]],[8,y],[31,y]]);
+        map.push({index:index++,x:31,y,op:'pointer',label:'print if 1'});
+        put(31,y,colors[0][0]);put(32,y,colors[3][1]);
+        let u=56,h=0,l=0;
+        route([[32,y],[32,y+12],[u,y+12]]);
+        for(const o of record){
+          map.push({index:index++,x:u,y:y+12,op:o.op,label:o.label});
+          for(let k=0;k<size(o);k++)put(u+k,y+12,colors[h][l]);
+          u+=size(o);
+          const [dh,dl]=deltas[o.op];h=(h+dh)%6;l=(l+dl)%3;
+        }
+        put(u,y+12,colors[h][l]);assert.ok(u+24<turn-1);
+        route([[u,y+12],[u+12,y+12],[u+12,y],[turn-1,y]]);
+        for(let k=33;k<u+12;k++)put(k,y,'ffffff');
+      }else route([last.end,[8,last.end[1]],[8,y],[turn-1,y]]);
       map.push({index:index++,x:turn-1,y,op:'pointer',label:'repeat if 3'});
       put(turn-1,y,colors[0][0]);put(turn,y,colors[3][1]);
       const tail=raster(exit,finish);
       route([[turn,y],[width-24,y],[width-24,finish],tail[0].start]);
       return bands;
     }
-    const n=branch(near,nearY,nearExit),d=branch(deep,deepY,deepExit);
+    const n=branch(near,nearY,nearExit,fork.near.record),d=branch(deep,deepY,deepExit,fork.deep.record);
     route([pivot,[px+1,nearY],n[0].start]);
     route([pivot,[width-8,pointerY],[width-8,deepY],d[0].start]);
     if(loop)for(const [group,top] of [[near,nearY],[deep,deepY]]){

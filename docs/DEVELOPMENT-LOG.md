@@ -1170,3 +1170,43 @@ the local files. All 493 station solutions and 51 rejections were retained.
 The [pass tests](../sgp4/PASS.md#verification-at-e67043f) found 11 passes,
 five empty windows and 13 rejections. Maximum edge error was 227 ms.
 Peak time differed by up to 109 ms near Earth and 435 ms in deep space.
+
+## 2026-12-13 — Adaptive scans and multiple event rows
+
+Started from 6e0c9a8. The first schedule assembly stopped with "Unknown
+register base_floorMs" before writing a PNG. The saved frame renamed
+only nonpersistent fields, while the restore loop still used the old
+single-pass field list. Both now use the same list. Two-second smoke
+packets (station examples with 2, 2, 0, 1 appended on individual lines)
+each produced one row with flags 3 and a successful footer after 14
+evaluations in unmodified npiet.
+
+Schedule image 9ae43cce95095cccd697f3cec3100407eece3c944fde34ca1708a95e34c1b3f9
+exposed two erroneous assumptions in the initial checked replay tests.
+
+- [Deep-space fixture trace](../logs/2026-12-13/schedule-one-deep.trace.txt.gz).
+  The 60000 s window above 60° for 08195 yielded only one pass in both
+  the dense reference and the Piet replay. Orbital revolutions do not
+  determine the number of visible passes. Retained that packet as the
+  one-deep-pass regression. The new two-pass example uses 65° N at
+  Greenwich longitude and a 15° mask over 86400 s.
+- [Evaluation count trace](../logs/2026-12-13/schedule-count.trace.txt.gz).
+  Equal 120 s steps reproduced the single-pass event exactly. The earlier
+  program used 69 evaluations. The schedule used 71 because it sampled
+  2040 and 2100 s after completing the event. The regression asserts all
+  event values, 19 scan points and exactly two extra evaluations.
+
+The checked replay compared 17 events in ten valid windows against the
+pinned Vallado port and independent station reference. Twelve invalid
+packets produced error footers. A separate fixed-grid control skipped the
+90.292 s interval at 44° that the adaptive scan recovered. The reference
+uses one-second sampling, 1 ms edge checks and 10 ms peak checks.
+The suite keeps the original pass thresholds. The CI timeout was raised
+from 60 to 90 minutes to accommodate two full-day windows and repeated
+SGP4 evaluations on slower runners.
+
+Local unmodified npiet independently executed the two example schedules
+and the grazing case. All five events and three completion records
+matched the checked replay. The pixel rebuild passed for 21 executable
+targets. All 22 earlier PNGs and seven vendor files remained byte-identical
+to 6e0c9a8.

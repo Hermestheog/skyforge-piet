@@ -134,3 +134,24 @@ The saved J2000 example executed directly in npiet and matched its report.
 All 22 previous PNG and vendor files matched fc0221e byte for byte. The
 cutoff precision and test coverage findings were resolved before acceptance.
 Time integration and end-to-end deep-space state verification remain ahead.
+
+## 2026-12-13 | Bounded dspace verification
+
+[CI run 49118224515](https://github.com/Hermestheog/skyforge-piet/actions/runs/49118224515)
+verified 5c7faccd5725b8485a3de35652c39f556af966e7. All 18 sequential suites passed
+and all 15 images rebuilt identically. The report matches the local executable
+SHA-256 1aae5b1b6bcd37382c6253fcfc7a4e87fe493d34b8f790d0ab1d0daf48948aa2.
+The direct npiet half-day example at -129601 seconds matched all 12 report
+tokens. All 23 earlier PNG and vendor files matched 2c44baa byte for byte.
+
+The independent Vallado comparison passed for 68 nonresonant, 68 synchronous
+and 66 half-day inputs, including 21 verification records at three times each.
+All 48 error cases passed. Resonance class and complete-step time matched exactly.
+Maximum absolute errors rounded upward were 8.281e-8 rad across angles,
+1.018e-8 in eccentricity and 8.755e-13 rad/min across motion fields.
+The phase-wrap regression passed with the original limits.
+
+Evidence is in logs/runs/2026-12-13T13-56-29-898Z/ and sgp4/dspace-test-results.json.
+This component starts at epoch and covers +/-48 hours with supplied recovered
+motion and gravity rates. Drag, periodic corrections and final Cartesian output
+still require integration into the deep-space path.

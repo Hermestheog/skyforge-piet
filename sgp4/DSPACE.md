@@ -92,3 +92,12 @@ at scale 1e11. The image reduces the starting longitude and current sidereal
 angle before converting to scale 1e8. Raw-angle tests cover both resonance
 families near the wrap. Finite precision can still select adjacent revolutions
 arbitrarily close to a discontinuity. The test limits describe sampled cases.
+
+## Measured results
+
+The [case report](dspace-test-results.json) records 202 Vallado comparisons
+and 48 invalid inputs. All passed. Resonance class and complete-step time
+matched exactly. Maximum absolute errors were below 8.281e-8 rad for angles,
+1.018e-8 for eccentricity and 8.755e-13 rad/min for motion fields.
+The [example output](../examples/dspace-half-day.expected.txt) matches the
+corresponding half-day case in the report.

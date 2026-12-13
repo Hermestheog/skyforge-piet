@@ -1,6 +1,6 @@
 # SkyForge Piet
 
-**Development status (2026-12-12):** `v0.3.0` is the verified bounded near-Earth
+**Development status (2026-12-13):** `v0.3.0` is the verified bounded near-Earth
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
 The branch also includes a verified [deep-space epoch kernel](sgp4/DEEP-TIME.md).
@@ -11,9 +11,9 @@ coefficients and the common s/z terms; all 320 independent comparison/error case
 [Periodic corrections](sgp4/DPPER.md) apply both direct and Lyddane formulas
 to a supplied mean state. [Deep-space initialization](sgp4/DSINIT.md) computes
 secular rates and seeds synchronous and half-day resonance with 248 passing cases.
-All seventeen suites and fourteen executable
-image reproducibility checks pass.
-Full deep-space propagation remains unfinished.
+[Deep-space integration](sgp4/DSPACE.md) advances mean elements up to 48 hours
+either side of epoch. All 250 integration cases, all 18 suites and all 15 image
+rebuild checks pass. End-to-end deep-space position and velocity remain unfinished.
 See the [work ledger](docs/WORK-LEDGER.md) for evidence and remaining work.
 
 **Satellite tracking computed by executable images.** The PNG files are Piet

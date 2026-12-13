@@ -26,17 +26,17 @@
    now computes all 24 periodic coefficients and common s/z terms, with 320 cases
    compared against pinned Vallado dscom. [Periodic corrections](../sgp4/DPPER.md)
    now cover the direct and low-inclination Lyddane paths. [dsinit](../sgp4/DSINIT.md)
-   computes secular rates and initializes both resonance families. All seventeen
-   suites pass. The remaining steps include dspace time integration and
-   connecting the deep-space terms to the final state calculation before
-   full deep-space state verification. A GEO example in the current two-body model does
+   computes secular rates and initializes both resonance families. [dspace](../sgp4/DSPACE.md)
+   integrates both families and nonresonant mean elements within 48 hours of
+   epoch. All 18 suites pass. Connect upstream rates, drag, periodic corrections
+   and final state conversion, then verify deep-space positions and velocities. A GEO example in the current two-body model does
    not establish deep-space SGP4 correctness.
 6. **SkyForge integration:** feed input to the Piet executable and display its
    output in a host UI. Orbital computation stays in the PNG.
 
 The v0.2.0 release contains the two-body baseline. This development branch adds
 an SGP4 epoch kernel, a bounded B*=0 propagator and verified integrated signed-B*
-propagation. Deep-space propagation remains unimplemented. The integrated milestone
+propagation. Deep-space kernels are verified separately. The integrated milestone
 matches nonzero-time reference vectors at explicit tolerances and rebuilds
 identically for an unmodified interpreter. TLE parsing, time conversion and
 SGP4 station geometry remain separate integration work; the PNG accepts scaled

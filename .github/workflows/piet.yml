@@ -41,6 +41,8 @@ jobs:
             sgp4/lunar-test-results.json
             sgp4/dscom-test-results.json
             sgp4/dpper-test-results.json
+            sgp4/dsinit-test-results.json
+            .work/dsinit-failure.json
             .work/dpper-failure.json
             .work/dscom-*.json
             .work/lunar-failure.json

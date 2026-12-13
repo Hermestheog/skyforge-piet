@@ -808,3 +808,31 @@ The rebuild checker now asserts Buffer.equals on the same dimensions and
 inflated bytes. A one-byte in-memory corruption probe reported Pixel drift in
 sgp4/dpper.png and exited 1. The clean local rebuild then passed. The diagnostic
 probe and clean rebuild log are archived in logs/2026-12-12/.
+
+## 2026-12-12 — dsinit cutoff precision investigation
+
+Independent tests reached the expected missing-image failure before assembly.
+The first image 15fbab1f5a3f39ca03ff243a2a295b6d2565376661e83cee794bf4a08b213f92
+passed 167 valid and 44 invalid inputs. Review found a sensitive combination
+of low mean motion, high eccentricity and near-cutoff inclination. For input
+
+    0 43200000 99000000 479400730 5235988 352131572 1000000 50000000 123456 -654321 456789
+
+npiet returned dnodt −0.00080210048119 against −0.0008021005567031615.
+The error exceeded the original 3e-11 limit. The same issue affected domdt
+and the opposite cutoff. Q8 orientation truncation and the rounded beta
+were amplified by dividing by sin(i). The second review input was
+
+    0 43200000 99000000 452311400 308923277 590490489 1000000 50000000 123456 -654321 456789
+
+The dsinit emitter now computes the node contribution with Q9 trig and beta,
+using the a-vector dot products for z21+z23. The first input now returns
+−0.00080210054715. Added both reproducers, 32 mixed cutoff cases, exact
+zero checks outside the active band and three phase-seam cases. No numerical
+limit changed. Initial results and the failing packet are archived under
+logs/2026-12-13/ using the UTC archive date. The earlier dscom image is intact.
+
+The expanded npiet suite passed 204 valid and 44 invalid inputs at hash
+ac8c1bf17a36de98d4d04c0fcc8fb21e56eb65579726fa569df1ad8c0ef8f9b6.
+The maximum secular-rate error was 1.3863924765156188e-11. All 14 executable
+images rebuilt identically. Full regression evidence follows separately.

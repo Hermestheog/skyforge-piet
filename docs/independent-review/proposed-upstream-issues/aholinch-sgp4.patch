@@ -1,0 +1,28 @@
+--- a/src/js/sgp4.js
++++ b/src/js/sgp4.js
+@@ -2473,7 +2473,7 @@
+         
+         this.objectID = line1.substring(2,7).trim();
+         
+-        var o2 = line1.substring(2,7).trim();
++        var o2 = line2.substring(2,7).trim();
+         
+         if(this.objectID != o2)this.addParseError("ids don't match");
+ 
+@@ -2671,13 +2671,13 @@
+     
+     addParseError(err)
+     {
+-        if(parseErrors == null || parseErrors.trim().length() == 0)
++        if(this.parseErrors == null || this.parseErrors.trim().length == 0)
+         {
+-            parseErrors = err;
++            this.parseErrors = err;
+         }
+         else
+         {
+-            parseErrors = parseErrors+"; "+err;
++            this.parseErrors = this.parseErrors+"; "+err;
+         }
+     }
+     

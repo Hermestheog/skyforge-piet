@@ -1073,3 +1073,21 @@ the second lookup to line 2 reached an unqualified parseErrors reference
 and threw ReferenceError. This exception belongs to the variant alone.
 Both controls and all seven other probes reproduced the saved outputs
 in unmodified npiet with a read-only mount. No vendor or runtime files changed.
+
+## 2026-12-13 | Independent review of reference findings #2 and #3
+
+[Claude's review](independent-review/README.md) used freshly downloaded
+upstream files and separate scripts.
+
+- #2, checksums: partially confirmed. The five mismatches are real. They are
+  digits left over from records 28872, 26975 and 28626, which were copied and
+  altered as SGP4 error tests. Other checksum conventions were tested and
+  excluded. CelesTrak's current datalib copy has a sixth, at row 112.
+- #3, catalog IDs: confirmed. All 1,054 mismatched pairs in the dataset were
+  accepted without a report in every pinned revision since 2018.
+- Correction to the entry above: the ReferenceError does not belong to the
+  variant alone. Unmodified sgp4.js throws it for any line under 68 characters.
+
+sgp4/tle.png (3f6c45ae480b0a79a9fa39c8302483f96962d12b263ba6bfbd67c86bd5416ac1)
+passed 15 fresh probes. No runtime, vendor or prior investigation file changed,
+and no upstream issue was submitted.

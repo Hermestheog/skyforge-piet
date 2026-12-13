@@ -25,8 +25,10 @@
    the six direction components needed by dscom. The [coefficient kernel](../sgp4/DSCOM.md)
    now computes all 24 periodic coefficients and common s/z terms, with 320 cases
    compared against pinned Vallado dscom. [Periodic corrections](../sgp4/DPPER.md)
-   now cover the direct and low-inclination Lyddane paths. All sixteen suites pass.
-   Secular effects, resonance initialization and time integration remain before
+   now cover the direct and low-inclination Lyddane paths. [dsinit](../sgp4/DSINIT.md)
+   computes secular rates and initializes both resonance families. All seventeen
+   suites pass. The remaining steps include dspace time integration and
+   connecting the deep-space terms to the final state calculation before
    full deep-space state verification. A GEO example in the current two-body model does
    not establish deep-space SGP4 correctness.
 6. **SkyForge integration:** feed input to the Piet executable and display its

@@ -9,7 +9,9 @@ The new [lunar-orientation kernel](sgp4/LUNAR.md) adds 361 passing cases.
 The [dscom coefficient kernel](sgp4/DSCOM.md) computes all 24 lunar/solar periodic
 coefficients and the common s/z terms; all 320 independent comparison/error cases pass.
 [Periodic corrections](sgp4/DPPER.md) apply both direct and Lyddane formulas
-to a supplied mean state. All sixteen suites and thirteen executable
+to a supplied mean state. [Deep-space initialization](sgp4/DSINIT.md) computes
+secular rates and seeds synchronous and half-day resonance with 248 passing cases.
+All seventeen suites and fourteen executable
 image reproducibility checks pass.
 Full deep-space propagation remains unfinished.
 See the [work ledger](docs/WORK-LEDGER.md) for evidence and remaining work.

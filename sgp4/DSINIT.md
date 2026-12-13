@@ -104,3 +104,20 @@ This removes the common perigee rotation from the two dot products. The solar
 rotation retains the squared norm of its rounded constants. The node rate
 is exactly zero outside the inclination band. Secular perigee uses the same
 high-precision node rate and inclination cosine.
+
+## Validation results
+
+[CI run 49044736562](https://github.com/Hermestheog/skyforge-piet/actions/runs/49044736562)
+passed all 248 cases, including 22 TLE-derived examples. The [full report](dsinit-test-results.json)
+contains the inputs, reference values, field scales and measured errors.
+The [J2000 output](../examples/dsinit-j2000.expected.txt) matches direct npiet execution.
+
+| Group | Largest observed absolute error, rounded up | Limit |
+|---|---:|---:|
+| Five secular rates | 1.387e-11 | 3e-11 |
+| Thirteen harmonic coefficients | 3.556e-16 | 5e-15 |
+| Resonance angles | 4.374e-8 | 1e-7 |
+| Frequency offset | 2.386e-12 | 8e-11 |
+
+All 204 valid inputs matched the reference resonance class. The other 44
+inputs checked each field for missing, unreadable and out-of-range values.

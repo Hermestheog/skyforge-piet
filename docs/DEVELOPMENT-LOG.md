@@ -836,3 +836,22 @@ The expanded npiet suite passed 204 valid and 44 invalid inputs at hash
 ac8c1bf17a36de98d4d04c0fcc8fb21e56eb65579726fa569df1ad8c0ef8f9b6.
 The maximum secular-rate error was 1.3863924765156188e-11. All 14 executable
 images rebuilt identically. Full regression evidence follows separately.
+
+## Deep-space initialization accepted on 2026-12-12
+
+[Run 49044736562](https://github.com/Hermestheog/skyforge-piet/actions/runs/49044736562)
+verified source cabef34042425adae8246ec3734f7a02bc6abacb. All 17 suites passed
+and 14 executable images rebuilt identically. The downloaded dsinit report
+matched the local report field for field and the executable SHA-256
+ac8c1bf17a36de98d4d04c0fcc8fb21e56eb65579726fa569df1ad8c0ef8f9b6.
+Evidence is preserved in logs/runs/2026-12-13T00-17-12-631Z/ and sgp4/dsinit-test-results.json.
+
+The suite compares 26 outputs per valid input across 95 nonresonant, 52
+synchronous and 57 half-day cases. These include 22 TLE-derived examples.
+Another 44 inputs check error handling. Maximum errors were 1.387e-11 for
+secular rates, 3.556e-16 for harmonics, 4.374e-8 rad for phases and 2.386e-12
+for xfact, rounded upward. Classification and integrator motion matched exactly.
+The saved J2000 example executed directly in npiet and matched its report.
+All 22 previous PNG and vendor files matched fc0221e byte for byte. The
+cutoff precision and test coverage findings were resolved before acceptance.
+Time integration and end-to-end deep-space state verification remain ahead.

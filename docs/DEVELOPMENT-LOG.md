@@ -1002,3 +1002,31 @@ states and 11.759 m and 5.015 mm/s for 317 deep-space states. No tolerance
 changed. See sgp4/UNIFIED.md for input bounds, sgp4/unified-test-results.json
 for case evidence, sgp4/selector-audit-results.json for replay results and
 logs/runs/2026-12-13T14-45-53-200Z/ for the sequential suite logs.
+
+## 2026-12-13 | Native TLE reader and independent validation
+
+The new sgp4/tle.png reads two 69-column records and signed elapsed seconds.
+The initial comparison suite reached ENOENT before assembly. npiet uses
+getchar for in(char), takes the byte modulo 255 and leaves the stack unchanged
+at EOF. Each character has a zero sentinel. A short pointer detour consumes
+the LF of a CRLF pair. LF-only input takes the straight path. Both line ends
+must resolve to LF. Numeric time retains the unified integer input convention.
+
+The vendored TLE parser compares the first line ID to itself and does not
+enforce checksums. The image independently checks both IDs and both sums.
+The reference also parses a blank exponent as NaN. The test spells blank
+compact fields as explicit zero only for the reference. Raw PNG inputs are
+kept in the report.
+
+The verification file has five stale checksum digits. For 33333 both lines
+require correction (4 to 2 and 8 to 0), for 33334 line 1 (9 to 6), and for
+33335 both lines (0 to 3 and 1 to 7). All original pairs are rejection cases.
+Only 33335 contributes published states to the bounded unified campaign.
+Its 73 numerical comparisons use labeled checksum repairs with unchanged
+orbital fields. The original vendor files remain intact.
+
+The first assembled image has SHA-256
+3f6c45ae480b0a79a9fa39c8302483f96962d12b263ba6bfbd67c86bd5416ac1.
+Both raw examples reproduced the corresponding unified numeric outputs
+under unmodified npiet. A checked replay of emitted operations also passed
+the 439 valid and 86 invalid packets before the full CI campaign.

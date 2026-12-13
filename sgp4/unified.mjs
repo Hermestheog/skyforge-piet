@@ -11,11 +11,13 @@ const fields=[['days',-36525,36525],['millis',0,86399999],['motion',68754936,170
  ['ecc',0,8000000],['incl',0,1718873],['node',0,3600000],['argp',0,3600000],
  ['mean',0,3600000],['seconds',-172800,172800],['bstar',-1000000000,1000000000]];
 
-export function program(){
+export function program(parse=null){
  const c=new Compiler();
  c.set('valid',1);
+ if(parse)parse(c,fields.map(([name])=>name));
  for(const [key,lo,hi] of fields){
-  c.input(key);c.set('ok',inside(key,lo,hi));
+  if(!parse)c.input(key);
+  c.set('ok',inside(key,lo,hi));
   c.set('valid',mul('valid','ok'));c.set(key,sel('ok',key,lo));
  }
  const shared=c.regs.slice();

@@ -2,13 +2,13 @@
 // to error-printing/halting paths; the main program snakes through dense rows.
 import assert from 'node:assert/strict';
 import {deflateSync} from 'node:zlib';
-export const deltas={push:[0,1],pop:[0,2],add:[1,0],subtract:[1,1],multiply:[1,2],divide:[2,0],mod:[2,1],not:[2,2],greater:[3,0],pointer:[3,1],duplicate:[4,0],roll:[4,1],in_number:[4,2],out_number:[5,1],out_char:[5,2],guard_input:[3,1]};
+export const deltas={push:[0,1],pop:[0,2],add:[1,0],subtract:[1,1],multiply:[1,2],divide:[2,0],mod:[2,1],not:[2,2],greater:[3,0],pointer:[3,1],duplicate:[4,0],roll:[4,1],in_number:[4,2],in_char:[5,0],skip_cr:[3,1],out_number:[5,1],out_char:[5,2],guard_input:[3,1]};
 const colors=[['ffc0c0','ff0000','c00000'],['ffffc0','ffff00','c0c000'],['c0ffc0','00ff00','00c000'],['c0ffff','00ffff','00c0c0'],['c0c0ff','0000ff','0000c0'],['ffc0ff','ff00ff','c000c0']];
 const size=o=>o.op==='push'?o.value:1;
 export function render(ops,errorOps,fork=null){
   const split=ops.findLastIndex(o=>o.op==='guard_input')+1;
   const prefix=ops.slice(0,split),body=ops.slice(split);
-  const prefixSize=prefix.reduce((n,o)=>n+(o.op==='guard_input'?14:size(o)),0);
+  const prefixSize=prefix.reduce((n,o)=>n+(o.op==='guard_input'?14:o.op==='skip_cr'?32:size(o)),0);
   const width=prefixSize+40,capacity=width-(fork?80:50);
   function pack(code){
     const rows=[];let row=[],used=0;
@@ -46,7 +46,17 @@ export function render(ops,errorOps,fork=null){
   let x=0,h=0,l=0;const map=[];
   for(let i=0;i<prefix.length;i++){const o=prefix[i];map.push({index:i,x,y:0,op:o.op,label:o.label});
     for(let k=0;k<size(o);k++)put(x+k,0,colors[h][l]);const [dh,dl]=deltas[o.op];h=(h+dh)%6;l=(l+dl)%3;
-    if(o.op==='guard_input'){put(x+1,0,colors[h][l]);error(x+1);for(let k=2;k<14;k++)put(x+k,0,'ffffff');x+=14;h=0;l=0;}else x+=size(o);
+    if(o.op==='skip_cr'){
+      // LF travels straight. CR takes a detour to replace itself with
+      // another character. Both enter the same EOF guard on the top row.
+      put(x+1,0,colors[h][l]);
+      for(let k=2;k<22;k++)put(x+k,0,'ffffff');
+      route([[x+1,0],[x+1,12],[x+10,12]]);
+      put(x+10,12,colors[0][0]);put(x+11,12,colors[0][2]); // pop
+      put(x+12,12,colors[5][2]); // in(char)
+      route([[x+12,12],[x+22,12],[x+22,0],[x+32,0]]);
+      x+=32;h=0;l=0;
+    }else if(o.op==='guard_input'){put(x+1,0,colors[h][l]);error(x+1);for(let k=2;k<14;k++)put(x+k,0,'ffffff');x+=14;h=0;l=0;}else x+=size(o);
   }
   put(x,0,colors[h][l]);
   let index=split;

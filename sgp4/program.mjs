@@ -27,6 +27,10 @@ export function program({secular=false,full=false}={}){
   for(const [n,lo,hi,fallback] of fields){c.input(n);set('ok',mul(not(gt(lo,n)),not(gt(n,hi))));
     set('valid',mul('valid','ok'));set(n,sel('ok',n,fallback));}
   for(const [n,,,fallback] of fields)set(n,sel('valid',n,fallback));
+  return nearState(c,secular,full);
+}
+export function nearState(c,secular=true,full=true,mode=0){
+  const set=(n,e)=>c.set(n,e);
   set('e',mul('ecc',10));set('inc',rad('incl'));sincos(c,'i','inc');
   set('ci2',fx('ic','ic'));set('con41',sub(mul(3,'ci2'),Q));
   set('x1mth2',sub(Q,'ci2'));set('x7thm1',sub(mul(7,'ci2'),Q));
@@ -41,13 +45,13 @@ export function program({secular=false,full=false}={}){
     set('delta',fq('d1',fx('adel','adel')));set('nm',fq('nk',add(Q,'delta')));
     axisFromMotion(c,'am','nm');
   }
-  set('valid',mul('valid',gt(mul('nm',225),TAU)));
+  if(!mode)set('valid',mul('valid',gt(mul('nm',225),TAU)));
   // Default mode is epoch only. Optional mode advances the B*=0 subset.
   if(secular)advanceSecular(c);
   if(full)advanceFullDrag(c,root);
-  return cartesian(c,secular);
+  return cartesian(c,secular,false,mode);
 }
-export function cartesian(c,secular=true,deep=false){
+export function cartesian(c,secular=true,deep=false,mode=0){
   const set=(n,e)=>c.set(n,e);
   set('aycof',div(fx(234507,'is'),2));
   set('xlcof',fq(div(fx(fx(234507,'is'),add(3*Q,mul(5,'ic'))),4),add(Q,'ic')));
@@ -86,6 +90,7 @@ export function cartesian(c,secular=true,deep=false){
   set('vx',sub(fx('xmx','suc'),fx('nodec','sus')));set('vy',sub(fx('xmy','suc'),fx('nodes','sus')));set('vz',fx('incs','suc'));
   set('valid',mul('valid',not(gt(Q,'mrt'))));
   c.output(not('valid'));
+  if(mode)c.output(mul(mode,'valid'));
   for(const axis of ['x','y','z'])c.output(mul('valid',fx(fx('mrt','u'+axis),6378135)));
   // radius * xke / 60 = 7.9053705105 km/s, stored here as mm/s.
   for(const axis of ['x','y','z'])c.output(mul('valid',fx(add(fx('mvt','u'+axis),fx('rvdot','v'+axis)),7905371)),axis==='z');

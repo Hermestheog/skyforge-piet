@@ -949,3 +949,32 @@ sgp4/DEEP.md. The validated scope uses ten integer inputs, +/-48 hours,
 initial perigee at least 200 km and the documented element and state guards.
 Raw TLE parsing, automatic near/deep selection and station tracking are
 outside this image.
+
+## 2026-12-13 | Unified SGP4 method boundary
+
+The independent fixture preparation reached ENOENT before assembly. The
+first PNG (43dbef5be1adecb8c8a06081a137864cc68078b7cb802ee9d3a3d972258f3835)
+ran both paths. The standalone 6.5 rev/day floor and 0.0278 rad/min ceiling
+would leave a gap around 225 minutes. The unified image uses recovered period
+instead, with separate post-selection guards.
+
+An emitted-instruction replay of 1800 adjacent motions found no disagreement.
+Expanding to 12000 inputs found 16 incorrect Q8 decisions. See the archived
+unified-initial-selector trace. For example, this input requires deep space.
+
+    0 43200000 640277097 0 60566 210000 790000 2400000 86400 100000
+
+The first npiet result was 0 1 -7175540 9848025 1241950 -4619842 -3345074 -166005.
+The obsolete local campaign was stopped after reproducing the wrong branch.
+The corrected selector evaluates the WGS-72 gravity correction with Q12
+geometry and a Q15 final correction. It compares by cross multiplication
+and halves the shape numerator before division to protect e=0.8 at i=0.
+All 16 failing inputs and the high-eccentricity endpoint are PNG regressions.
+The repeated 12000-case replay had zero mismatches. These diagnostic checks
+execute emitted stack operations, separate from the npiet acceptance tests.
+
+While compacting the instruction map, the build treated the map array as
+a function. Calling the array's map method fixed the TypeError. A fresh
+assembly produced 218982ad8e4e3ec5f393bd0e8316bda2139ed848c66115d2e8fe546fbfc707fd.
+Direct npiet now gives 0 2 -7175530 9847959 1242529 -4619841 -3345073 -166073.
+Increasing the third token by one selects method 1 as Vallado requires.

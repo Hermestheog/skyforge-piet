@@ -85,6 +85,10 @@ export function program(){
   c.input(name);set('ok',mul(not(gt(lo,name)),not(gt(name,hi))));
   set('valid',mul('valid','ok'));set(name,sel('ok',name,name==='kozai'?43750000:0));
  }
+ return deepState(c);
+}
+export function deepState(c,mode=0){
+ const set=(n,x)=>c.set(n,x);
  wideRegisters(c,['axisRatio','unK','delK','n14','coef16','coefT','cc1T','elapsedN','finalN'],'deep');
  recover(c);drag(c);propagate(c);
  set('finalN',add('n14','dndt'));
@@ -104,5 +108,5 @@ export function program(){
  set('flip',gt(0,'inclp'));set('inc',sel('flip',neg('inclp'),'inclp'));
  set('argAngle',sub('argpp',mul('flip',PI)));set('nodeAngle',add('nodep',mul('flip',PI)));
  set('meanAngle','mp');inclination(c);
- return cartesian(c,true,true);
+ return cartesian(c,true,true,mode);
 }

@@ -1030,3 +1030,29 @@ The first assembled image has SHA-256
 Both raw examples reproduced the corresponding unified numeric outputs
 under unmodified npiet. A checked replay of emitted operations also passed
 the 439 valid and 86 invalid packets before the full CI campaign.
+
+## 2026-12-13 | Native TLE to TEME verification
+
+[CI run 49125879000](https://github.com/Hermestheog/skyforge-piet/actions/runs/49125879000)
+verified b800e906717485d0e04f2658bd99eb70d2972a2a. All 21 sequential suites
+passed, including 574 original equivalence checks and 550 numeric unified
+checks. All 18 executable images rebuilt identically locally and in CI.
+All 26 prior PNG and vendor files matched facd68e byte for byte. The 930326
+mapped instructions matched the assembly, including 140 character reads and
+two conditional CRLF paths.
+
+The CI and local npiet runs agreed on all 439 state vectors and the 86
+rejection cases. The report matches SHA-256
+3f6c45ae480b0a79a9fa39c8302483f96962d12b263ba6bfbd67c86bd5416ac1.
+The two examples matched the checked-in expected output. Direct probes
+changing 3985 to 3986 on the near example's first line and changing the
+second line ID to 06252 with a recalculated checksum both produced the
+expected 1 0 0 0 0 0 0 0 packet.
+
+All 116 near-Earth and 323 deep-space cases passed against Vallado. Maximum
+Euclidean errors rounded upward were 45.082 m and 56.396 mm/s near Earth
+and 11.759 m and 5.015 mm/s in deep space. All 421 published comparisons
+matched the previous unified integer vectors exactly, including 73 labeled
+checksum-only repairs for 33335. The three original malformed pairs failed
+validation as expected. See sgp4/TLE.md, sgp4/tle-test-results.json and
+logs/runs/2026-12-13T15-10-34-177Z/ for the evidence.

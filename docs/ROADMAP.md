@@ -7,7 +7,7 @@
    Doppler and input-validation branches. See the executable PNG and tests.
 3. **Tracking integration prerequisites:** independent published state-vector fixtures, a wider
    eccentricity/epoch test campaign, WGS-84 station geometry, UTC/Julian-date
-   and sidereal-time conversion, and TLE parsing/checksums in Piet.
+   and sidereal-time conversion. Native TLE input is covered in step 7.
 4. **Bounded SGP4 near-Earth — integrated signed-B* propagation implemented:** WGS-72 initialization,
    generalized Kepler solving, J3 long-period and J2 short-period corrections
    in [an executable PNG](../sgp4/epoch.png), verified against nine published
@@ -35,13 +35,16 @@
    uses WGS-72 recovered period and a Piet pointer to select one propagation
    path. The [common input format](../sgp4/UNIFIED.md) uses scaled TLE units
    and reports which method produced the TEME state.
-7. **SkyForge integration:** feed input to the Piet executable and display its
+7. **Native TLE input** in [tle.png](../sgp4/tle.png) validates the
+   two checksums and catalog IDs, decodes the epoch and scaled elements
+   and propagates the orbit. See [input examples and limits](../sgp4/TLE.md).
+8. **SkyForge integration:** feed input to the Piet executable and display its
    output in a host UI. Orbital computation stays in the PNG.
 
 The v0.2.0 release contains the two-body baseline. This development branch adds
 an SGP4 epoch kernel, a bounded B*=0 propagator and verified integrated signed-B*
 propagation. The deep-space image uses its own bounded input domain. Each propagator
 matches nonzero-time reference vectors at explicit tolerances and rebuilds
-identically for an unmodified interpreter. TLE parsing, time conversion and
-SGP4 station geometry remain separate integration work; the PNG accepts scaled
-mean elements.
+identically for an unmodified interpreter. Both numeric and TLE inputs
+are supported. Converting a requested UTC timestamp to elapsed seconds and
+calculating SGP4 station geometry remain separate integration work.

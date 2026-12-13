@@ -45,7 +45,8 @@ at +1440 minutes. Its [result](../examples/unified-deep.expected.txt) is
 The first two fields specify the epoch. The remaining eight follow the
 [near-Earth interface](FULL.md). Use scaled signed 32-bit decimal integers,
 one per line. Supply the original TLE motion before gravity correction.
-The PNG accepts numeric elements. Raw TLE text needs parsing separately.
+The PNG accepts numeric elements. For raw TLE text, use
+[the native reader and propagator](TLE.md).
 
 | Line | Field | Encoding | Inclusive range |
 |---|---|---|---|

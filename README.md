@@ -4,6 +4,15 @@
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
 
+**[Native TLE input](sgp4/TLE.md)** is available in [tle.png](sgp4/tle.png).
+Give the image two 69-character TLE lines followed by elapsed seconds.
+It validates both checksums, decodes the epoch and elements, and runs
+the unified SGP4 calculation. Try the [near-Earth](examples/tle-near.txt)
+or [deep-space](examples/tle-deep.txt) input directly in npiet.
+All [525 TLE cases](sgp4/tle-test-results.json) passed.
+[CI](https://github.com/Hermestheog/skyforge-piet/actions/runs/49125879000)
+verified all 21 suites and reproduced all 18 images.
+
 **[Unified SGP4](sgp4/UNIFIED.md)** uses [one executable PNG](sgp4/unified.png)
 to choose near-Earth or deep-space propagation from the recovered period.
 Feed it epoch and scaled TLE elements, elapsed seconds and signed B*.
@@ -60,8 +69,7 @@ orbits up to 48 hours from epoch. It requires at least 200 km initial perigee.
 See the [input bounds and runnable example](sgp4/DEEP.md).
 
 The earlier [epoch](sgp4/README.md) and [B*=0](sgp4/PROPAGATION.md) programs
-remain unchanged. See the [roadmap](docs/ROADMAP.md) for TLE parsing and
-SGP4 station tracking.
+remain unchanged. See the [roadmap](docs/ROADMAP.md) for SGP4 station tracking.
 
 ## Run the PNGs
 

@@ -278,3 +278,10 @@ disposable propagation frame, emits an event row and resumes the scan.
 The completion record distinguishes empty windows from invalid runs.
 See the development log for the saved-frame fix and archived test
 assumption failures. Kept the existing single-pass executable and suite.
+
+## 2026-12-13 — Adaptive schedule verification
+
+The [push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49156885013) and
+[PR](https://github.com/Hermestheog/skyforge-piet/actions/runs/49156895209) runs passed at b59eec7. The
+[manifest](../logs/runs/2026-12-13T20-02-53-747Z/manifest.json)
+contains 25 successful suites. See [verified schedule results](../sgp4/SCHEDULE.md#results-at-b59eec7).

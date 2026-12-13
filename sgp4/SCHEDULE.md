@@ -119,3 +119,30 @@ checks the neighborhood of the highest second at 10 ms. It compares the
 number and order of events, clips, event times and maximum elevation.
 Azimuth, range and Doppler use the actual returned times for comparison.
 The reference grid itself can miss subsecond phenomena.
+
+## Results at b59eec7
+
+The [npiet report](schedule-test-results.json) covers ten valid windows,
+twelve rejections and a separate fixed-step control. All 17 events in
+the dense reference were returned in order with matching boundary flags.
+The 24-hour near-Earth window found six passes using 386 scan samples
+and 734 total evaluations. The deep-space example found two passes.
+
+| Quantity | Largest observed absolute difference, rounded up | Test limit |
+|---|---:|---:|
+| Rise or set | 232 ms | 1000 ms |
+| Near-Earth peak time | 239 ms | 2000 ms |
+| Deep-space peak time | 3633 ms | 15000 ms |
+| Peak elevation | 0.000888° | 0.02° |
+| Azimuth at returned times | 0.000892° | 0.05° |
+| Range at returned peak | 4.028 m | 105 m |
+| Shift at returned peak | 1.010 Hz | 20 Hz |
+
+For the grazing case use the first seven lines of the near-Earth example
+followed by 1800, 600, 44000 and 10, each on a separate line. The dense
+reference was above 44° from 748880 through 839172 ms. Piet returned
+748930 through 839087 ms with 45 scan samples. Replacing the last line
+with 600 gave four samples and no pass. This demonstrates the sampling
+tradeoff for one window. These errors are measured on the test inputs.
+
+[CI](https://github.com/Hermestheog/skyforge-piet/actions/runs/49156885013) preserved the [25-suite manifest](../logs/runs/2026-12-13T20-02-53-747Z/manifest.json).

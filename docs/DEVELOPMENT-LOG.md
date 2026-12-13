@@ -1210,3 +1210,18 @@ and the grazing case. All five events and three completion records
 matched the checked replay. The pixel rebuild passed for 21 executable
 targets. All 22 earlier PNGs and seven vendor files remained byte-identical
 to 6e0c9a8.
+
+## 2026-12-13 — Adaptive schedule verification
+
+The [push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49156885013) and
+[PR](https://github.com/Hermestheog/skyforge-piet/actions/runs/49156895209) runs passed at b59eec7. The
+[manifest](../logs/runs/2026-12-13T20-02-53-747Z/manifest.json)
+contains 25 successful suites. All 574 original equivalence checks passed.
+CI produced byte-identical unified, TLE, station and single-pass reports.
+The [schedule evidence](../sgp4/schedule-test-results.json) matches all
+22 replayed packets and the extra fixed-step control, including every
+event and completion integer. The adaptive scan caught a 90.292 s pass
+above 44° that four fixed-grid samples missed. All 17 events matched
+the dense scan in count, order and clipping. Worst rise or set difference
+was 232 ms. Maximum peak offsets were 239 ms near Earth and 3633 ms
+in deep space. See [measured errors](../sgp4/SCHEDULE.md#results-at-b59eec7).

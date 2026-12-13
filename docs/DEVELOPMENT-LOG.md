@@ -1056,3 +1056,20 @@ matched the previous unified integer vectors exactly, including 73 labeled
 checksum-only repairs for 33335. The three original malformed pairs failed
 validation as expected. See sgp4/TLE.md, sgp4/tle-test-results.json and
 logs/runs/2026-12-13T15-10-34-177Z/ for the evidence.
+
+## 2026-12-13 | Reference investigations pending independent verification
+
+[Evidence and offline probes](investigations/README.md) pin the unchanged
+aholinch/sgp4 reference at 552cb1489a52c3023ae70cb6c7e239e84c5950fe.
+Five of 66 data lines fail the standard checksum. The first diagnostic
+draft paired 33334 with row 69 by hand. Comparing line 1 columns 8-68
+instead located the matching source candidate at row 65 (26975).
+The earlier records 28872, 26975 and 28626 share all six stored checksum
+digits with the three error-test records. Fixture intent remains uncertain.
+
+The unmodified JavaScript parser reported null parse errors for three
+checksum-valid ID mismatches. A diagnostic in memory that changed only
+the second lookup to line 2 reached an unqualified parseErrors reference
+and threw ReferenceError. This exception belongs to the variant alone.
+Both controls and all seven other probes reproduced the saved outputs
+in unmodified npiet with a read-only mount. No vendor or runtime files changed.

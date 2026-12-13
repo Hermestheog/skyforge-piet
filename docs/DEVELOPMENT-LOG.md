@@ -1094,3 +1094,20 @@ and no upstream issue was submitted.
 
 Follow-up, same day: finding #3 was submitted upstream with the owner's
 approval as https://github.com/aholinch/sgp4/issues/10. Finding #2 was not submitted.
+
+## 2026-12-13 — UTC and the observer longitude collision
+
+The first station build b869bf9eb6e3b4fa42e657338dc517c4fbfae3728e58fa0790697fd89d551620
+gave 193787 mdeg azimuth for 08195 at 2006-06-24T19:58:18.143Z.
+The independent result was 294224.373 mdeg. The station was at +90°,
+−180°, −500 m with a 10000000 kHz carrier. TEME position differed by
+only 4.222 m or less. The [compressed diagnostic](../logs/2026-12-13/station-longitude.trace.txt.gz)
+retains the complete CRLF packet, state, look angles and returned integers.
+
+The low-inclination periodic calculation assigned its temporary longitude
+even when the high-inclination result was selected. That name also held
+the observer longitude. Giving all four site inputs distinct names fixed
+the collision. Checked replay returned 294224 mdeg on the same packet
+(case index 17 in station-test.mjs). The checked arithmetic run covered
+493 accepted and 47 rejected inputs. Four more nearby invalid dates were
+added to isolate month-length validation from elapsed-time rejection.

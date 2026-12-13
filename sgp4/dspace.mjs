@@ -14,9 +14,16 @@ const terms=[
  ['d5421',2,1,441088980],['d5433',2,-1,441088980]
 ];
 const scaled=(x,y,q)=>add(mul(div(x,q),y),div(mul(mod(x,q),y),q));
-const drift=rate=>div(mul(rate,'seconds'),60000000);
 export function propagate(c){
  initialize(c);
+ const ticks=c.ticks??1;
+ // Split a signed time product to keep Q14 rates within int64.
+ function timed(rate,time,den){
+  if(ticks===1)return div(mul(rate,time),den);
+  const whole=mul(rate,div(time,ticks));
+  return add(div(whole,den),div(add(mul(mod(whole,den),ticks),mul(rate,mod(time,ticks))),den*ticks));
+ }
+ const drift=rate=>timed(rate,'seconds',60000000);
  const set=(n,x)=>c.set(n,x);
  wideRegisters(c,['gst11','mean0','ni','ldot','ndot','slope','nddot','nextN','mm','nm','dndt'],'space');
  set('em',add('ecc',drift('dedt')));
@@ -30,15 +37,15 @@ export function propagate(c){
  set('gst11',add(div(mul(div('clock_seconds',1000000),tau),86400),
   div(mul(mod('clock_seconds',1000000),tau),86400000000n)));
  const reduce=x=>div(mod(add(x,mul(3,tau)),tau),1000);
- set('theta',reduce(add('gst11',div(mul(437526908801n,'seconds'),60000))));
+ set('theta',reduce(add('gst11',timed(437526908801n,'seconds',60000))));
  const delta0=sub(mul('node',1000),'gst11');
  set('li',mul('active',reduce(add(mul('mean',1000),delta0,sel('sync',mul('arg',1000),delta0)))));
  set('ni',mul('xni',10000));
  set('atime',0);set('left',mul('active','seconds'));
  set('direction',sel(gt('seconds',0),1,-1));
  for(let stage=0;stage<4;stage++){
-  set('fullStep',gt(mul('left','direction'),43199));
-  set('dt',sel('fullStep',mul(43200,'direction'),'left'));
+  set('fullStep',gt(mul('left','direction'),43200*ticks-1));
+  set('dt',sel('fullStep',mul(43200*ticks,'direction'),'left'));
   set('omega',add('arg',div(mul('argRate','atime'),100000)));
   set('ldot',add('ni','xfact'));
   // The inactive family was zeroed by dsinit. Evaluate all thirteen terms.
@@ -50,16 +57,16 @@ export function propagate(c){
   }
   set('ndot',add(...rates));set('slope',add(...slopes));
   set('nddot',scaled('slope',div('ldot',10000),10000000000n));
-  // dt is signed seconds. Evaluate the quadratic in two products to avoid
+  // dt is signed ticks. Evaluate the quadratic in two products to avoid
   // multiplying the unscaled Q18 acceleration by dt squared.
-  const quadratic=(v,q)=>div(mul(div(mul(v,'dt'),1000),'dt'),q);
-  set('nextL',add('li',div(mul('ldot','dt'),60000000),quadratic('ndot',72000000000n)));
-  set('nextN',add('ni',div(mul('ndot','dt'),600000),quadratic('nddot',72000)));
+  const quadratic=(v,q)=>div(mul(div(mul(v,'dt'),1000*ticks),'dt'),BigInt(q)*BigInt(ticks));
+  set('nextL',add('li',timed('ldot','dt',60000000),quadratic('ndot',72000000000n)));
+  set('nextN',add('ni',timed('ndot','dt',600000),quadratic('nddot',72000)));
   // A partial step contributes only to the output. Keep its derivatives
   // available for the terminal evaluation by retaining the residual time.
   set('li',sel('fullStep','nextL','li'));
   set('ni',sel('fullStep','nextN','ni'));
-  set('atime',add('atime',div(mul('fullStep','dt'),60)));
+  set('atime',add('atime',div(mul('fullStep','dt'),60*ticks)));
   set('left',sub('left',mul('fullStep','dt')));
  }
  set('nm',sel('active','nextN',mul('motion',10000)));

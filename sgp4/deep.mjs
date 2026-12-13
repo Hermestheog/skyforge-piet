@@ -60,7 +60,9 @@ function drag(c){
  set('qRatio',div(65849970249924n,fx('D','psiRoot')));
  set('q2',div(mul('qRatio','qRatio'),10000));
  set('coef16',fq(fx('q2','q2'),fx('psi','psiRoot')));
- set('coefT',div(mul(scale(scale('coef16','motion',1e10),'bstar',1e9),'seconds'),60));
+ const ticks=c.ticks??1;
+ const coef=scale(scale('coef16','motion',1e10),'bstar',1e9);
+ set('coefT',ticks===1?div(mul(coef,'seconds'),60):scale(coef,'seconds',60*ticks));
  set('jTerm',fq(108262,fx('D','psi')));
  const first=fx('am',add(Q,div(mul(3,'eta2'),2),fx('ee',add(4*Q,'eta2'))));
  const second=div(mul(3,fx(fx('jTerm','con41'),add(8*Q,mul(3,fx('eta2',add(8*Q,'eta2')))))),8);
@@ -70,10 +72,10 @@ function drag(c){
  const b=div(mul(3,fx(fx('x1mth2',sub(mul(2,'eta2'),fx('ee',add(Q,'eta2')))),cos)),4);
  const shape=sub(add(fx('eta',add(2*Q,div('eta2',2))),fx('e',add(Q/2,mul(2,'eta2')))),fx(fq('jTerm','am'),add(a,b)));
  set('dragE',div(scale('coefT',mul(2,fx(fx('am','omeosq'),shape)),Q),Q));
- set('elapsedN',div(mul('motion','seconds'),6000));
+ set('elapsedN',div(mul('motion','seconds'),6000*ticks));
  // Q16 to Q10 before multiplying by elapsed angle. A Q14 product overflows.
  set('dragM',div(mul(div('cc1T',1000000),mul(3,'elapsedN')),20000000000n));
- const nodeDrift=neg(div(mul(fx('s1P','ic'),'seconds'),6000000));
+ const nodeDrift=neg(div(mul(fx('s1P','ic'),'seconds'),6000000*ticks));
  set('dragO',div(mul(div('cc1T',1000000),mul(7,fx('omeosq',nodeDrift))),20000000000n));
 }
 export function program(){

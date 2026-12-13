@@ -47,6 +47,8 @@ jobs:
             sgp4/unified-test-results.json
             sgp4/tle-test-results.json
             .work/tle-failure.json
+            sgp4/station-test-results.json
+            .work/station-failure.json
             .work/unified-failure.json
             .work/deep-failure.json
             .work/dspace-failure.json

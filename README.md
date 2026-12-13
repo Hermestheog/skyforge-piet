@@ -4,6 +4,16 @@
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
 
+**[UTC station tracking](sgp4/STATION.md)** runs in [station.png](sgp4/station.png).
+Feed it a raw TLE, UTC timestamp, WGS-84 station coordinates and carrier
+frequency. Piet selects the SGP4 method and returns a TEME state, azimuth,
+elevation, range, range rate, Doppler shift and geometric visibility.
+
+~~~sh
+npiet -q -w -uu -cs 1 sgp4/station.png < examples/station-near.txt
+npiet -q -w -uu -cs 1 sgp4/station.png < examples/station-deep.txt
+~~~
+
 **[Native TLE input](sgp4/TLE.md)** is available in [tle.png](sgp4/tle.png).
 Give the image two 69-character TLE lines followed by elapsed seconds.
 It validates both checksums, decodes the epoch and elements, and runs
@@ -69,7 +79,7 @@ orbits up to 48 hours from epoch. It requires at least 200 km initial perigee.
 See the [input bounds and runnable example](sgp4/DEEP.md).
 
 The earlier [epoch](sgp4/README.md) and [B*=0](sgp4/PROPAGATION.md) programs
-remain unchanged. See the [roadmap](docs/ROADMAP.md) for SGP4 station tracking.
+remain unchanged. See [UTC station tracking](sgp4/STATION.md) for SGP4.
 
 ## Run the PNGs
 

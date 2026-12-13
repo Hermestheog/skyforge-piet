@@ -48,9 +48,10 @@ export function gravityRates(c,deep=false){
 export function advanceSecular(c){
   gravityRates(c);
   const set=(n,e)=>c.set(n,e);
+  const ticks=c.ticks??1;
   // Divide by 60 to convert seconds to minutes, and by the scale ratio.
   // Wrap before storing: an unwrapped day of mean anomaly exceeds int32.
-  set('meanAngle',wrap(add(rad('mean'),div(mul('nmH','seconds'),6000),div(mul('meanRateP','seconds'),600000))));
-  set('argAngle',wrap(add(rad('argp'),div(mul('argRateP','seconds'),600000))));
-  set('nodeAngle',wrap(add(rad('node'),div(mul('nodeRateP','seconds'),600000))));
+  set('meanAngle',wrap(add(rad('mean'),div(mul('nmH','seconds'),6000*ticks),div(mul('meanRateP','seconds'),600000*ticks))));
+  set('argAngle',wrap(add(rad('argp'),div(mul('argRateP','seconds'),600000*ticks))));
+  set('nodeAngle',wrap(add(rad('node'),div(mul('nodeRateP','seconds'),600000*ticks))));
 }

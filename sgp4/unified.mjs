@@ -11,13 +11,15 @@ const fields=[['days',-36525,36525],['millis',0,86399999],['motion',68754936,170
  ['ecc',0,8000000],['incl',0,1718873],['node',0,3600000],['argp',0,3600000],
  ['mean',0,3600000],['seconds',-172800,172800],['bstar',-1000000000,1000000000]];
 
-export function program(parse=null){
+export function program(parse=null,observation=null){
  const c=new Compiler();
  c.set('valid',1);
- if(parse)parse(c,fields.map(([name])=>name));
+ const ticks=observation?.ticks??1;
+ if(parse)parse(c,fields.map(([name])=>name),observation);
  for(const [key,lo,hi] of fields){
   if(!parse)c.input(key);
-  c.set('ok',inside(key,lo,hi));
+  const unit=key==='seconds'?ticks:1;
+  c.set('ok',inside(key,lo*unit,hi*unit));
   c.set('valid',mul('valid','ok'));c.set(key,sel('ok',key,lo));
  }
  const shared=c.regs.slice();
@@ -28,10 +30,11 @@ export function program(parse=null){
  for(let k=0;k<scratch;k++)c.emit('pop');
  function branch(){
   const b=new Compiler();b.regs=shared.slice();b.depth=shared.length;
+  b.ticks=ticks;b.observe=observation?.output;
   return b;
  }
  const n=branch(),d=branch();
- for(const [key,lo,hi] of [['ecc',0,2500000],['incl',0,1700000],['seconds',-86400,86400]])
+ for(const [key,lo,hi] of [['ecc',0,2500000],['incl',0,1700000],['seconds',-86400*ticks,86400*ticks]])
   n.set('valid',mul('valid',inside(key,lo,hi)));
  for(const [key] of fields)n.set(key,sel('valid',key,key==='motion'?1000000000:0));
  d.set('valid',mul('valid',inside('bstar',-20000000,20000000)));

@@ -50,5 +50,12 @@ function record(c,update,phase){
  update('bestSun','improves','solarElevation');
  update('setSun',add('hit',and(phase(2),'above')),'solarElevation');
 }
+export function extendOptical(c,mode,photometry){
+ extendSchedule(c,mode,{keys:[...keys,...photometry.keys],columns:[...columns,...photometry.columns],
+  score:photometry.score,best:photometry.best,
+  adjust(b){adjust(b);photometry.adjust(b);},
+  record(b,update,phase){record(b,update,phase);photometry.record(b,update,phase);}
+ });
+}
 export const optical={...schedule,fields:[...schedule.fields,...keys],read,convert,
  begin:(c,mode)=>extendSchedule(c,mode,{keys,adjust,record,columns})};

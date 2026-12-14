@@ -63,7 +63,7 @@ function finish(c,mode,extra=[]){
 }
 export function extendSchedule(c,mode,extension){
  begin(c,mode,{keys:[...keys,...extension.keys],step:b=>step(b,extension.adjust),
-  record:extension.record,finish:(b,m)=>finish(b,m,extension.columns)});
+  score:extension.score,best:extension.best,record:extension.record,finish:(b,m)=>finish(b,m,extension.columns)});
 }
 export const schedule={...pass,fields:[...pass.fields,...keys],read,convert,
  begin:(c,mode)=>begin(c,mode,{keys,step,finish})};

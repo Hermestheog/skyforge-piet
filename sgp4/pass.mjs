@@ -63,7 +63,8 @@ function sample(c,mode,adaptive){
  update('setLo',add('hit',and(phase(2),'above')),'cursor');
  update('setAz',add('hit',and(phase(2),'above')),'azimuth');
  update('setHi',add('hit','fall',and(phase(2),not('above'))),'cursor');
- set('improves',and('above',add(not('seen'),and('seen',gt('el','bestEl')))));
+ const score=adaptive?.score??'el',best=adaptive?.best??'bestEl';
+ set('improves',and('above',add(not('seen'),and('seen',gt(score,best)))));
  for(const [k,v] of [['bestEl','el'],['bestTime','cursor'],['bestAz','azimuth'],
   ['bestRange',div(add('rho',5),10)],['bestShift','shift']])update(k,'improves',v);
  adaptive?.record?.(c,update,phase);
@@ -71,10 +72,10 @@ function sample(c,mode,adaptive){
  // The first sampled pass ends on a downward crossing or at the window edge.
  set('bracket',and(phase(0),not(and(not('fall'),not('atEnd')))));
  // Refine the local maximum around the best coarse sample by ternary search.
- update('leftEl',phase(3),'el');
+ update('leftEl',phase(3),score);
  set('third',div(sub('peakHi','peakLo'),3));
- update('peakLo',and(phase(4),gt('el','leftEl')),add('peakLo','third'));
- update('peakHi',and(phase(4),not(gt('el','leftEl'))),'cursor');
+ update('peakLo',and(phase(4),gt(score,'leftEl')),add('peakLo','third'));
+ update('peakHi',and(phase(4),not(gt(score,'leftEl'))),'cursor');
  // Once both crossings are refined, include the intervals between the
  // original sample and the refined crossing in the peak search.
  set('nextStage',sel(phase(0),'bracket',sel(phase(3),4,sel(phase(4),3,'stage'))));

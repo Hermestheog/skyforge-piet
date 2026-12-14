@@ -1331,3 +1331,19 @@ Fourteen invalid or failed runs returned the error footer. The independent
 reference confirmed all 39 event samples and all boundary reason codes.
 Largest differences were 215 ms for an edge, 70 ms for a near-Earth peak
 and 1574 ms for a deep-space peak. See [results](../sgp4/OPTICAL.md#results-for-3a5c08a).
+
+## 2026-12-13 — Native apparent magnitude
+
+Built [magnitude.png](../sgp4/MAGNITUDE.md) from 1,271,809 core instructions.
+The shared search now accepts a different score. The original elevation
+objective would put the near example's peak about 43 seconds early.
+A second subtlety is that a faint sample can precede a short bright
+interval. The scan keeps the fine cadence throughout geometric access.
+The limit uses micromagnitudes before rounding to the displayed precision.
+
+The checked replay passed 19 valid and 14 invalid packets with 14 windows,
+including a calibration and limit shift of +0.500, negative magnitudes,
+a sub-30-second window and split access. The largest magnitude difference
+at returned times was 0.000527 against the floating-point model. These
+are synthetic photometry checks. All executable pixels rebuilt identically.
+All 25 previous PNGs and seven vendor files matched 454d0a1 byte for byte.

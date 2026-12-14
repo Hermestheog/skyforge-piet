@@ -4,6 +4,15 @@
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
 
+**[Brightness prediction](sgp4/MAGNITUDE.md)** runs in [magnitude.png](sgp4/magnitude.png).
+Set a reference magnitude, atmospheric extinction and a limiting magnitude.
+Piet finds qualifying windows and the brightest instant in each one.
+The example uses a synthetic calibration.
+
+~~~sh
+npiet -q -w -uu -cs 1 sgp4/magnitude.png < examples/magnitude-near.txt
+~~~
+
 **[Optical pass prediction](sgp4/OPTICAL.md)** runs in [optical.png](sgp4/optical.png).
 One Piet execution finds the intervals when a satellite clears your mask,
 is fully sunlit and the Sun is below your twilight limit. It reports

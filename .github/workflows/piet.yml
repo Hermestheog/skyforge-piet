@@ -5,7 +5,7 @@ permissions:
 jobs:
   piet:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
       - name: Build unmodified npiet with PNG support
@@ -22,6 +22,7 @@ jobs:
         with:
           name: piet-test-evidence
           retention-days: 90
+          include-hidden-files: true
           path: |
             logs/runs/
             test-results.json
@@ -29,3 +30,51 @@ jobs:
             layout-verification.json
             tracking/test-results.json
             tracking/trace.txt
+            sgp4/test-results.json
+            sgp4/trace.txt
+            sgp4/secular-test-results.json
+            sgp4/atmosphere-test-results.json
+            sgp4/drag-test-results.json
+            sgp4/drag-ecc-test-results.json
+            sgp4/full-test-results.json
+            sgp4/deep-time-test-results.json
+            sgp4/lunar-test-results.json
+            sgp4/dscom-test-results.json
+            sgp4/dpper-test-results.json
+            sgp4/dsinit-test-results.json
+            sgp4/dspace-test-results.json
+            sgp4/deep-test-results.json
+            sgp4/unified-test-results.json
+            sgp4/tle-test-results.json
+            .work/tle-failure.json
+            sgp4/station-test-results.json
+            .work/station-failure.json
+            sgp4/pass-test-results.json
+            .work/pass-failure.json
+            sgp4/schedule-test-results.json
+            .work/schedule-failure.json
+            sgp4/eclipse-test-results.json
+            .work/eclipse-failure.json
+            sgp4/optical-test-results.json
+            .work/optical-failure.json
+            sgp4/magnitude-test-results.json
+            .work/magnitude-failure.json
+            sgp4/moon-test-results.json
+            sgp4/moonlight-test-results.json
+            .work/moonlight-failure.json
+            .work/unified-failure.json
+            .work/deep-failure.json
+            .work/dspace-failure.json
+            .work/dsinit-failure.json
+            .work/dpper-failure.json
+            .work/dscom-*.json
+            .work/lunar-failure.json
+            .work/lunar-protocol-failure.json
+            .work/deep-time-failure.json
+            .work/deep-time-protocol-failure.json
+            .work/full-failure*.json
+            .work/full-protocol-failure*.json
+            .work/full-collected-failures.json
+            sgp4/secular-trace.txt
+            sgp4/secular-failure.json
+            sgp4/secular-failure.trace.txt

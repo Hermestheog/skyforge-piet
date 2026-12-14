@@ -1,0 +1,136 @@
+{
+  "results": [
+    {
+      "script": "test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 9251,
+      "log": "test.mjs.log"
+    },
+    {
+      "script": "equivalence.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 9515,
+      "log": "equivalence.mjs.log"
+    },
+    {
+      "script": "verify-layout.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 65,
+      "log": "verify-layout.mjs.log"
+    },
+    {
+      "script": "tracking/test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 5767,
+      "log": "tracking-test.mjs.log"
+    },
+    {
+      "script": "sgp4/test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 4847,
+      "log": "sgp4-test.mjs.log"
+    },
+    {
+      "script": "sgp4/secular-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 7499,
+      "log": "sgp4-secular-test.mjs.log"
+    },
+    {
+      "script": "sgp4/atmosphere-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 471,
+      "log": "sgp4-atmosphere-test.mjs.log"
+    },
+    {
+      "script": "sgp4/drag-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 1142,
+      "log": "sgp4-drag-test.mjs.log"
+    },
+    {
+      "script": "sgp4/drag-ecc-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 6870,
+      "log": "sgp4-drag-ecc-test.mjs.log"
+    },
+    {
+      "script": "sgp4/wide-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 89,
+      "log": "sgp4-wide-test.mjs.log"
+    },
+    {
+      "script": "sgp4/full-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 113248,
+      "log": "sgp4-full-test.mjs.log"
+    },
+    {
+      "script": "sgp4/deep-time-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 1420,
+      "log": "sgp4-deep-time-test.mjs.log"
+    },
+    {
+      "script": "sgp4/lunar-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 5053,
+      "log": "sgp4-lunar-test.mjs.log"
+    },
+    {
+      "script": "sgp4/lunar-diagnostics-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 37,
+      "log": "sgp4-lunar-diagnostics-test.mjs.log"
+    },
+    {
+      "script": "sgp4/dscom-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 26413,
+      "log": "sgp4-dscom-test.mjs.log"
+    },
+    {
+      "script": "sgp4/dpper-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 17562,
+      "log": "sgp4-dpper-test.mjs.log"
+    },
+    {
+      "script": "sgp4/dsinit-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 33932,
+      "log": "sgp4-dsinit-test.mjs.log"
+    },
+    {
+      "script": "sgp4/dspace-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 68078,
+      "log": "sgp4-dspace-test.mjs.log"
+    },
+    {
+      "script": "sgp4/deep-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 184177,
+      "log": "sgp4-deep-test.mjs.log"
+    },
+    {
+      "script": "sgp4/unified-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 264016,
+      "log": "sgp4-unified-test.mjs.log"
+    },
+    {
+      "script": "sgp4/tle-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 264772,
+      "log": "sgp4-tle-test.mjs.log"
+    },
+    {
+      "script": "sgp4/station-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 302185,
+      "log": "sgp4-station-test.mjs.log"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+near 0 0 1 1 59 57 103
+deep 0 0 2 1 40 21 94
+split 0 0 2 2 50 45 134
+dusk to mask 0 0 2 1 127 125 183
+whole day 0 0 2 2 255 144 371
+multiple 0 0 2 2 167 145 283
+clipped 0 0 2 1 2 0 24
+daylight only 0 2 1 0 2 0 2
+shadow only 0 2 2 0 6 4 6
+penumbra only 0 2 2 0 4 2 4
+too low 0 2 1 0 3 0 3
+twilight exclusion 0 2 2 0 7 0 7
+twilight inclusion 0 0 2 1 7 0 35
+altitude only 0 0 1 1 75 73 119
+nonresonant 0 0 2 1 15 9 58
+empty 0 1 0 0 0 0 0
+checksum 0 1 0 0 0 0 0
+missing twilight 0 1 0 0 0 0 0
+solar validity 0 1 0 0 0 0 0
+orbit validity 0 1 0 0 0 0 0
+backward decay 0 1 0 0 0 0 0
+decayed 0 1 0 0 0 0 0
+bounds 600/60/0/5/-18001 0 1 0 0 0 0 0
+bounds 600/60/0/5/1 0 1 0 0 0 0 0
+bounds 60/60/0/5/bad 0 1 0 0 0 0 0
+bounds 2/1/0/2/0 0 1 0 0 0 0 0
+bounds 600/60/-1/5/-6000 0 1 0 0 0 0 0
+bounds 8641/600/0/1/-6000 0 1 0 0 0 0 0
+bounds 1/0/0/1/0 0 1 0 0 0 0 0
+PASS optical windows {
+  hash: 'd5f41eb9d294decd4a1683311e406d42b8408a83cf62b0d997b246c17cf43601',
+  limits: {
+    edge_ms: 1000,
+    near_peak_ms: 2000,
+    deep_peak_ms: 15000,
+    peak_deg: 0.02,
+    az_deg: 0.05,
+    range_m: 105,
+    shift_hz: 20,
+    sun_deg: 0.002
+  },
+  maxima: {
+    edge_ms: 215,
+    near_peak_ms: 70,
+    deep_peak_ms: 1574,
+    peak_deg: 0.0009929703567266301,
+    az_deg: 0.0009388922336484029,
+    range_m: 3.4574712216854095,
+    shift_hz: 0.9024542330689087,
+    sun_deg: 0.0009959295697683501
+  },
+  valid: 15,
+  invalid: 14,
+  passes: 13
+}

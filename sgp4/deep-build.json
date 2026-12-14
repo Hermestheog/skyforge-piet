@@ -1,0 +1,9 @@
+{
+  "width": 7418,
+  "height": 2188,
+  "core_instructions": 589891,
+  "input_error_branches": 10,
+  "rows": 255,
+  "png_sha256": "be856f8e9c531752f83635b3800f60d487d3e038e08fcbad47567fc4a4cc65ce",
+  "pixel_sha256": "eb33263379f0a8762bd1ee61b9349e2d2b9c7ee5db3da1783ecd4996b3fa403a"
+}

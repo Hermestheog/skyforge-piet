@@ -1,0 +1,149 @@
+{
+  "retrieved": "2026-12-13",
+  "note": "Hash-pinned copies. The two CelesTrak format pages are dynamic (visit counters), so they are quoted in README.md rather than hashed.",
+  "specifications": [
+    "https://celestrak.org/columns/v04n03/",
+    "https://celestrak.org/NORAD/documentation/tle-fmt.php",
+    "https://celestrak.org/NORAD/documentation/checksum.php"
+  ],
+  "files": [
+    {
+      "path": "aholinch/sgp4.js.head-2025-10-03",
+      "url": "https://raw.githubusercontent.com/aholinch/sgp4/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/js/sgp4.js",
+      "sha256": "279c51b8c24a0e241b19416f512bdafd7bf08c029a404ea0bee1615a00ad6416",
+      "bytes": 93491
+    },
+    {
+      "path": "aholinch/sgp4.js.2021-02-27",
+      "url": "https://raw.githubusercontent.com/aholinch/sgp4/120b939e3612c3b5f529696dc5854d980f6d42fe/src/js/sgp4.js",
+      "sha256": "279c51b8c24a0e241b19416f512bdafd7bf08c029a404ea0bee1615a00ad6416",
+      "bytes": 93491
+    },
+    {
+      "path": "aholinch/sgp4.js.2019-01-20",
+      "url": "https://raw.githubusercontent.com/aholinch/sgp4/c090422d6f1b66b239c59849c79af01561f0b0e0/src/js/sgp4.js",
+      "sha256": "2e36397173fe24cfeedca4aa62450a00cf8e508c254f50c540e74f0af36e8745",
+      "bytes": 93464
+    },
+    {
+      "path": "aholinch/sgp4.js.2019-01-19",
+      "url": "https://raw.githubusercontent.com/aholinch/sgp4/fd5c5b5b3fcecdb6777a64e99776b30a3477018f/src/js/sgp4.js",
+      "sha256": "8edd210106738a0cb51c4cc254e30a68c760cee3e18f8f4ec6015d47a8a1bef8",
+      "bytes": 92555
+    },
+    {
+      "path": "aholinch/sgp4.js.initial-2018-12-01",
+      "url": "https://raw.githubusercontent.com/aholinch/sgp4/666583b3d9524c381db4e06852b84ac28df2c017/src/js/sgp4.js",
+      "sha256": "3cc2230fbc0d6ec91b6bd0746a6e623d5cab2081acd28eabbb176e5e3d32fbc0",
+      "bytes": 92550
+    },
+    {
+      "path": "aholinch/SGP4-VER.TLE",
+      "url": "https://raw.githubusercontent.com/aholinch/sgp4/552cb1489a52c3023ae70cb6c7e239e84c5950fe/data/SGP4-VER.TLE",
+      "sha256": "d246d1d9d768ace445a38a965713fa9ba52d80fd8a41a0502ff83d7acffe2881",
+      "bytes": 8616
+    },
+    {
+      "path": "aholinch/TLE.java",
+      "url": "https://raw.githubusercontent.com/aholinch/sgp4/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/java/TLE.java",
+      "sha256": "9e900e71cfb7b7678a2601e59f2375c257332ff143b502960293fd0354ddd4e1",
+      "bytes": 9518
+    },
+    {
+      "path": "aholinch/TLE.cs",
+      "url": "https://raw.githubusercontent.com/aholinch/sgp4/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/csharp/TLE.cs",
+      "sha256": "df3f724b4c67e1a815eebb142da0594009eadffb8ec070ac91c925ef91f82110",
+      "bytes": 10280
+    },
+    {
+      "path": "fundamentals/datalib/SGP4-VER.TLE",
+      "url": "https://raw.githubusercontent.com/CelesTrak/fundamentals-of-astrodynamics/8605af60f2dd1ef40f10bae99d4a1255d8018d65/datalib/SGP4-VER.TLE",
+      "sha256": "034f655fb7afffac65edc8c4a8b1a50b28cfa3e0b588d23f8e5989e8994d4bcc",
+      "bytes": 8897
+    },
+    {
+      "path": "fundamentals/software/matlab/SGP4/SGP4-VER.TLE",
+      "url": "https://raw.githubusercontent.com/CelesTrak/fundamentals-of-astrodynamics/8605af60f2dd1ef40f10bae99d4a1255d8018d65/software/matlab/SGP4/SGP4-VER.TLE",
+      "sha256": "1680b1d2c2eb323589d92e0870cc3bd69a637a91646b1e65d9e3c3ed6c2c825a",
+      "bytes": 8506
+    },
+    {
+      "path": "fundamentals/software/misc/pascal/SGP4-VER.TLE",
+      "url": "https://raw.githubusercontent.com/CelesTrak/fundamentals-of-astrodynamics/8605af60f2dd1ef40f10bae99d4a1255d8018d65/software/misc/pascal/SGP4-VER.TLE",
+      "sha256": "517fb8b4b61d0f5f8ef62c094f2dee9724b7b45fd4e920d6e74bf45e26f3ca6a",
+      "bytes": 7524
+    },
+    {
+      "path": "python-sgp4/sgp4/SGP4-VER.TLE",
+      "url": "https://raw.githubusercontent.com/brandon-rhodes/python-sgp4/8e234f81a93b226689a8b67d80a4f1a82be7439b/sgp4/SGP4-VER.TLE",
+      "sha256": "d246d1d9d768ace445a38a965713fa9ba52d80fd8a41a0502ff83d7acffe2881",
+      "bytes": 8616
+    },
+    {
+      "path": "python-sgp4/sgp4/io.py",
+      "url": "https://raw.githubusercontent.com/brandon-rhodes/python-sgp4/8e234f81a93b226689a8b67d80a4f1a82be7439b/sgp4/io.py",
+      "sha256": "8adb8030c909d0bce36c2ea22dd96fbe8eaff19415afb3da22872df62ff8302e",
+      "bytes": 10594
+    },
+    {
+      "path": "python-sgp4/sgp4/tests.py",
+      "url": "https://raw.githubusercontent.com/brandon-rhodes/python-sgp4/8e234f81a93b226689a8b67d80a4f1a82be7439b/sgp4/tests.py",
+      "sha256": "78484df70df621764799ccae3cbf8d80a1bd23800919a77546cbd9d5b5c8a1b9",
+      "bytes": 34754
+    },
+    {
+      "path": "dnwrnr/SGP4-VER.TLE",
+      "url": "https://raw.githubusercontent.com/dnwrnr/sgp4/b915de601a4af0a9c1c61c54efaafb168ba3defb/SGP4-VER.TLE",
+      "sha256": "42566494ca3b11313570dbf2c493a2dd13a93f86aa8f03d57a54e46d9db72c01",
+      "bytes": 8506
+    },
+    {
+      "path": "celestrak/AIAA-2006-6753.zip",
+      "url": "https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753.zip",
+      "extract": [
+        "sgp4/cpp/SGP4/SGP4/SGP4.cpp",
+        "sgp4/cpp/SGP4/SGP4/SGP4.h",
+        "sgp4/cpp/testsgp4/TestSGP4/SGP4-VER.TLE",
+        "sgp4/mat/SGP4-VER.TLE"
+      ],
+      "sha256": "3642043b706c76be87cf012db3f22e04da6b80498d00f515e51879e0ffadc115",
+      "bytes": 1248284
+    },
+    {
+      "path": "celestrak/AIAA-2006-6753.pdf",
+      "url": "https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753.pdf",
+      "sha256": "ccfe6a3e56acc8310882eaa443abfe84293f53a15e3bc70ed29922bca3e48fb8",
+      "bytes": 1181337
+    },
+    {
+      "path": "celestrak/AIAA-2006-6753-Rev1.pdf",
+      "url": "https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753-Rev1.pdf",
+      "sha256": "91aa0ad3773014130f5e75392b0da5e96c19f7c7ed486938e88d45e1f596b63b",
+      "bytes": 662029
+    },
+    {
+      "path": "celestrak/AIAA-2006-6753-Rev2.pdf",
+      "url": "https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753-Rev2.pdf",
+      "sha256": "538a5c0ea174eb569bbc258011717142a26d72871ab07cc64ee5fa3773164b16",
+      "bytes": 667568
+    },
+    {
+      "path": "celestrak/AIAA-2006-6753-Rev3.pdf",
+      "url": "https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753-Rev3.pdf",
+      "sha256": "3720341442fcda0d22c51c1803700e0921b63872e85f9576772ba28d4ec1d07d",
+      "bytes": 667908
+    },
+    {
+      "path": "dnwrnr/Tle.cpp",
+      "url": "https://raw.githubusercontent.com/dnwrnr/sgp4/b915de601a4af0a9c1c61c54efaafb168ba3defb/libsgp4/Tle.cpp",
+      "sha256": "ba1f38603134e586f53b63fa1f3a15cb0f6e67c8a4e2383c21ac1a9ac6af18be",
+      "bytes": 21872
+    },
+    {
+      "path": "satellite-js/io.ts",
+      "url": "https://raw.githubusercontent.com/shashwatak/satellite-js/696b363d76278c2ad6ceff6ca1da335947dbdede/src/io.ts",
+      "sha256": "7c2e2553908f6708ad819b372ac6c5546be2a5fa1d8d8f22b38cf275ac816a10",
+      "bytes": 11151
+    }
+  ]
+}

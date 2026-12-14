@@ -1,0 +1,239 @@
+{
+  "rawSHA256": "e8d5cc2708a6b68f23fe33d7fe1da310780038aa7429217b71826bbeede012df",
+  "results": [
+    {
+      "name": "6251 control",
+      "lines": [
+        "1 06251U 62025E   06176.82412014  .00008885  00000-0  12808-3 0  3985",
+        "2 06251  58.0579  54.0425 0030035 139.1568 221.1854 15.56387291  6774"
+      ],
+      "seconds": 7200,
+      "match": true,
+      "checks": [
+        {
+          "id": "06251",
+          "line": 1,
+          "digitSum": 143,
+          "minus": 2,
+          "total": 145,
+          "expected": 5,
+          "actual": 5,
+          "valid": true
+        },
+        {
+          "id": "06251",
+          "line": 2,
+          "digitSum": 204,
+          "minus": 0,
+          "total": 204,
+          "expected": 4,
+          "actual": 4,
+          "valid": true
+        }
+      ],
+      "errors": null,
+      "reportedID": "6251",
+      "sgp4Error": 0,
+      "kmAndKmPerSecond": [
+        [
+          -3935.6980008338182,
+          409.1098083654801,
+          5471.335773274219
+        ],
+        [
+          -3.3747841826433245,
+          -6.6352110434903455,
+          -1.9420562212599517
+        ]
+      ]
+    },
+    {
+      "name": "8195 control",
+      "lines": [
+        "1 08195U 75081A   06176.33215444  .00000099  00000-0  11873-3 0   813",
+        "2 08195  64.1586 279.0717 6877146 264.7651  20.2257  2.00491383225656"
+      ],
+      "seconds": 86400,
+      "match": true,
+      "checks": [
+        {
+          "id": "08195",
+          "line": 1,
+          "digitSum": 141,
+          "minus": 2,
+          "total": 143,
+          "expected": 3,
+          "actual": 3,
+          "valid": true
+        },
+        {
+          "id": "08195",
+          "line": 2,
+          "digitSum": 226,
+          "minus": 0,
+          "total": 226,
+          "expected": 6,
+          "actual": 6,
+          "valid": true
+        }
+      ],
+      "errors": null,
+      "reportedID": "8195",
+      "sgp4Error": 0,
+      "kmAndKmPerSecond": [
+        [
+          2890.8063826773214,
+          -15446.43952300119,
+          948.7701017643296
+        ],
+        [
+          2.654407489593439,
+          -2.909344894829323,
+          4.486437361921106
+        ]
+      ]
+    },
+    {
+      "name": "mixed original lines",
+      "lines": [
+        "1 06251U 62025E   06176.82412014  .00008885  00000-0  12808-3 0  3985",
+        "2 08195  64.1586 279.0717 6877146 264.7651  20.2257  2.00491383225656"
+      ],
+      "seconds": 0,
+      "match": false,
+      "checks": [
+        {
+          "id": "06251",
+          "line": 1,
+          "digitSum": 143,
+          "minus": 2,
+          "total": 145,
+          "expected": 5,
+          "actual": 5,
+          "valid": true
+        },
+        {
+          "id": "08195",
+          "line": 2,
+          "digitSum": 226,
+          "minus": 0,
+          "total": 226,
+          "expected": 6,
+          "actual": 6,
+          "valid": true
+        }
+      ],
+      "errors": null,
+      "reportedID": "6251",
+      "sgp4Error": 0,
+      "kmAndKmPerSecond": [
+        [
+          2349.812784122842,
+          -14785.8722704834,
+          -1.782723019314048
+        ],
+        [
+          2.721588141996661,
+          -3.257141661577319,
+          4.4981479614802105
+        ]
+      ]
+    },
+    {
+      "name": "reversed mix",
+      "lines": [
+        "1 08195U 75081A   06176.33215444  .00000099  00000-0  11873-3 0   813",
+        "2 06251  58.0579  54.0425 0030035 139.1568 221.1854 15.56387291  6774"
+      ],
+      "seconds": 0,
+      "match": false,
+      "checks": [
+        {
+          "id": "08195",
+          "line": 1,
+          "digitSum": 141,
+          "minus": 2,
+          "total": 143,
+          "expected": 3,
+          "actual": 3,
+          "valid": true
+        },
+        {
+          "id": "06251",
+          "line": 2,
+          "digitSum": 204,
+          "minus": 0,
+          "total": 204,
+          "expected": 4,
+          "actual": 4,
+          "valid": true
+        }
+      ],
+      "errors": null,
+      "reportedID": "8195",
+      "sgp4Error": 0,
+      "kmAndKmPerSecond": [
+        [
+          3988.3102269938663,
+          5498.966572352187,
+          0.9005587865923731
+        ],
+        [
+          -3.290032737938881,
+          2.3576528196347417,
+          6.496623474956849
+        ]
+      ]
+    },
+    {
+      "name": "ID and checksum only",
+      "lines": [
+        "1 06251U 62025E   06176.82412014  .00008885  00000-0  12808-3 0  3985",
+        "2 06252  58.0579  54.0425 0030035 139.1568 221.1854 15.56387291  6775"
+      ],
+      "seconds": 0,
+      "match": false,
+      "checks": [
+        {
+          "id": "06251",
+          "line": 1,
+          "digitSum": 143,
+          "minus": 2,
+          "total": 145,
+          "expected": 5,
+          "actual": 5,
+          "valid": true
+        },
+        {
+          "id": "06252",
+          "line": 2,
+          "digitSum": 205,
+          "minus": 0,
+          "total": 205,
+          "expected": 5,
+          "actual": 5,
+          "valid": true
+        }
+      ],
+      "errors": null,
+      "reportedID": "6251",
+      "sgp4Error": 0,
+      "kmAndKmPerSecond": [
+        [
+          3988.3102269938663,
+          5498.966572352187,
+          0.9005587865923731
+        ],
+        [
+          -3.290032737938881,
+          2.3576528196347417,
+          6.496623474956849
+        ]
+      ]
+    }
+  ],
+  "oneLineVariantOnly": {
+    "name": "ReferenceError",
+    "message": "parseErrors is not defined"
+  }
+}

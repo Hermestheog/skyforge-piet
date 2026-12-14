@@ -1,0 +1,67 @@
+near 0 0 1 1 99 97 139
+deep 0 0 2 1 226 224 278
+split 0 0 2 2 54 49 138
+calibration shift 0 0 1 1 99 97 139
+too faint 0 2 1 0 99 97 99
+vacuum 0 0 1 1 99 97 141
+negative magnitude 0 0 1 1 99 97 141
+extinction limited 0 0 1 1 99 97 139
+shadow cutoff 0 0 1 1 99 97 143
+narrow 0 0 1 1 99 97 129
+bright limit 0 2 2 0 4 2 4
+both clipped 0 0 2 1 4 2 26
+twilight cutoff 0 0 2 1 226 224 278
+nonresonant 0 0 2 1 53 49 100
+horizon 0 0 1 1 75 73 119
+daylight only 0 2 1 0 2 0 2
+shadow only 0 2 2 0 6 4 6
+penumbra only 0 2 2 0 4 2 4
+too low 0 2 1 0 3 0 3
+empty 0 1 0 0 0 0 0
+checksum 0 1 0 0 0 0 0
+EOF 0 0 1 0 0 0 0 0
+EOF 1 0 1 0 0 0 0 0
+EOF 2 0 1 0 0 0 0 0
+bounds -10001/0/0 0 1 0 0 0 0 0
+bounds 20001/0/0 0 1 0 0 0 0 0
+bounds 0/-1/0 0 1 0 0 0 0 0
+bounds 0/1001/0 0 1 0 0 0 0 0
+bounds 0/0/-10001 0 1 0 0 0 0 0
+bounds 0/0/30001 0 1 0 0 0 0 0
+bounds bad/0/0 0 1 0 0 0 0 0
+bounds 0/bad/0 0 1 0 0 0 0 0
+bounds 0/0/bad 0 1 0 0 0 0 0
+PASS magnitude windows {
+  hash: '0ceea838a6882d506648941c84cb6762af36b949ab14e9dedd755e04f475ec1d',
+  limits: {
+    edge_ms: 1000,
+    near_peak_ms: 2000,
+    deep_peak_ms: 15000,
+    peak_deg: 0.02,
+    az_deg: 0.05,
+    range_m: 105,
+    shift_hz: 20,
+    sun_deg: 0.002,
+    mag: 0.003,
+    phase_deg: 0.01,
+    loss_mag: 0.002,
+    brightest_mag: 0.003
+  },
+  maxima: {
+    edge_ms: 232,
+    near_peak_ms: 92,
+    deep_peak_ms: 736,
+    peak_deg: 0.0009710188759122218,
+    az_deg: 0.0010443166938784998,
+    range_m: 2.3497282844036818,
+    shift_hz: 0.9472456840258019,
+    sun_deg: 0.0009959295697683501,
+    mag: 0.0005267993562227957,
+    phase_deg: 0.0009340317393764508,
+    loss_mag: 0.0004974675857605804,
+    brightest_mag: 0.0004464025268990923
+  },
+  valid: 19,
+  invalid: 14,
+  passes: 14
+}

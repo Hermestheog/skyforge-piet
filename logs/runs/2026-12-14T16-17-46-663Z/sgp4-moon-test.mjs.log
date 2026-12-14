@@ -1,0 +1,29 @@
+PASS Moon vectors {
+  url: 'https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&CENTER=%27500%40399%27&MAKE_EPHEM=YES&OBJ_DATA=NO&EPHEM_TYPE=VECTORS&REF_PLANE=FRAME&REF_SYSTEM=ICRF&VEC_CORR=NONE&VEC_TABLE=1&OUT_UNITS=KM-S&CSV_FORMAT=YES&TIME_TYPE=UT&START_TIME=1957-01-01&STOP_TIME=2050-12-31&STEP_SIZE=%2737%20d%27',
+  sourceHash: 'c68c20e5d3b201e562fa5ed89b9136630899bda82706c93e5e9a895c515bbbc4',
+  hash: '3e91e0e9fde16669f439d52d5c355a8e6190d8dbda49aea1e82c1f20acd7248f',
+  limits: {
+    vallado_km: 2,
+    jpl_deg: 0.6,
+    jpl_range_km: 3000,
+    jpl_vector_km: 5000
+  },
+  maxima: {
+    vallado_km: 0.2522643094389119,
+    jpl_deg: 0.29997297479628066,
+    jpl_range_km: 1084.6854098871117,
+    jpl_vector_km: 1892.8792609462387
+  },
+  jpl: 928,
+  valid: 933,
+  invalid: [
+    '',
+    '1',
+    'bad\n0',
+    '0\nbad',
+    '-36526\n0',
+    '36526\n0',
+    '0\n-1',
+    '0\n86400000'
+  ]
+}

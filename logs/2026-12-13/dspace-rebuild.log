@@ -1,0 +1,95 @@
+Assembled executable Earth into 944x730 PNG. {
+  original_computational_instructions: 597,
+  artwork_tiles: 660,
+  padding_instructions: 63,
+  routing_instructions: 138,
+  core_by_region: { earth: 401, orbit: 148, satellite: 48 }
+}
+{
+  width: 8518,
+  height: 426,
+  core_instructions: 89207,
+  input_error_branches: 12,
+  rows: 28,
+  png_sha256: '24c4f8ee83631c92c70e3f17c5eee5ef7d0a10780b9a6abe561384d4aa5ce707',
+  pixel_sha256: 'ce52e4038049535692ac8d06f537b1d634c6577f562f662c952b5df8d1690e9f'
+}
+{
+  width: 4516,
+  height: 604,
+  core_instructions: 89441,
+  input_error_branches: 6,
+  rows: 57,
+  png_sha256: '09b74bac128ca7b087c7d6721781d886be2d2dddd4015bbdf568273e64788c3c',
+  pixel_sha256: '400c36afe527e97fcc1f356fd9b74ac73ba50511dd059541dbe8067736f55abe'
+}
+{
+  width: 6094,
+  height: 492,
+  core_instructions: 91907,
+  input_error_branches: 8,
+  rows: 43,
+  png_sha256: '48a9a2948971e9e4aa41fd6243323d94601a27037472a6091a3401398a86d419',
+  pixel_sha256: '7e541f9ade54d9852f67ed1a798fe83a4cc12a50809aef9db41084aeac307f30'
+}
+Atmosphere PNG: 472x161, 629 instructions
+Drag PNG: 3465x176, 9398 instructions
+Drag PNG: 4227x210, 14207 instructions
+{
+  width: 6094,
+  height: 1316,
+  core_instructions: 259877,
+  input_error_branches: 8,
+  rows: 146,
+  png_sha256: '8ff515a97fd916105d7dd649bc60c0ab0f3c9f74d6d93a15bcf416678f7cc432',
+  pixel_sha256: 'bbcb693c1b3a4e7a37cb58e98ced8812e7e61ea5d3e1c434728d82d76f762d12'
+}
+{
+  width: 1174,
+  height: 235,
+  core_instructions: 3647,
+  input_error_branches: 2,
+  png_sha256: '9a2da0aa693c0884d5636ba9cd3e6500b9d6bfc5901ed33e2ac67b905cb66e6c',
+  pixel_sha256: '74a7e98c157974a8ed2178c9eafe0071487be4af251c5f5c05ef4b3bb64d3658'
+}
+{
+  width: 1174,
+  height: 644,
+  core_instructions: 24568,
+  input_error_branches: 2,
+  png_sha256: 'c1d59915e3b6c2b3a46cd2c1029380a8e2a6b85fcdfd869142e084c72a754f86',
+  pixel_sha256: 'dd384b5a3927ffdda66e3b87459a718e9398d85b0f3210a33c28d393a65023d4'
+}
+{
+  width: 4885,
+  height: 1102,
+  core_instructions: 79792,
+  input_error_branches: 7,
+  png_sha256: '838bfc0133b68469e02309414faf5f327f0e6d7ed029eb538664efac3df86ea9',
+  pixel_sha256: '9f6c9ec22fbe1a065abd33c675bdda1a42fb16378d3d771e0a408bbd1fc13e60'
+}
+{
+  width: 9962,
+  height: 396,
+  core_instructions: 100778,
+  input_error_branches: 13,
+  png_sha256: '721fc24068474af0fbe855dd5f3638430f722da91f1ce3fab570d113257e548c',
+  pixel_sha256: '3027b8e9af8160351ee8d8702ba51eb53a976220d881980bbc3c522634304f91'
+}
+{
+  width: 8381,
+  height: 936,
+  core_instructions: 182194,
+  input_error_branches: 11,
+  png_sha256: 'ac8c1bf17a36de98d4d04c0fcc8fb21e56eb65579726fa569df1ad8c0ef8f9b6',
+  pixel_sha256: 'e794774acfe3d9b75b31266da765d2f8a17f0d492bcc29f3fa43d9b282ed0d80'
+}
+{
+  width: 9331,
+  height: 1329,
+  core_instructions: 406218,
+  input_error_branches: 12,
+  png_sha256: '1aae5b1b6bcd37382c6253fcfc7a4e87fe493d34b8f790d0ab1d0daf48948aa2',
+  pixel_sha256: '771dc922e3994ae08bcf2d0eba4cf62a575e5c1f73754efe0bd5aacd0058f6e2'
+}
+PASS: all executable source pixels rebuild identically.

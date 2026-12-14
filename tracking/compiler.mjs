@@ -9,7 +9,7 @@ export class Compiler {
   constructor(){this.ops=[];this.regs=[];this.depth=0;this.label='startup';this.counter=0;}
   emit(op,value=1){
     this.ops.push({op,value,label:this.label});
-    this.depth+=({push:1,pop:-1,duplicate:1,roll:-2,in_number:1,out_number:-1,out_char:-1,
+    this.depth+=({push:1,pop:-1,duplicate:1,roll:-2,in_number:1,in_char:1,skip_cr:-1,out_number:-1,out_char:-1,
       add:-1,subtract:-1,multiply:-1,divide:-1,mod:-1,greater:-1,not:0,guard_input:-1})[op];
     assert.ok(this.depth>=0);
   }

@@ -1,0 +1,11 @@
+PASS deep {
+  hash: 'be856f8e9c531752f83635b3800f60d487d3e038e08fcbad47567fc4a4cc65ce',
+  limits: { position_m: 100, velocity_mm_s: 100 },
+  publishedCount: 317,
+  publishedMaxima: [ 11.758988277441704, 5.01452749515939 ],
+  records: 15,
+  counts: [ 68, 202, 156 ],
+  valid: 426,
+  invalid: 41,
+  maxima: [ 10.057870425306868, 5.012727575072094 ]
+}

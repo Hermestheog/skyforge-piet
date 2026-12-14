@@ -1,0 +1,14 @@
+{
+  "width": 8501,
+  "height": 3876,
+  "core_instructions": 1184745,
+  "input_error_branches": 174,
+  "pointer_index": 98143,
+  "near_start": 98144,
+  "deep_start": 472921,
+  "rows": 458,
+  "near_exit": 277,
+  "deep_exit": 277,
+  "png_sha256": "d5f41eb9d294decd4a1683311e406d42b8408a83cf62b0d997b246c17cf43601",
+  "pixel_sha256": "b43473005dd4ff79582ac347359b81be216a30cfd1118d8af6f467a64e932131"
+}

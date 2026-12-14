@@ -1,0 +1,11 @@
+33333 as published         satnum=33333 parse error=0 t=0 error=0 r=-12908.671 8084.565 22887.750 | first error=4 at t=25 min
+33333 digits corrected     satnum=33333 parse error=0 t=0 error=0 r=-12908.671 8084.565 22887.750 | first error=4 at t=25 min
+33334 as published         satnum=33334 parse error=3 t=0 error=3 r=0.000 0.000 0.000
+33334 digits corrected     satnum=33334 parse error=3 t=0 error=3 r=0.000 0.000 0.000
+33335 as published         satnum=33335 parse error=0 t=0 error=0 r=42081.344 -2649.185 0.818 | no error through 1440 min
+33335 digits corrected     satnum=33335 parse error=0 t=0 error=0 r=42081.344 -2649.185 0.818 | no error through 1440 min
+6251 control               satnum=06251 parse error=0 t=0 error=0 r=3988.310 5498.967 0.901 | no error through 0 min
+8195 control               satnum=08195 parse error=0 t=0 error=0 r=2349.895 -14785.938 0.021 | no error through 0 min
+6251 L1 + 8195 L2          satnum=08195 parse error=0 t=0 error=0 r=2349.813 -14785.872 -1.783 | no error through 0 min
+8195 L1 + 6251 L2          satnum=06251 parse error=0 t=0 error=0 r=3988.310 5498.967 0.901 | no error through 0 min
+6251 L1 + 6252 L2          satnum=06252 parse error=0 t=0 error=0 r=3988.310 5498.967 0.901 | no error through 0 min

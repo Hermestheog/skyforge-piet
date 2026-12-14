@@ -4,6 +4,16 @@
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
 
+**[Optical pass prediction](sgp4/OPTICAL.md)** runs in [optical.png](sgp4/optical.png).
+One Piet execution finds the intervals when a satellite clears your mask,
+is fully sunlit and the Sun is below your twilight limit. It reports
+the best elevation in each window and what limited each edge.
+
+~~~sh
+npiet -q -w -uu -cs 1 sgp4/optical.png < examples/optical-near.txt
+npiet -q -w -uu -cs 1 sgp4/optical.png < examples/optical-split.txt
+~~~
+
 **[Solar illumination and eclipse prediction](sgp4/ECLIPSE.md)** run in
 [eclipse.png](sgp4/eclipse.png). Request one instant or a UTC window.
 Piet computes a Sun vector, classifies full sunlight, penumbra and umbra,

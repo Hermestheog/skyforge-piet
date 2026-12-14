@@ -1283,3 +1283,34 @@ All 33 npiet outputs matched the checked replay exactly, including the
 invalid completion line after decay. Maximum contact discrepancy was 123 ms.
 The solar disc estimate differed by at most 0.423 percentage points
 rounded up against independent projected disc overlap.
+
+## 2026-12-13 — Integrated optical windows
+
+Based on 53bc09a. The [optical PNG](../sgp4/OPTICAL.md) tests elevation,
+solar elevation and full sunlight at every scan, edge and peak sample.
+The solar geometry and schedule hooks preserve prior instruction streams.
+The pixel rebuild passed for 23 targets. All 24 previous PNGs and seven
+vendor files matched the starting commit byte for byte.
+
+A fixture survey stopped when Vallado returned SGP4 error 6 for 29141
+at −86000 s from the millisecond epoch. The backward decay test now uses
+the original 29141 pair at 2006-06-18T06:32:21.242Z, latitude 35.53°,
+longitude −82.84°, 640 m, 437000 kHz, one second, one-second step bounds,
+0° mask and −6° twilight. The independent test asserts error 6. Checked
+Piet replay returned 0 1 0 0 0 0 0 as required. A separate forward decay
+case covers 28872. These are failed propagations, distinct from valid
+searches with no eligible windows.
+
+The [near example](../examples/optical-near.txt) opened at the 5° mask
+and closed in shadow. The [deep example](../examples/optical-deep.txt)
+opened after shadow exit and closed at −6° morning twilight. Both ran
+locally in unmodified npiet. The synthetic equinox fixture holds elevation
+and darkness continuously eligible while Earth shadow splits the pass.
+Checked replay matched 13 reference windows across 15 valid searches
+and rejected 14 packets. All reported starts, peaks and ends met all
+three reference conditions at the returned millisecond offsets.
+
+Local npiet also returned both split windows exactly as replayed.
+The first window ended at 240098 ms and the second began at 4187903 ms,
+within 51 ms of the dense reference. The adjacent blocked samples each
+carried the shadow bit alone.

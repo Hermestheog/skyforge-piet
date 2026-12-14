@@ -308,3 +308,12 @@ All 33 npiet outputs matched the checked replay exactly, including the
 invalid completion line after decay. Maximum contact discrepancy was 123 ms.
 The solar disc estimate differed by at most 0.423 percentage points
 rounded up against independent projected disc overlap.
+
+## 2026-12-13 — Integrated optical pass predictor
+
+[optical.png](../sgp4/OPTICAL.md) has 1184745 mapped instructions,
+174 input guards and 8501 × 3876 pixels. SHA-256
+d5f41eb9d294decd4a1683311e406d42b8408a83cf62b0d997b246c17cf43601.
+The schedule format gains a signed twilight threshold. Each event gains
+three station Sun elevations and two boundary reason fields. Original
+schedule, pass and eclipse executables retain their protocols.

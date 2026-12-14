@@ -66,6 +66,7 @@ function sample(c,mode,adaptive){
  set('improves',and('above',add(not('seen'),and('seen',gt('el','bestEl')))));
  for(const [k,v] of [['bestEl','el'],['bestTime','cursor'],['bestAz','azimuth'],
   ['bestRange',div(add('rho',5),10)],['bestShift','shift']])update(k,'improves',v);
+ adaptive?.record?.(c,update,phase);
  set('seen',add('seen','firstHit'));
  // The first sampled pass ends on a downward crossing or at the window edge.
  set('bracket',and(phase(0),not(and(not('fall'),not('atEnd')))));

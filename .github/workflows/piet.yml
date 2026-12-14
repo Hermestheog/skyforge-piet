@@ -55,6 +55,8 @@ jobs:
             .work/schedule-failure.json
             sgp4/eclipse-test-results.json
             .work/eclipse-failure.json
+            sgp4/optical-test-results.json
+            .work/optical-failure.json
             .work/unified-failure.json
             .work/deep-failure.json
             .work/dspace-failure.json

@@ -14,7 +14,7 @@ export function position(jd){
 }
 const dot=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
 const angle=x=>acos(Math.max(-1,Math.min(1,x)));
-function shadow(p,sun){
+export function shadow(p,sun){
  if(dot(p,sun)>=0)return 0;
  const r=hypot(...p),a=angle(-dot(p,sun)/(r*hypot(...sun)));
  const axial=r*cos(a),vertical=r*sin(a);

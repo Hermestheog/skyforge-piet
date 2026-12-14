@@ -47,7 +47,9 @@
 11. **[Solar illumination and eclipses](../sgp4/ECLIPSE.md)** evaluates
     Vallado's Sun and conical shadow geometry in Piet, with adaptive
     contact prediction and station darkness at each returned instant.
-12. **SkyForge integration:** feed input to the Piet executable and display its
+12. **[Integrated optical passes](../sgp4/OPTICAL.md)** intersect geometric
+    access, observer darkness and full satellite illumination in one loop.
+13. **SkyForge integration:** feed input to the Piet executable and display its
    output in a host UI. Orbital computation stays in the PNG.
 
 The v0.2.0 release contains the two-body baseline. This development branch adds

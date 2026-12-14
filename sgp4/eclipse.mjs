@@ -80,8 +80,11 @@ function localSky(c){
  set('solarElevation',div(mul('sunEl',180000),PI));set('satElevation','elevation');
  set('candidate',and(not('shadow'),not(gt(0,'Usite')),not(gt(mul('sunEl',30),neg(PI)))));
 }
-function sample(c,mode){
+export function solarGeometry(c){
  sun(c);classify(c);localSky(c);
+}
+function sample(c,mode){
+ solarGeometry(c);
  const set=(k,v)=>c.set(k,v);
  set('count',add('count',1));
  set('base_valid',and('valid',gt(300000,'count')));

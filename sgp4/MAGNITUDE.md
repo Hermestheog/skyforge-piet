@@ -106,3 +106,31 @@ a separate triangle calculation of phase, direct logarithms and dense
 one-second sampling with finer edge and peak searches. Vallado checks
 the orbital calculation. Photometric comparisons measure numerical
 agreement under shared assumptions. Actual visibility requires observations.
+
+## Results for b7d4238
+
+[Push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49209866319) and
+[PR](https://github.com/Hermestheog/skyforge-piet/actions/runs/49209879706)
+checks passed for b7d4238847e2b56e80e70ba3cf64e7e932ad6e1c.
+The [archived run](../logs/runs/2026-12-14T04-08-21-607Z/manifest.json)
+contains 28 successful sequential suites, including 574 byte-identical
+original/redesigned runs. All 20 earlier SGP4 reports matched byte for byte.
+The new PNG SHA-256 is
+`0ceea838a6882d506648941c84cb6762af36b949ab14e9dedd755e04f475ec1d`.
+
+The [npiet report](../sgp4/magnitude-test-results.json) matched every
+input and output integer from the local replay. The independent reference
+confirmed 14 windows and all 42 start, brightest and end samples across
+19 valid packets. All 14 invalid packets returned the error footer.
+Maximum differences were 232 ms for an edge, 92 ms for a near-Earth
+peak, 736 ms for a deep-space peak and 0.000527 magnitude at returned times.
+
+| Quantity | Largest absolute difference | Test limit |
+|---|---:|---:|
+| Window edge | 232 ms | 1000 ms |
+| Near-Earth brightest time | 92 ms | 2000 ms |
+| Deep-space brightest time | 736 ms | 15000 ms |
+| Brightest magnitude vs reference minimum | 0.0004464 mag | 0.003 mag |
+| Apparent magnitude at returned times | 0.0005268 mag | 0.003 mag |
+| Phase at peak | 0.000934° | 0.01° |
+| Atmospheric loss at peak | 0.0004975 mag | 0.002 mag |

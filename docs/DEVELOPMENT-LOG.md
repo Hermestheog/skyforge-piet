@@ -1347,3 +1347,21 @@ a sub-30-second window and split access. The largest magnitude difference
 at returned times was 0.000527 against the floating-point model. These
 are synthetic photometry checks. All executable pixels rebuilt identically.
 All 25 previous PNGs and seven vendor files matched 454d0a1 byte for byte.
+
+## 2026-12-14 — Native magnitude verification
+
+[Push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49209866319) and
+[PR](https://github.com/Hermestheog/skyforge-piet/actions/runs/49209879706)
+checks passed for b7d4238847e2b56e80e70ba3cf64e7e932ad6e1c.
+The [archived run](../logs/runs/2026-12-14T04-08-21-607Z/manifest.json)
+contains 28 successful sequential suites, including 574 byte-identical
+original/redesigned runs. All 20 earlier SGP4 reports matched byte for byte.
+The new PNG SHA-256 is
+`0ceea838a6882d506648941c84cb6762af36b949ab14e9dedd755e04f475ec1d`.
+
+The [npiet report](../sgp4/magnitude-test-results.json) matched every
+input and output integer from the local replay. The independent reference
+confirmed 14 windows and all 42 start, brightest and end samples across
+19 valid packets. All 14 invalid packets returned the error footer.
+Maximum differences were 232 ms for an edge, 92 ms for a near-Earth
+peak, 736 ms for a deep-space peak and 0.000527 magnitude at returned times.

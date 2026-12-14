@@ -1,0 +1,37 @@
+Checksum rows 66 mismatches [ 100, 101, 103, 106, 107 ] prior maxima [ 4.263382258339517, 5.007302866965109 ]
+┌─────────┬─────┬─────────┬──────┬──────────┬───────┬───────┬──────────┬────────┬───────┐
+│ (index) │ row │ id      │ line │ digitSum │ minus │ total │ expected │ actual │ valid │
+├─────────┼─────┼─────────┼──────┼──────────┼───────┼───────┼──────────┼────────┼───────┤
+│ 0       │ 100 │ '33333' │ 1    │ 140      │ 2     │ 142   │ 2        │ 4      │ false │
+│ 1       │ 101 │ '33333' │ 2    │ 190      │ 0     │ 190   │ 0        │ 8      │ false │
+│ 2       │ 103 │ '33334' │ 1    │ 134      │ 2     │ 136   │ 6        │ 9      │ false │
+│ 3       │ 104 │ '33334' │ 2    │ 181      │ 0     │ 181   │ 1        │ 1      │ true  │
+│ 4       │ 106 │ '33335' │ 1    │ 120      │ 3     │ 123   │ 3        │ 0      │ false │
+│ 5       │ 107 │ '33335' │ 2    │ 167      │ 0     │ 167   │ 7        │ 1      │ false │
+└─────────┴─────┴─────────┴──────┴──────────┴───────┴───────┴──────────┴────────┴───────┘
+┌─────────┬────────────────────────┬───────┬────────┬────────────┬───────────┐
+│ (index) │ name                   │ match │ errors │ reportedID │ sgp4Error │
+├─────────┼────────────────────────┼───────┼────────┼────────────┼───────────┤
+│ 0       │ '6251 control'         │ true  │ null   │ '6251'     │ 0         │
+│ 1       │ '8195 control'         │ true  │ null   │ '8195'     │ 0         │
+│ 2       │ 'mixed original lines' │ false │ null   │ '6251'     │ 0         │
+│ 3       │ 'reversed mix'         │ false │ null   │ '8195'     │ 0         │
+│ 4       │ 'ID and checksum only' │ false │ null   │ '6251'     │ 0         │
+└─────────┴────────────────────────┴───────┴────────┴────────────┴───────────┘
+In-memory one-line variant only { name: 'ReferenceError', message: 'parseErrors is not defined' }
+sgp4/tle.png SHA-256 3f6c45ae480b0a79a9fa39c8302483f96962d12b263ba6bfbd67c86bd5416ac1
+as expected reject 33335 both digits stale                                  1 0 0 0 0 0 0 0
+as expected reject 33335 only line 1 corrected                              1 0 0 0 0 0 0 0
+as expected reject 33335 only line 2 corrected                              1 0 0 0 0 0 0 0
+as expected accept 33335 both corrected                                     0 2 42081344 -2649185 817 193184 3068623 438
+as expected accept 6251 control                                             0 1 3988310 5498966 900 -3290032 2357653 6496623
+as expected accept 8195 control                                             0 2 2349894 -14785937 20 2721488 -3256811 4498416
+as expected reject 6251 L1 + 8195 L2                                        1 0 0 0 0 0 0 0
+as expected reject 8195 L1 + 6251 L2                                        1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 3 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 4 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 5 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 6 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected reject 6251, line 2 ID column 7 changed, checksum valid         1 0 0 0 0 0 0 0
+as expected accept 6251, space-padded ID on both lines                      0 1 3988310 5498966 900 -3290032 2357653 6496623
+as expected reject 6251, "06251" on line 1 and " 6251" on line 2            1 0 0 0 0 0 0 0

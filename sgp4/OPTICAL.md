@@ -141,3 +141,28 @@ clipping, excluded conditions, event times and peak elevation. It also
 checks all three eligibility conditions and the reported geometry at each
 returned start, peak and end. The reference grid itself can miss events
 shorter than one second.
+
+## Results for 3a5c08a
+
+The [optical report](optical-test-results.json) covers 15 valid searches
+and 14 rejected or failed packets. Five valid searches were empty.
+All 13 predicted windows matched the independent scan in count, order,
+boundary flags and limiting conditions. All 39 start, peak and end samples
+satisfied the independent eligibility checks. A full-day run found two
+windows. The synthetic eclipse split the otherwise uninterrupted interval
+at offsets 240.098 and 4187.903 s, within 51 ms of the reference edges.
+
+| Quantity | Largest absolute difference, rounded up | Limit |
+|---|---:|---:|
+| Window boundary | 215 ms | 1000 ms |
+| Near-Earth peak time | 70 ms | 2000 ms |
+| Deep-space peak time | 1574 ms | 15000 ms |
+| Peak elevation | 0.000993° | 0.02° |
+| Sun elevation | 0.000996° | 0.002° |
+| Azimuth | 0.000939° | 0.05° |
+| Range | 3.458 m | 105 m |
+| Doppler shift | 0.903 Hz | 20 Hz |
+
+These are numerical differences for the tested inputs. They do not
+measure real-world observation accuracy. The [CI run](https://github.com/Hermestheog/skyforge-piet/actions/runs/49189179330)
+preserved [all 27 suite logs](../logs/runs/2026-12-14T01-06-13-425Z/manifest.json).

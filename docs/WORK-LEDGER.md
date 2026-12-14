@@ -317,3 +317,20 @@ d5f41eb9d294decd4a1683311e406d42b8408a83cf62b0d997b246c17cf43601.
 The schedule format gains a signed twilight threshold. Each event gains
 three station Sun elevations and two boundary reason fields. Original
 schedule, pass and eclipse executables retain their protocols.
+
+## 2026-12-13 — Optical prediction regression evidence
+
+Both [push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49189179330)
+and [pull request](https://github.com/Hermestheog/skyforge-piet/actions/runs/49189191043)
+runs passed at 3a5c08a. The [27-suite manifest](../logs/runs/2026-12-14T01-06-13-425Z/manifest.json)
+records zero failures. All 574 original equivalence checks passed.
+All 19 earlier SGP4 reports were byte-identical. The archived run uses
+the CI runner's UTC directory timestamp.
+
+The [optical report](../sgp4/optical-test-results.json) matches every
+input and output integer from the checked replay across 29 packets.
+Ten valid searches yielded 13 windows and five more had no eligible samples.
+Fourteen invalid or failed runs returned the error footer. The independent
+reference confirmed all 39 event samples and all boundary reason codes.
+Largest differences were 215 ms for an edge, 70 ms for a near-Earth peak
+and 1574 ms for a deep-space peak. See [results](../sgp4/OPTICAL.md#results-for-3a5c08a).

@@ -1314,3 +1314,20 @@ Local npiet also returned both split windows exactly as replayed.
 The first window ended at 240098 ms and the second began at 4187903 ms,
 within 51 ms of the dense reference. The adjacent blocked samples each
 carried the shadow bit alone.
+
+## 2026-12-13 — Optical prediction regression evidence
+
+Both [push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49189179330)
+and [pull request](https://github.com/Hermestheog/skyforge-piet/actions/runs/49189191043)
+runs passed at 3a5c08a. The [27-suite manifest](../logs/runs/2026-12-14T01-06-13-425Z/manifest.json)
+records zero failures. All 574 original equivalence checks passed.
+All 19 earlier SGP4 reports were byte-identical. The archived run uses
+the CI runner's UTC directory timestamp.
+
+The [optical report](../sgp4/optical-test-results.json) matches every
+input and output integer from the checked replay across 29 packets.
+Ten valid searches yielded 13 windows and five more had no eligible samples.
+Fourteen invalid or failed runs returned the error footer. The independent
+reference confirmed all 39 event samples and all boundary reason codes.
+Largest differences were 215 ms for an edge, 70 ms for a near-Earth peak
+and 1574 ms for a deep-space peak. See [results](../sgp4/OPTICAL.md#results-for-3a5c08a).

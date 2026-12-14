@@ -1,8 +1,12 @@
 # SkyForge Piet
 
-**Development status (2026-12-14):** `v0.3.0` is the verified bounded near-Earth
-SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
-baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
+**SkyForge Piet 1.0.0-rc.1 · Feature freeze, 2026-12-14**
+
+[Independent audit guide](docs/RC1-AUDIT.md) · [SHA-256 inventory](docs/RC1-SHA256SUMS) · [Development history](docs/DEVELOPMENT-LOG.md)
+
+Use the annotated tag `v1.0.0-rc.1` for review. The candidate includes all
+programs below. Independent verification precedes a final release.
+[PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) remains open.
 
 **[Moon-aware observing windows](sgp4/MOONLIGHT.md)** run in [moonlight.png](sgp4/moonlight.png).
 Choose a lunar illumination threshold and minimum angular separation.

@@ -1,6 +1,6 @@
 {
   "name": "skyforge-piet",
-  "version": "0.3.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "description": "Executable Piet images for orbital calculation, two-body tracking and bounded near-Earth and deep-space SGP4",
   "type": "module",

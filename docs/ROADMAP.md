@@ -1,5 +1,7 @@
 # Road to SGP4
 
+**Feature freeze, 2026-12-14.** The [RC1 inventory](RC1-AUDIT.md) defines the 1.0 scope. This historical roadmap does not authorize further features. Host UI integration is outside this candidate.
+
 1. **Circular speed — implemented:** one input, integer sqrt, 574 checks,
    and an executable Earth/satellite illustration.
 2. **Two-body tracker — implemented:** elliptic elements, time propagation,

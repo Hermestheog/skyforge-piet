@@ -397,3 +397,17 @@ byte for byte. All 20 [integrated packets](../sgp4/moonlight-test-results.json)
 matched the checked replay in every input and output integer. The
 independent reference confirmed all 27 event samples in nine windows.
 DE441 checks cover 928 grid dates plus seven distinct peak times.
+
+## 2026-12-14 — SkyForge Piet 1.0.0-rc.1 feature freeze
+
+Freeze the implementation at e526e32 and its evidence at ee7cc36.
+The [audit guide](RC1-AUDIT.md) records scope, limitations, reproducibility
+and the independent review protocol. The annotated tag carries the full
+audit commit ID. Keep main unchanged and withhold the final release.
+
+Git integrity checks passed. All 54 tracked gzip archives decompressed.
+All 52 diagnostic archives matched their uncompressed SHA-256 sidecars.
+The ignored tracking, epoch and zero-drag traces each matched an existing
+archive. Retain both the original TLE evidence and the independent review.
+The checksum inventory uses canonical Git bytes to preserve original CRLF
+inputs while handling platform line endings in historical logs.

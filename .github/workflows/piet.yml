@@ -5,7 +5,7 @@ permissions:
 jobs:
   piet:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
       - name: Build unmodified npiet with PNG support
@@ -59,6 +59,9 @@ jobs:
             .work/optical-failure.json
             sgp4/magnitude-test-results.json
             .work/magnitude-failure.json
+            sgp4/moon-test-results.json
+            sgp4/moonlight-test-results.json
+            .work/moonlight-failure.json
             .work/unified-failure.json
             .work/deep-failure.json
             .work/dspace-failure.json

@@ -1,8 +1,17 @@
 # SkyForge Piet
 
-**Development status (2026-12-13):** `v0.3.0` is the verified bounded near-Earth
+**Development status (2026-12-14):** `v0.3.0` is the verified bounded near-Earth
 SGP4 milestone on `codex/sgp4-near-earth`; `main` still contains the `v0.2.0`
 baseline. [PR #1](https://github.com/Hermestheog/skyforge-piet/pull/1) is open.
+
+**[Moon-aware observing windows](sgp4/MOONLIGHT.md)** run in [moonlight.png](sgp4/moonlight.png).
+Choose a lunar illumination threshold and minimum angular separation.
+[moon.png](sgp4/moon.png) also reports the Moon's geocentric position independently.
+Both use the same Piet routine checked against NASA JPL Horizons DE441.
+
+~~~sh
+npiet -q -w -uu -cs 1 sgp4/moonlight.png < examples/moonlight-nonresonant.txt
+~~~
 
 **[Brightness prediction](sgp4/MAGNITUDE.md)** runs in [magnitude.png](sgp4/magnitude.png).
 Set a reference magnitude, atmospheric extinction and a limiting magnitude.

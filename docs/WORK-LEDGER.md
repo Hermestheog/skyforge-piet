@@ -368,3 +368,18 @@ confirmed 14 windows and all 42 start, brightest and end samples across
 19 valid packets. All 14 invalid packets returned the error footer.
 Maximum differences were 232 ms for an edge, 92 ms for a near-Earth
 peak, 736 ms for a deep-space peak and 0.000527 magnitude at returned times.
+
+## 2026-12-14 — Moon vectors and lunar avoidance
+
+[moon.png and moonlight.png](../sgp4/MOONLIGHT.md) share one fixed-point
+lunar routine. Offline npiet passed 933 valid vectors and eight rejects.
+The 928 NASA JPL DE441 grid comparisons gave a maximum direction difference
+of 0.299973°. Both Horizons API responses included TDBMUT diagnostic lines
+before the ephemeris. Preserve them in the hashed raw files and read only
+the records between the SOE and EOE markers.
+
+The integrated checked replay passed 10 valid and 10 invalid packets,
+including nine windows and direct JPL checks at seven unique peak times.
+The largest separation difference against the Vallado-based reference
+was 0.000973°. The final pixel rebuild passed. All 26 prior PNGs and
+seven vendor files were byte-identical to 4f3bf20.

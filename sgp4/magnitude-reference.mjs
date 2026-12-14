@@ -11,7 +11,7 @@ function apparent(standard,range,sunDistance,phase,loss){
 assert.equal(apparent(3,1e6,au,0,0),3);
 assert.ok(Math.abs(apparent(0,1e6,au,PI/2,0)-2.5*log10(PI))<1e-12);
 assert.ok(Math.abs(apparent(0,2e6,au,0,0)-1.505149978319906)<1e-12);
-export function reference(input){
+export function reference(input,sky){
  const [a,b,date,...fields]=input.trim().split(/\r?\n/);
  const nums=fields.map(Number),site=nums.slice(0,4),end=nums[4]*1000;
  const [mask,,twilight,standard,k,limit]=nums.slice(6).map(v=>v/1000);
@@ -28,7 +28,9 @@ export function reference(input){
   const loss=k*air(Math.max(0,sin(el*rad)));
   const mag=apparent(standard,range,sunDistance,phase,loss);
   const geometry=(el<mask?1:0)|(solar>twilight?2:0)|(state?4:0);
-  return {az,el,range,dop,solar,state,loss,mag,phase:phase/rad,blocked:geometry||(mag>limit?8:0)};
+  const view={az,el,range,dop,solar,state,loss,mag,phase:phase/rad,blocked:geometry||(mag>limit?8:0)};
+  if(sky)sky(view,jd,site,sun);
+  return view;
  }
  const passes=[];let event=null;
  for(let t=0;t<=end;t+=1000){

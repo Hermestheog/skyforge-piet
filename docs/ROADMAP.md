@@ -51,7 +51,9 @@
     access, observer darkness and full satellite illumination in one loop.
 13. **[Brightness prediction](../sgp4/MAGNITUDE.md)** estimates diffuse-sphere
     magnitude with extinction and refines brightness-limited observing windows in Piet.
-14. **SkyForge integration:** feed input to the Piet executable and display its
+14. **[Moon-aware windows](../sgp4/MOONLIGHT.md)** use lunar position, phase,
+    elevation and angular separation with independent DE441 vector checks.
+15. **SkyForge integration:** feed input to the Piet executable and display its
    output in a host UI. Orbital computation stays in the PNG.
 
 The v0.2.0 release contains the two-body baseline. This development branch adds

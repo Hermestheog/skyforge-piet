@@ -89,5 +89,12 @@ function record(c,update,phase){
  update('peakPhase','improves',div(mul('phaseRad',180000),PI));
  update('peakLoss','improves',div(add('lossMicro',500),1000));
 }
+export function extendMagnitude(c,mode,sky){
+ extendOptical(c,mode,{keys:[...keys,...sky.keys],columns:[...columns,...sky.columns],
+  score:'fluxScore',best:'bestFluxScore',
+  adjust(b){adjust(b);sky.adjust(b);},
+  record(b,update,phase){record(b,update,phase);sky.record(b,update,phase);}
+ });
+}
 export const magnitude={...optical,fields:[...optical.fields,...keys],read,convert,
  begin:(c,mode)=>extendOptical(c,mode,{keys,columns,score:'fluxScore',best:'bestFluxScore',adjust,record})};

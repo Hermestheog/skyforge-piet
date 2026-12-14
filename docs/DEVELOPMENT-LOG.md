@@ -1365,3 +1365,44 @@ confirmed 14 windows and all 42 start, brightest and end samples across
 19 valid packets. All 14 invalid packets returned the error footer.
 Maximum differences were 232 ms for an edge, 92 ms for a near-Earth
 peak, 736 ms for a deep-space peak and 0.000527 magnitude at returned times.
+
+## 2026-12-14 — Moon vectors and lunar avoidance
+
+[moon.png and moonlight.png](../sgp4/MOONLIGHT.md) share one fixed-point
+lunar routine. Offline npiet passed 933 valid vectors and eight rejects.
+The 928 NASA JPL DE441 grid comparisons gave a maximum direction difference
+of 0.299973°. Both Horizons API responses included TDBMUT diagnostic lines
+before the ephemeris. Preserve them in the hashed raw files and read only
+the records between the SOE and EOE markers.
+
+The integrated checked replay passed 10 valid and 10 invalid packets,
+including nine windows and direct JPL checks at seven unique peak times.
+The largest separation difference against the Vallado-based reference
+was 0.000973°. The final pixel rebuild passed. All 26 prior PNGs and
+seven vendor files were byte-identical to 4f3bf20.
+
+### Resolved findings during assembly
+
+- [Bearing trace](../logs/2026-12-14/moonlight-bearing-roll.trace.txt.gz),
+  SHA-256 `81e24dbdb7c4ea51d1705c5662f5ef72d5ecd78438f94ea0c7f4bc90a7d98292`.
+  The near input raised a signed 32-bit roll check at instruction 508139.
+  Passing horizontal distance to the arithmetic selector multiplied the
+  bearing to 31037686964024. Explicit comparison with zero now produces
+  a Boolean and the regression returns 318842 millidegrees.
+- [Clearance trace](../logs/2026-12-14/moonlight-clearance.trace.txt.gz),
+  SHA-256 `0f6ba5cf79628089b40c784d64362c45e6bca7770e88ad90cb694614a1138803`.
+  The Sydney nonresonant test returned no window instead of one. The
+  scanner used clearance for a distance, overwriting the input angle.
+  A separate moonClearance register restores the 51° crossing at 1162457 ms.
+- [Illumination trace](../logs/2026-12-14/moonlight-lit-boundary.trace.txt.gz),
+  SHA-256 `642a45cab65662250fe7b8162cccc48faab355dece8810d6b33d0d5e94bad97b`.
+  The 747 per mille test returned 4453321 ms, 16 ms before eligibility.
+  The double reference still measured 747.000014143 per mille. Keep
+  the uncertain 20 units at scale 10⁸ on the excluded side. The new
+  start is 4453555 ms. All returned samples meet the independent criteria.
+- [Rebuild log](../logs/2026-12-14/moonlight-mid-edit-rebuild.trace.txt.gz).
+  The first check started before the illumination edit and detected
+  pixel drift in moonlight.png. Repeating with fixed sources reproduced
+  every image including final SHA-256
+  `6c7a5eaeb1c45a5c1a040b8af132fab3eb52833c6f6b7d647f0e2aa2d4e81389`.
+  No numerical acceptance limits changed.

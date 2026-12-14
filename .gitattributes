@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.gz binary
 test.mjs -text
 baseline/test.mjs -text
 vendor/sgp4-reference/* -text

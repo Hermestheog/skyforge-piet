@@ -5,7 +5,7 @@
   "description": "Executable Piet images for orbital calculation, two-body tracking and bounded near-Earth and deep-space SGP4",
   "type": "module",
   "scripts": {
-    "build": "node assemble.mjs && node tracking/build.mjs && node sgp4/build.mjs && node sgp4/secular-build.mjs && node sgp4/atmosphere-build.mjs && node sgp4/drag-build.mjs && node sgp4/drag-ecc-build.mjs && node sgp4/full-build.mjs && node sgp4/deep-time-build.mjs && node sgp4/lunar-build.mjs && node sgp4/dscom-build.mjs && node sgp4/dpper-build.mjs && node sgp4/dsinit-build.mjs && node sgp4/dspace-build.mjs && node sgp4/deep-build.mjs && node sgp4/unified-build.mjs && node sgp4/tle-build.mjs && node sgp4/station-build.mjs && node sgp4/pass-build.mjs && node sgp4/schedule-build.mjs && node sgp4/eclipse-build.mjs && node sgp4/optical-build.mjs && node sgp4/magnitude-build.mjs",
+    "build": "node assemble.mjs && node tracking/build.mjs && node sgp4/build.mjs && node sgp4/secular-build.mjs && node sgp4/atmosphere-build.mjs && node sgp4/drag-build.mjs && node sgp4/drag-ecc-build.mjs && node sgp4/full-build.mjs && node sgp4/deep-time-build.mjs && node sgp4/lunar-build.mjs && node sgp4/dscom-build.mjs && node sgp4/dpper-build.mjs && node sgp4/dsinit-build.mjs && node sgp4/dspace-build.mjs && node sgp4/deep-build.mjs && node sgp4/unified-build.mjs && node sgp4/tle-build.mjs && node sgp4/station-build.mjs && node sgp4/pass-build.mjs && node sgp4/schedule-build.mjs && node sgp4/eclipse-build.mjs && node sgp4/optical-build.mjs && node sgp4/magnitude-build.mjs && node sgp4/moon-build.mjs && node sgp4/moonlight-build.mjs",
     "test": "node scripts/test-all.mjs"
   },
   "engines": { "node": ">=22" },

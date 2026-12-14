@@ -100,3 +100,34 @@ detection. The synthetic satellite brightness assumptions and sampling
 limits in the [brightness guide](MAGNITUDE.md) apply. Allow extra angular
 margin for model error, especially near a threshold. Sampled maxima are
 not guaranteed bounds for other dates.
+
+## Results for e526e32
+
+[Push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49332255024) and
+[pull request](https://github.com/Hermestheog/skyforge-piet/actions/runs/49332288483)
+checks passed on e526e32a69bba2e354047d115931b09cf9059337.
+The [archived run](../logs/runs/2026-12-14T16-17-46-663Z/manifest.json)
+records 30 successful sequential suites, including the original 574
+byte-identical equivalence cases. All 21 earlier SGP4 reports and the
+local [Moon vector report](../sgp4/moon-test-results.json) matched CI
+byte for byte. All 20 [integrated packets](../sgp4/moonlight-test-results.json)
+matched the checked replay in every input and output integer. The
+independent reference confirmed all 27 event samples in nine windows.
+DE441 checks cover 928 grid dates plus seven distinct peak times.
+
+| Comparison | Largest absolute difference |
+|---|---:|
+| Standalone Moon vector vs floating-point Vallado, 933 samples | 0.2523 km |
+| Moon direction vs DE441, 928 grid dates | 0.299973° |
+| Geocentric range vs DE441, grid | 1084.69 km |
+| Cartesian vector vs DE441, grid | 1892.88 km |
+| Moon direction vs DE441 at window peaks | 0.144376° |
+| Cartesian vector vs DE441 at window peaks | 995.22 km |
+| Separation vs independent Vallado-based search | 0.000973° |
+| Illuminated fraction vs same search | 0.465 per mille |
+| Window edge vs same search | 218 ms |
+| Near-Earth and deep-space brightest times vs same search | 38 ms and 3227 ms |
+
+The window timing differences measure agreement between implementations
+of the same lunar approximation. DE441 independently checks lunar position.
+The timing numbers do not describe the accuracy of a real observation.

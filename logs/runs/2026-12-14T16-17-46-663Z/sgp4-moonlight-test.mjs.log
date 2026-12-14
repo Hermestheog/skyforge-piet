@@ -1,0 +1,70 @@
+near 0 0 1 1 99 97 139
+nonresonant 0 0 2 1 53 49 98
+split 0 0 2 2 54 49 139
+disabled 0 0 2 2 54 49 138
+dim 0 0 2 1 53 49 100
+blocked 0 2 2 0 53 49 53
+illumination edge 0 0 2 1 54 49 87
+deep 0 0 2 1 4 2 26
+daylight only 0 2 1 0 2 0 2
+too faint 0 2 1 0 99 97 99
+empty 0 1 0 0 0 0 0
+checksum 0 1 0 0 0 0 0
+EOF 15 0 1 0 0 0 0 0
+EOF 16 0 1 0 0 0 0 0
+bounds -1/0 0 1 0 0 0 0 0
+bounds 1001/0 0 1 0 0 0 0 0
+bounds 0/-1 0 1 0 0 0 0 0
+bounds 0/180001 0 1 0 0 0 0 0
+bounds bad/0 0 1 0 0 0 0 0
+bounds 0/bad 0 1 0 0 0 0 0
+PASS moonlight windows {
+  url: 'https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&CENTER=%27500%40399%27&MAKE_EPHEM=YES&OBJ_DATA=NO&EPHEM_TYPE=VECTORS&REF_PLANE=FRAME&REF_SYSTEM=ICRF&VEC_CORR=NONE&VEC_TABLE=1&OUT_UNITS=KM-S&CSV_FORMAT=YES&TIME_TYPE=UT&TLIST=%272453036.901502014%27%20%272453036.901541273%27%20%272453814.752777778%27%20%272453814.798472326%27%20%272453814.801545775%27%20%272453911.578822662%27%20%272453911.833716944%27',
+  sourceHash: '82b406cb3b800082d2d3e58dc07c93b693546495890faa833223a491150040da',
+  hash: '6c7a5eaeb1c45a5c1a040b8af132fab3eb52833c6f6b7d647f0e2aa2d4e81389',
+  limits: {
+    edge_ms: 1000,
+    near_peak_ms: 2000,
+    deep_peak_ms: 15000,
+    peak_deg: 0.02,
+    az_deg: 0.05,
+    range_m: 105,
+    shift_hz: 20,
+    sun_deg: 0.002,
+    mag: 0.003,
+    phase_deg: 0.01,
+    loss_mag: 0.002,
+    brightest_mag: 0.003,
+    moon_km: 2,
+    moon_az_deg: 0.005,
+    moon_el_deg: 0.003,
+    lit_permille: 0.51,
+    sep_deg: 0.006,
+    jpl_deg: 0.6,
+    jpl_vector_km: 5000
+  },
+  maxima: {
+    edge_ms: 218,
+    near_peak_ms: 38,
+    deep_peak_ms: 3227,
+    peak_deg: 0.0006483232535750005,
+    az_deg: 0.0010443166938784998,
+    range_m: 2.3497282844036818,
+    shift_hz: 0.6091875516790424,
+    sun_deg: 0.0009646097470472625,
+    mag: 0.0004308985996956949,
+    phase_deg: 0.0009340317393764508,
+    loss_mag: 0.0004953076638114506,
+    brightest_mag: 0.0004312218914939159,
+    moon_km: 0.1625490030118751,
+    moon_az_deg: 0.0009828171153003495,
+    moon_el_deg: 0.000954096958555084,
+    lit_permille: 0.46461246136357204,
+    sep_deg: 0.000972826995557341,
+    jpl_deg: 0.14437557235796591,
+    jpl_vector_km: 995.2157640117388
+  },
+  valid: 10,
+  invalid: 10,
+  passes: 9
+}

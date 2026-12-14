@@ -1,0 +1,184 @@
+{
+  "results": [
+    {
+      "script": "test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 9212,
+      "log": "test.mjs.log"
+    },
+    {
+      "script": "equivalence.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 9728,
+      "log": "equivalence.mjs.log"
+    },
+    {
+      "script": "verify-layout.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 61,
+      "log": "verify-layout.mjs.log"
+    },
+    {
+      "script": "tracking/test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 5497,
+      "log": "tracking-test.mjs.log"
+    },
+    {
+      "script": "sgp4/test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 4352,
+      "log": "sgp4-test.mjs.log"
+    },
+    {
+      "script": "sgp4/secular-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 7393,
+      "log": "sgp4-secular-test.mjs.log"
+    },
+    {
+      "script": "sgp4/atmosphere-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 444,
+      "log": "sgp4-atmosphere-test.mjs.log"
+    },
+    {
+      "script": "sgp4/drag-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 1187,
+      "log": "sgp4-drag-test.mjs.log"
+    },
+    {
+      "script": "sgp4/drag-ecc-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 7191,
+      "log": "sgp4-drag-ecc-test.mjs.log"
+    },
+    {
+      "script": "sgp4/wide-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 77,
+      "log": "sgp4-wide-test.mjs.log"
+    },
+    {
+      "script": "sgp4/full-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 113729,
+      "log": "sgp4-full-test.mjs.log"
+    },
+    {
+      "script": "sgp4/deep-time-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 1346,
+      "log": "sgp4-deep-time-test.mjs.log"
+    },
+    {
+      "script": "sgp4/lunar-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 5183,
+      "log": "sgp4-lunar-test.mjs.log"
+    },
+    {
+      "script": "sgp4/lunar-diagnostics-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 32,
+      "log": "sgp4-lunar-diagnostics-test.mjs.log"
+    },
+    {
+      "script": "sgp4/dscom-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 26239,
+      "log": "sgp4-dscom-test.mjs.log"
+    },
+    {
+      "script": "sgp4/dpper-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 17658,
+      "log": "sgp4-dpper-test.mjs.log"
+    },
+    {
+      "script": "sgp4/dsinit-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 34406,
+      "log": "sgp4-dsinit-test.mjs.log"
+    },
+    {
+      "script": "sgp4/dspace-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 67903,
+      "log": "sgp4-dspace-test.mjs.log"
+    },
+    {
+      "script": "sgp4/deep-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 185786,
+      "log": "sgp4-deep-test.mjs.log"
+    },
+    {
+      "script": "sgp4/unified-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 268026,
+      "log": "sgp4-unified-test.mjs.log"
+    },
+    {
+      "script": "sgp4/tle-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 268268,
+      "log": "sgp4-tle-test.mjs.log"
+    },
+    {
+      "script": "sgp4/station-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 304251,
+      "log": "sgp4-station-test.mjs.log"
+    },
+    {
+      "script": "scripts/reference-probes.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 12845,
+      "log": "scripts-reference-probes.mjs.log"
+    },
+    {
+      "script": "sgp4/pass-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 85175,
+      "log": "sgp4-pass-test.mjs.log"
+    },
+    {
+      "script": "sgp4/schedule-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 298247,
+      "log": "sgp4-schedule-test.mjs.log"
+    },
+    {
+      "script": "sgp4/eclipse-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 347408,
+      "log": "sgp4-eclipse-test.mjs.log"
+    },
+    {
+      "script": "sgp4/optical-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 370223,
+      "log": "sgp4-optical-test.mjs.log"
+    },
+    {
+      "script": "sgp4/magnitude-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 444216,
+      "log": "sgp4-magnitude-test.mjs.log"
+    },
+    {
+      "script": "sgp4/moon-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 20950,
+      "log": "sgp4-moon-test.mjs.log"
+    },
+    {
+      "script": "sgp4/moonlight-test.mjs",
+      "exit_code": 0,
+      "elapsed_ms": 279956,
+      "log": "sgp4-moonlight-test.mjs.log"
+    }
+  ]
+}

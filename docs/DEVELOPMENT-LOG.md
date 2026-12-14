@@ -1406,3 +1406,17 @@ seven vendor files were byte-identical to 4f3bf20.
   every image including final SHA-256
   `6c7a5eaeb1c45a5c1a040b8af132fab3eb52833c6f6b7d647f0e2aa2d4e81389`.
   No numerical acceptance limits changed.
+
+## 2026-12-14 — Lunar verification in unmodified npiet
+
+[Push](https://github.com/Hermestheog/skyforge-piet/actions/runs/49332255024) and
+[pull request](https://github.com/Hermestheog/skyforge-piet/actions/runs/49332288483)
+checks passed on e526e32a69bba2e354047d115931b09cf9059337.
+The [archived run](../logs/runs/2026-12-14T16-17-46-663Z/manifest.json)
+records 30 successful sequential suites, including the original 574
+byte-identical equivalence cases. All 21 earlier SGP4 reports and the
+local [Moon vector report](../sgp4/moon-test-results.json) matched CI
+byte for byte. All 20 [integrated packets](../sgp4/moonlight-test-results.json)
+matched the checked replay in every input and output integer. The
+independent reference confirmed all 27 event samples in nine windows.
+DE441 checks cover 928 grid dates plus seven distinct peak times.

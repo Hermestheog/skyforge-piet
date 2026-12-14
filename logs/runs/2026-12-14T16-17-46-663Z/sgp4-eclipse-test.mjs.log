@@ -1,0 +1,62 @@
+grazing penumbra 0 0 1 3 0 495 600000
+grazing full eclipse 0 0 1 5 0 618 600000
+equinoctial synchronous 0 0 2 5 0 193 4500000
+near example 0 0 1 5 0 140 2600000
+deep example 0 0 2 3 0 39 120000
+mid ingress 0 0 1 1 1 1 0
+mid egress 0 0 1 1 1 1 0
+umbra instant 0 0 1 1 2 1 0
+night candidate 0 0 2 1 0 1 0
+before J2000 0 0 1 5 0 447 1500000
+two eclipses 0 0 1 9 0 312 8250000
+deep entry 0 0 2 3 2 43 200000
+nonresonant 0 0 2 1 0 2 60000
+synchronous 0 0 2 1 0 3 600000
+north pole 0 0 1 1 0 1 0
+south pole 0 0 1 1 0 1 0
+Vallado Example 5-1 0 0 1 1 0 1 0
+J2000 noon 0 0 1 1 0 1 0
+year rollover 0 0 1 1 2 2 60000
+last supported second 0 0 1 1 0 1 0
+early TLE 0 0 1 1 2 1 0
+empty 0 1 0 0 0 0 0
+missing step 0 1 0 0 0 0 0
+checksum 0 1 0 0 0 0 0
+beyond solar validity 0 1 0 0 0 0 0
+outside orbit domain 0 1 0 0 0 0 0
+bounds -1/1 0 1 0 0 0 0 0
+bounds 86401/60 0 1 0 0 0 0 0
+bounds 8641/1 0 1 0 0 0 0 0
+bounds 60/0 0 1 0 0 0 0 0
+bounds 1/601 0 1 0 0 0 0 0
+bounds 1/bad 0 1 0 0 0 0 0
+decay 0 1 0 0 0 0 0
+PASS solar and eclipse {
+  hash: '1365f5f3e8da15ebd5b8e23263375a294b3b2cbfdb4a10d46e58df8d9151bbd0',
+  limits: {
+    contact_ms: 250,
+    sun_vector_km: 50,
+    sun_deg: 0.002,
+    satellite_deg: 0.02,
+    illuminated_fraction: 0.02
+  },
+  maxima: {
+    contact_ms: 123,
+    sun_vector_km: 8.79346891753843,
+    sun_deg: 0.0009928170706103856,
+    satellite_deg: 0.0010061473988862701,
+    illuminated_fraction: 0.004226990944330211
+  },
+  valid: 21,
+  invalid: 12,
+  contacts: 30,
+  fixtures: {
+    example: [ 146185999.56942973, 28789948.6902924, 12481485.206411147 ],
+    errors: [
+      1.1920928955078125e-7,
+      -4.76837158203125e-7,
+      -2.086162567138672e-7
+    ],
+    fixture: 2
+  }
+}
